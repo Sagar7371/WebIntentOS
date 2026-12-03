@@ -2013,3 +2013,178 @@ header.workspace-header .header-online-indicator {
   header.workspace-header .header-notification-wrap { left:0 !important; top:4px !important; }
   header.workspace-header .header-online-indicator { left:40px !important; top:18px !important; }
 }
+
+
+/* Visibility + precise top-right header layout */
+header.workspace-header {
+  min-height:112px !important;
+  height:auto !important;
+  overflow:visible !important;
+  box-sizing:border-box !important;
+  background:linear-gradient(110deg,#111b3a 0%,#17264c 56%,#24215d 100%) !important;
+}
+header.workspace-header .header-left,
+header.workspace-header .header-brand-toggle,
+header.workspace-header .breadcrumb {
+  visibility:visible !important;
+  opacity:1 !important;
+}
+header.workspace-header .header-brand,
+header.workspace-header .header-brand > span:last-child {
+  color:#ffffff !important;
+  opacity:1 !important;
+  font-size:15px !important;
+  font-weight:850 !important;
+}
+header.workspace-header .header-brand strong { color:#8db4ff !important; }
+header.workspace-header .breadcrumb,
+header.workspace-header .breadcrumb > b,
+header.workspace-header .breadcrumb .breadcrumb-current {
+  color:#f2f6ff !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  font-size:13px !important;
+  font-weight:800 !important;
+}
+header.workspace-header .header-actions {
+  display:grid !important;
+  grid-template-columns:40px 12px minmax(135px,auto) !important;
+  grid-template-rows:42px 46px !important;
+  grid-template-areas:"notify online profile" ". . console" !important;
+  align-items:center !important;
+  justify-items:end !important;
+  column-gap:12px !important;
+  row-gap:7px !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  position:relative !important;
+}
+header.workspace-header .header-notification-wrap {
+  grid-area:notify !important;
+  position:static !important;
+  display:block !important;
+}
+header.workspace-header .header-icon-button {
+  display:grid !important;
+  width:40px !important;
+  height:40px !important;
+  color:#ffffff !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+header.workspace-header .header-online-indicator {
+  grid-area:online !important;
+  position:static !important;
+  display:block !important;
+  width:9px !important;
+  height:9px !important;
+}
+header.workspace-header .profile-wrap {
+  grid-area:profile !important;
+  display:block !important;
+  position:relative !important;
+  order:initial !important;
+  justify-self:end !important;
+}
+header.workspace-header .profile-trigger {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:10px !important;
+  min-width:175px !important;
+  min-height:42px !important;
+  padding:3px 7px !important;
+  color:#ffffff !important;
+  background:rgba(255,255,255,.07) !important;
+  border:1px solid rgba(255,255,255,.13) !important;
+  border-radius:13px !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+header.workspace-header .profile-avatar {
+  display:grid !important;
+  width:38px !important;
+  height:38px !important;
+  flex:0 0 38px !important;
+  color:#ffffff !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+header.workspace-header .profile-copy {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:4px !important;
+  min-width:0 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+header.workspace-header .profile-copy b {
+  display:block !important;
+  max-width:135px !important;
+  overflow:visible !important;
+  color:#ffffff !important;
+  font-size:12px !important;
+  line-height:1.25 !important;
+  font-weight:850 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+header.workspace-header .profile-copy small {
+  display:block !important;
+  color:#c5d2ef !important;
+  font-size:10px !important;
+  line-height:1.25 !important;
+  font-weight:650 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+header.workspace-header .profile-chevron {
+  display:block !important;
+  color:#ffffff !important;
+  opacity:1 !important;
+}
+header.workspace-header .open-console-button {
+  grid-area:console !important;
+  display:flex !important;
+  justify-self:end !important;
+  align-self:stretch !important;
+  width:100% !important;
+  min-width:175px !important;
+  min-height:46px !important;
+  margin:0 !important;
+  padding:0 17px !important;
+  color:#ffffff !important;
+  font-size:12px !important;
+  font-weight:850 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  z-index:2 !important;
+}
+@media(max-width:900px) {
+  header.workspace-header { flex-wrap:nowrap !important; align-items:center !important; }
+  header.workspace-header .header-left { flex:1 1 auto !important; min-width:0 !important; }
+  header.workspace-header .header-actions { flex:0 0 auto !important; }
+}
+@media(max-width:620px) {
+  header.workspace-header { min-height:106px !important; padding:9px 10px !important; gap:8px !important; }
+  header.workspace-header .header-brand { font-size:11px !important; }
+  header.workspace-header .header-brand-mark { width:25px !important; height:25px !important; }
+  header.workspace-header .breadcrumb { gap:5px !important; font-size:9px !important; }
+  header.workspace-header .header-actions {
+    grid-template-columns:28px 8px minmax(95px,auto) !important;
+    grid-template-rows:36px 38px !important;
+    column-gap:5px !important;
+    row-gap:5px !important;
+  }
+  header.workspace-header .profile-trigger { min-width:105px !important; gap:5px !important; padding:2px !important; }
+  header.workspace-header .profile-avatar { width:30px !important; height:30px !important; flex-basis:30px !important; }
+  header.workspace-header .profile-copy b { max-width:75px !important; font-size:9px !important; }
+  header.workspace-header .profile-copy small { font-size:8px !important; }
+  header.workspace-header .profile-chevron { display:none !important; }
+  header.workspace-header .header-icon-button { width:30px !important; height:30px !important; }
+  header.workspace-header .open-console-button { min-width:110px !important; min-height:38px !important; padding:0 8px !important; font-size:9px !important; }
+}
