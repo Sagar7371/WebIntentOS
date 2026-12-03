@@ -1,5 +1,15 @@
 const catalog = [
   {
+    match: /anomal(?:y|ies)|unusual payment|suspicious transaction|payment spike|abnormal payment/i,
+    title: 'Detect unusual payment activity',
+    summary: 'Inspect payment records for high-value outliers and unusual clusters by provider, method, or failure reason.',
+    actions: [
+      ['scan-payment-patterns', 'Scan payment patterns', 'Review the selected transaction window for unusual amounts and repeated patterns.'],
+      ['rank-anomalies', 'Rank detected anomalies', 'Prioritize unusual records by amount and pattern frequency.'],
+      ['prepare-risk-review', 'Prepare risk review', 'Present evidence and suggested investigation steps without changing payment records.']
+    ]
+  },
+  {
     match: /why.*payments?.*(?:fail|declin)|analy[sz]e.*payment failures?|payment failure analysis|suggest.*payment.*solutions?/i,
     title: 'Analyze payment failures',
     summary: 'Group failed payments by reason, quantify the impact, and recommend practical next steps.',
@@ -118,6 +128,7 @@ export function getIntentResults(command) {
   const days = getRequestedDays(command);
   const normalized = command.toLowerCase();
   const isFailureAnalysis = /why.*payments?.*(?:fail|declin)|analy[sz]e.*payment failures?|payment failure analysis|suggest.*payment.*solutions?/i.test(command);
+  const isAnomalyAnalysis = /anomal(?:y|ies)|unusual payment|suspicious transaction|payment spike|abnormal payment/i.test(command);
   let selectedStatus = isFailureAnalysis ? 'Failed' : 'All';
   if (/\\bfailed\\b|\\bfailure\\b|\\bdeclined\\b/.test(normalized)) selectedStatus = 'Failed';
   else if (/\\bsuccess(?:ful)?\\b|\\bcompleted\\b|\\bpaid\\b/.test(normalized)) selectedStatus = 'Successful';
@@ -162,6 +173,23 @@ export function getIntentResults(command) {
     topProvider:Object.entries(item.providers).sort((a,b)=>b[1]-a[1])[0]?.[0] || 'Not available'
   })).sort((a,b)=>b.count-a.count);
 
+  const amounts = records.map(payment=>payment.amount).sort((a,b)=>a-b);
+  const medianAmount = amounts.length ? (amounts.length%2 ? amounts[(amounts.length-1)/2] : (amounts[amounts.length/2-1]+amounts[amounts.length/2])/2) : 0;
+  const anomalyRecords = records.map(payment=>{
+    const signals=[];
+    if(medianAmount>0 && payment.amount>=medianAmount*2) signals.push({type:'High-value outlier',detail:`Amount is at least 2× the dataset median (${medianAmount}).`});
+    const sameProviderFailures=records.filter(item=>item.provider===payment.provider && item.status==='Failed').length;
+    if(payment.status==='Failed' && sameProviderFailures>=3) signals.push({type:'Provider failure cluster',detail:`${sameProviderFailures} failed payments appear for ${payment.provider} in this sample window.`});
+    const sameReason=records.filter(item=>item.status==='Failed' && item.reason===payment.reason).length;
+    if(payment.status==='Failed' && sameReason>=3) signals.push({type:'Repeated failure reason',detail:`${sameReason} records share the reason: ${payment.reason}.`});
+    return signals.length ? {paymentId:payment.id,customer:payment.customer,amount:payment.amount,status:payment.status,provider:payment.provider,reason:payment.reason,createdAt:payment.createdAt,severity:signals.some(s=>s.type==='High-value outlier')?'Review':'Watch',signals} : null;
+  }).filter(Boolean);
+  const anomalySummary = [
+    {label:'High-value outliers',count:anomalyRecords.filter(item=>item.signals.some(s=>s.type==='High-value outlier')).length},
+    {label:'Provider failure clusters',count:anomalyRecords.filter(item=>item.signals.some(s=>s.type==='Provider failure cluster')).length},
+    {label:'Repeated failure patterns',count:anomalyRecords.filter(item=>item.signals.some(s=>s.type==='Repeated failure reason')).length}
+  ];
+
   const recommendationMap = {
     'Insufficient funds': { priority:'Customer action', recommendation:'Ask the customer to check their account balance or use another payment method.', action:'Offer an alternate payment method' },
     'Card declined by issuer': { priority:'Issuer review', recommendation:'Ask the customer to contact their card issuer or retry with a different card.', action:'Suggest another card or issuer confirmation' },
@@ -189,6 +217,8 @@ export function getIntentResults(command) {
     reasonBreakdown:Object.entries(reasonCounts).map(([reason,count])=>({reason,count})).sort((a,b)=>b.count-a.count),
     statusBreakdown:Object.entries(statusCounts).map(([status,count])=>({status,count})),
     isFailureAnalysis,
+    isAnomalyAnalysis,
+    anomalyAnalysis: isAnomalyAnalysis ? { totalFlagged:anomalyRecords.length, medianAmount, summary:anomalySummary, anomalies:anomalyRecords } : null,
     failureAnalysis: isFailureAnalysis ? {
       failedCount:failedRecords.length,
       failedAmount:failedRecords.reduce((sum,payment)=>sum+payment.amount,0),
