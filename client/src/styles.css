@@ -2682,3 +2682,125 @@ header.workspace-header .open-console-button {
 @media(max-width:800px) {
  .app:has(.command-landing) > .sidebar-backdrop {display:block!important}
 }
+
+/* ===== Sidebar details matched to the supplied reference ===== */
+.app:has(.command-landing) > .sidebar {
+  padding:16px 13px 14px!important;
+  gap:0!important;
+}
+.app:has(.command-landing) > .sidebar .logo {
+  min-height:49px!important;height:49px!important;
+  margin:0!important;padding:0 5px!important;
+  display:flex!important;align-items:center!important;
+  font-size:20px!important;line-height:1!important;
+}
+.app:has(.command-landing) > .sidebar .logo span:first-child {
+  width:49px!important;height:49px!important;flex:0 0 49px!important;
+  margin-right:7px!important;border-radius:14px!important;
+  font-size:0!important;position:relative!important;
+  background:linear-gradient(145deg,#bd4cff,#6622d5)!important;
+  box-shadow:0 8px 18px rgba(119,40,214,.24)!important;
+}
+.app:has(.command-landing) > .sidebar .logo span:first-child:after {
+  content:"";width:19px;height:19px;display:block;
+  border:3px solid #fff;border-radius:5px;
+  transform:rotate(30deg);
+  box-shadow:0 5px 0 -2px rgba(255,255,255,.95);
+}
+.app:has(.command-landing) > .sidebar .logo .violet {color:#7a2ad9!important}
+.app:has(.command-landing) > .sidebar .sidebar-brand-copy {
+  margin:-2px 0 30px 57px!important;
+  color:#68708a!important;font-size:11px!important;line-height:1.2!important;
+}
+.app:has(.command-landing) > .sidebar .sidebar-brand-copy small {font-size:11px!important}
+.app:has(.command-landing) > .sidebar .nav {
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;min-height:45px!important;
+  margin:2px 0!important;padding:5px 9px!important;
+  border-radius:12px!important;background:transparent!important;
+  box-shadow:none!important;color:#161a2c!important;
+  font-size:12px!important;font-weight:750!important;
+}
+.app:has(.command-landing) > .sidebar .nav > span {
+  display:flex!important;align-items:center!important;gap:12px!important;
+  white-space:nowrap!important;
+}
+.app:has(.command-landing) > .sidebar .nav > span i {
+  display:grid!important;place-items:center!important;
+  width:39px!important;height:39px!important;flex:0 0 39px!important;
+  border:1px solid rgba(255,255,255,.94)!important;border-radius:12px!important;
+  color:#7429d7!important;background:rgba(255,255,255,.55)!important;
+  box-shadow:0 3px 9px rgba(89,67,151,.08)!important;
+  font-style:normal!important;
+}
+.app:has(.command-landing) > .sidebar .nav.active {
+  min-height:46px!important;margin:5px 0 8px!important;
+  padding:4px 9px!important;color:#fff!important;
+  background:linear-gradient(105deg,#a943f1,#681fd7)!important;
+  box-shadow:0 5px 13px rgba(116,38,209,.25)!important;
+}
+.app:has(.command-landing) > .sidebar .nav.active > span i {
+  color:#fff!important;background:transparent!important;border-color:transparent!important;
+  box-shadow:none!important;
+}
+.app:has(.command-landing) > .sidebar .nav:not(.active):hover {
+  background:rgba(255,255,255,.55)!important;color:#7027d4!important;
+}
+.app:has(.command-landing) > .sidebar .nav small {
+  min-width:25px!important;height:25px!important;display:grid!important;place-items:center!important;
+  border-radius:50%!important;color:#7130cf!important;background:rgba(255,255,255,.72)!important;
+  box-shadow:0 2px 8px rgba(89,67,151,.08)!important;font-size:10px!important;
+}
+.app:has(.command-landing) > .sidebar .sidebar-divider {
+  height:1px!important;width:100%!important;margin:16px 0 10px!important;
+  background:rgba(134,126,171,.17)!important;
+}
+.app:has(.command-landing) > .sidebar .nav:has(+ .sidebar-divider) {margin-bottom:2px!important}
+.app:has(.command-landing) > .sidebar .sidebar-divider + .nav {margin-top:2px!important}
+.app:has(.command-landing) > .sidebar .side-bottom.upgrade-card {
+  position:relative!important;overflow:hidden!important;
+  margin-top:auto!important;padding:14px 14px 12px!important;
+  border:1px solid rgba(255,255,255,.42)!important;border-radius:18px!important;
+  color:#fff!important;
+  background:
+    radial-gradient(circle at 88% 12%,rgba(255,255,255,.28),transparent 30%),
+    linear-gradient(145deg,#c16aff 0%,#8e42e7 48%,#6424d3 100%)!important;
+  box-shadow:0 9px 22px rgba(105,40,190,.22)!important;
+}
+.app:has(.command-landing) > .sidebar .upgrade-card:after {
+  content:"♕";position:absolute;right:13px;top:5px;
+  color:rgba(255,255,255,.16);font-size:55px;line-height:1;
+  pointer-events:none;
+}
+.app:has(.command-landing) > .sidebar .upgrade-crown {
+  display:grid!important;place-items:center!important;
+  width:39px!important;height:39px!important;margin-bottom:9px!important;
+  border-radius:11px!important;color:#fff!important;
+  background:linear-gradient(145deg,#a83df0,#6520d4)!important;
+  box-shadow:0 4px 12px rgba(61,15,138,.18)!important;
+}
+.app:has(.command-landing) > .sidebar .upgrade-card h3 {
+  margin:0 0 5px!important;color:#fff!important;
+  font-size:16px!important;font-weight:850!important;
+}
+.app:has(.command-landing) > .sidebar .upgrade-card p {
+  margin:0 0 12px!important;color:rgba(255,255,255,.93)!important;
+  font-size:11px!important;line-height:1.5!important;
+}
+.app:has(.command-landing) > .sidebar .upgrade-button {
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+  width:100%!important;min-height:42px!important;padding:0 10px!important;
+  border:1px solid rgba(255,255,255,.72)!important;border-radius:13px!important;
+  color:#7025d2!important;background:linear-gradient(180deg,#fff,#f2e8ff)!important;
+  box-shadow:0 4px 11px rgba(55,19,119,.12)!important;
+  font-size:12px!important;font-weight:850!important;cursor:pointer!important;
+}
+.app:has(.command-landing) > .sidebar .upgrade-button:hover {transform:translateY(-2px)!important}
+.app:has(.command-landing) > .sidebar .sidebar-signout {
+  display:block!important;margin:8px auto 0!important;padding:2px!important;
+  border:0!important;color:rgba(255,255,255,.8)!important;
+  background:transparent!important;font-size:9px!important;cursor:pointer!important;
+}
+@media(max-width:800px) {
+ .app:has(.command-landing) > .sidebar {width:min(264px,86vw)!important}
+}
