@@ -2188,3 +2188,54 @@ header.workspace-header .open-console-button {
   header.workspace-header .header-icon-button { width:30px !important; height:30px !important; }
   header.workspace-header .open-console-button { min-width:110px !important; min-height:38px !important; padding:0 8px !important; font-size:9px !important; }
 }
+
+
+/* Final user-requested header: black readable typography + sticky while scrolling */
+header.workspace-header {
+  position:sticky !important;
+  top:0 !important;
+  z-index:1000 !important;
+  width:100% !important;
+  min-height:96px !important;
+  height:auto !important;
+  color:#000000 !important;
+  background:#eafbf1 !important;
+  box-shadow:0 5px 18px rgba(24,54,43,.09) !important;
+  border-bottom:1px solid #cfe5d8 !important;
+}
+header.workspace-header .header-brand,
+header.workspace-header .header-brand > span:last-child,
+header.workspace-header .breadcrumb,
+header.workspace-header .breadcrumb > b,
+header.workspace-header .breadcrumb .breadcrumb-current,
+header.workspace-header .profile-trigger,
+header.workspace-header .profile-copy b,
+header.workspace-header .profile-copy small,
+header.workspace-header .profile-chevron {
+  color:#000000 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  text-shadow:none !important;
+}
+header.workspace-header .header-brand strong { color:#000000 !important; }
+header.workspace-header .breadcrumb-separator { color:#303030 !important; }
+header.workspace-header .profile-trigger {
+  background:#ffffff !important;
+  border:1px solid #d7e4dc !important;
+}
+header.workspace-header .profile-avatar {
+  color:#ffffff !important;
+}
+header.workspace-header .header-icon-button {
+  color:#000000 !important;
+  background:#ffffff !important;
+  border:1px solid #d7e4dc !important;
+}
+header.workspace-header .header-online-indicator { background:#20c997 !important; }
+header.workspace-header .open-console-button {
+  color:#ffffff !important;
+  background:linear-gradient(110deg,#347df1,#5148ed 55%,#702de1) !important;
+}
+@media(max-width:620px) {
+  header.workspace-header { position:sticky !important; top:0 !important; }
+}
