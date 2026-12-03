@@ -2676,3 +2676,9 @@ header.workspace-header .open-console-button {
  .command-landing .mode-chip {font-size:9px!important;padding:8px!important}
  .landing-footnote {flex-wrap:wrap!important;gap:8px!important;font-size:8px!important}
 }
+
+/* The desktop reference keeps the canvas unobstructed while the sidebar is open */
+.app:has(.command-landing) > .sidebar-backdrop {display:none!important}
+@media(max-width:800px) {
+ .app:has(.command-landing) > .sidebar-backdrop {display:block!important}
+}
