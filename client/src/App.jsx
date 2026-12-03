@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap } from 'lucide-react';
 
 const examples = [
   'Find failed transactions today and summarize the main reasons.',
@@ -161,7 +161,7 @@ function Dashboard({ user, onLogout }) {
           </div>
           <div className="header-actions">
             <div className="header-notification-wrap">
-              <button type="button" className={`header-icon-button ${notificationsOpen?'is-open':''}`} aria-label="Notifications" onClick={()=>{setNotificationsOpen(v=>!v);setProfileOpen(false);}}><span className="notification-dot"/><span className="bell-glyph">♧</span></button>
+              <button type="button" className={`header-icon-button ${notificationsOpen?'is-open':''}`} aria-label="Notifications" onClick={()=>{setNotificationsOpen(v=>!v);setProfileOpen(false);}}><span className="notification-dot"/><Bell size={19}/></button>
               {notificationsOpen && <div className="header-popover notification-popover"><b>Notifications</b><p><span className="popover-status-dot"/> Workspace API is running locally.</p><p><ShieldCheck size={14}/> Workflow previews require review before execution.</p><small>No new alerts</small></div>}
             </div>
             <span className="header-online-indicator" title="Local demo environment is active"/>
