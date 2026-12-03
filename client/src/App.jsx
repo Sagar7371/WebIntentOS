@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap, House, Settings, CircleHelp, Crown } from 'lucide-react';
 
 const examples = [
   'Find failed transactions today and summarize the main reasons.',
@@ -155,17 +155,23 @@ function Dashboard({ user, onLogout }) {
       {sidebarOpen && <button className="sidebar-backdrop" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}/>}
       <aside className="sidebar">
         <div className="logo"><span>W</span> WebIntent<span className="violet">OS</span></div>
-        <p className="label">WORKSPACE</p>
-        <button type="button" className={`nav ${page === 'command' ? 'active' : ''}`} onClick={()=>{navigate('command');setSidebarOpen(false);}}><span>⌂　Command Center</span></button>
-        <button type="button" className={`nav ${page === 'workflows' ? 'active' : ''}`} onClick={()=>{navigate('workflows');setSidebarOpen(false);}}><span>ϟ　Workflows</span><small>{workflows.length}</small></button>
-        <button type="button" className={`nav ${page === 'payments' ? 'active' : ''}`} onClick={()=>{navigate('payments');setSidebarOpen(false);}}><span>▣　Transactions</span></button>
-        <button type="button" className={`nav ${page === 'failures' ? 'active' : ''}`} onClick={()=>{navigate('failures');setSidebarOpen(false);}}><span>♧　Customers</span></button>
-        <button type="button" className={`nav ${page === 'anomalies' ? 'active' : ''}`} onClick={()=>{navigate('anomalies');setSidebarOpen(false);}}><span>▥　Analytics</span></button>
-        <button type="button" className={`nav ${page === 'activity' ? 'active' : ''}`} onClick={()=>{navigate('activity');setSidebarOpen(false);}}><span>◷　Activity History</span><small>{activity.length}</small></button>
-        <div className="sidebar-spacer"/>
-        <button type="button" className={`nav ${page === 'security' ? 'active' : ''}`} onClick={()=>{navigate('security');setSidebarOpen(false);}}><span>⚙　Settings</span></button>
-        <button type="button" className={`nav ${page === 'guide' ? 'active' : ''}`} onClick={()=>{navigate('guide');setSidebarOpen(false);}}><span>ⓘ　Help & Support</span></button>
-        <div className="side-bottom">🛡️ Secure execution<br/><small>Permission checks enabled</small><hr/><b>{user}</b><small>Demo workspace</small><button className="logout-button" onClick={onLogout}>Sign out</button></div>
+        <div className="sidebar-brand-copy"><small>AI Workflow Platform</small></div>
+        <button type="button" className={`nav ${page === 'command' ? 'active' : ''}`} onClick={()=>{navigate('command');setSidebarOpen(false);}}><span><i><House size={19}/></i>Command Center</span></button>
+        <button type="button" className={`nav ${page === 'workflows' ? 'active' : ''}`} onClick={()=>{navigate('workflows');setSidebarOpen(false);}}><span><i><Zap size={19}/></i>Workflows</span><small>{workflows.length}</small></button>
+        <button type="button" className={`nav ${page === 'payments' ? 'active' : ''}`} onClick={()=>{navigate('payments');setSidebarOpen(false);}}><span><i><CreditCard size={19}/></i>Transactions</span></button>
+        <button type="button" className={`nav ${page === 'failures' ? 'active' : ''}`} onClick={()=>{navigate('failures');setSidebarOpen(false);}}><span><i><Users size={19}/></i>Customers</span></button>
+        <button type="button" className={`nav ${page === 'anomalies' ? 'active' : ''}`} onClick={()=>{navigate('anomalies');setSidebarOpen(false);}}><span><i><BarChart3 size={19}/></i>Analytics</span></button>
+        <button type="button" className={`nav ${page === 'activity' ? 'active' : ''}`} onClick={()=>{navigate('activity');setSidebarOpen(false);}}><span><i><Clock size={19}/></i>Activity History</span><small>{activity.length}</small></button>
+        <div className="sidebar-divider"/>
+        <button type="button" className={`nav ${page === 'security' ? 'active' : ''}`} onClick={()=>{navigate('security');setSidebarOpen(false);}}><span><i><Settings size={19}/></i>Settings</span></button>
+        <button type="button" className={`nav ${page === 'guide' ? 'active' : ''}`} onClick={()=>{navigate('guide');setSidebarOpen(false);}}><span><i><CircleHelp size={19}/></i>Help &amp; Support</span></button>
+        <div className="side-bottom upgrade-card">
+          <span className="upgrade-crown"><Crown size={20}/></span>
+          <h3>Upgrade to Pro</h3>
+          <p>Unlock advanced workflows, more actions, and AI insights.</p>
+          <button type="button" className="upgrade-button" onClick={()=>window.alert('Pro upgrade is not available in this demo yet.')}>Upgrade Now <ArrowRight size={16}/></button>
+          <button type="button" className="sidebar-signout" onClick={onLogout}>Sign out · {user}</button>
+        </div>
       </aside>
       <main>
         <header className="workspace-header" style={{background:"#eafbf1",color:"#17324d",minHeight:"96px",height:"auto",overflow:"visible",borderBottom:"1px solid #cfe9dc",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"12px 28px",boxSizing:"border-box"}}>
