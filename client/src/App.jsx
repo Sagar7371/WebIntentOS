@@ -136,6 +136,49 @@ function Dashboard({ user, onLogout }) {
             <div className="examples"><b>TRY AN EXAMPLE</b>{examples.map(x=><button key={x} onClick={()=>preview(x)}>{x} ↗</button>)}</div>
             {result && <section className="result"><div className="result-head"><div><p className="eyebrow">WORKFLOW PREVIEW</p><h2>{result.error?'Service unavailable':result.title}</h2></div><span className="pill">{result.error?'Not connected':'Preview only'}</span></div>{result.error?<p>{result.error}. Start the backend and retry.</p>:<><p className="muted">{result.summary}</p>{result.actions?.map((a,i)=><div className="action" key={a.id}><span>{i+1}</span><div><b>{a.label}</b><small>{a.description}</small></div><em>Planned</em></div>)}<p className="safe">🛡️ Preview only — no business data has been changed.</p></>}</section>}
             <section className="how"><p className="eyebrow">HOW IT WORKS</p><h2>From intent to outcome</h2><div className="grid">{[['01','✦','Understand intent','Identify the goal and required data'],['02','◇','Build workflow','Select the smallest valid action sequence'],['03','♧','Check permissions','Validate access before every action'],['04','✓','Execute and verify','Run approved tools and confirm results']].map(x=><article key={x[0]}><span className="num">{x[0]}</span><div className="ico">{x[1]}</div><h3>{x[2]}</h3><p>{x[3]}</p></article>)}</div></section>
+            <section className="platform-section capability-section">
+              <div className="section-heading"><p className="eyebrow">ONE INTERFACE · MANY OUTCOMES</p><h2>Less tab-hopping. More getting things done.</h2><p>WebIntentOS turns a plain-language objective into a structured plan that is easier to review, understand and act on.</p></div>
+              <div className="capability-grid">
+                <article className="capability-card"><span className="capability-icon">✧</span><h3>Speak naturally</h3><p>Describe the outcome you need instead of hunting through menus, filters and separate tools.</p><small>INTENT FIRST</small></article>
+                <article className="capability-card"><span className="capability-icon">⌘</span><h3>See the plan</h3><p>Turn an open-ended request into clear steps, with a title, summary and action-by-action preview.</p><small>STRUCTURED WORKFLOWS</small></article>
+                <article className="capability-card"><span className="capability-icon">⛨</span><h3>Keep control</h3><p>Make permissions and approval boundaries part of the workflow design—not an afterthought.</p><small>HUMAN OVERSIGHT</small></article>
+                <article className="capability-card"><span className="capability-icon">◷</span><h3>Review activity</h3><p>See the workflow previews and attempts created during your current session.</p><small>VISIBLE HISTORY</small></article>
+              </div>
+            </section>
+
+            <section className="platform-section usecase-section">
+              <div className="section-heading"><p className="eyebrow">BUILT AROUND REAL OPERATIONS</p><h2>Start with the outcome. Not the menu.</h2><p>Try an example below to populate the command composer and build a workflow preview.</p></div>
+              <div className="usecase-grid">
+                <button className="usecase-card" onClick={()=>{setCommand('Find failed transactions today and summarize the main reasons.');window.scrollTo({top:0,behavior:'smooth'});}}><span>01 / PAYMENTS</span><b>Investigate failed transactions</b><p>Surface failed payments and organize the investigation into reviewable steps.</p><i>Try this objective ↗</i></button>
+                <button className="usecase-card" onClick={()=>{setCommand('Generate a sales report for last month.');window.scrollTo({top:0,behavior:'smooth'});}}><span>02 / ANALYTICS</span><b>Prepare a sales report</b><p>Turn a reporting request into a clear plan for gathering and summarizing sales data.</p><i>Try this objective ↗</i></button>
+                <button className="usecase-card" onClick={()=>{setCommand('Show pending orders above ₹5,000.');window.scrollTo({top:0,behavior:'smooth'});}}><span>03 / OPERATIONS</span><b>Review pending orders</b><p>Define a focused review of high-value orders that still need attention.</p><i>Try this objective ↗</i></button>
+              </div>
+            </section>
+
+            <section className="platform-section safety-section">
+              <div className="safety-copy"><p className="eyebrow">SAFETY IS PART OF THE DESIGN</p><h2>AI proposes. Your system stays in control.</h2><p>WebIntentOS is designed around a controlled execution boundary. The AI should interpret intent and choose from approved actions—not generate arbitrary code or access your database directly.</p>
+                <ul><li><CheckCircle2 size={17}/> Allowlisted actions instead of arbitrary code</li><li><CheckCircle2 size={17}/> Server-side validation before execution</li><li><CheckCircle2 size={17}/> Permission checks and approval gates</li><li><CheckCircle2 size={17}/> Results that can be reviewed and audited</li></ul>
+              </div>
+              <div className="safety-visual"><div className="safety-step"><span>01</span><div><b>Natural-language request</b><small>User describes the intended outcome</small></div></div><div className="safety-connector"/><div className="safety-step"><span>02</span><div><b>Intent and workflow plan</b><small>AI proposes structured approved actions</small></div></div><div className="safety-connector"/><div className="safety-step approval-step"><span>03</span><div><b>Validation and permission gate</b><small>Backend checks the request and access</small></div></div><div className="safety-connector"/><div className="safety-step"><span>04</span><div><b>Approved execution and audit</b><small>Only after execution is implemented and authorized</small></div></div><div className="preview-stamp">CURRENT MVP: PREVIEW ONLY</div></div>
+            </section>
+
+            <section className="platform-section architecture-section">
+              <div className="section-heading"><p className="eyebrow">UNDER THE HOOD</p><h2>A clear path from request to result.</h2><p>A modular architecture keeps the interface, planning logic and controlled action layer separate.</p></div>
+              <div className="architecture-flow"><div><span>01</span><b>React interface</b><small>Capture user intent</small></div><i>→</i><div><span>02</span><b>Express API</b><small>Validate request</small></div><i>→</i><div><span>03</span><b>Workflow planner</b><small>Build action preview</small></div><i>→</i><div><span>04</span><b>Policy layer</b><small>Check permissions</small></div></div>
+              <p className="architecture-note"><ShieldCheck size={16}/> The current hackathon MVP demonstrates intent parsing and workflow preview. Connected business systems and live action execution are future implementation stages.</p>
+            </section>
+
+            <section className="platform-section faq-section">
+              <div className="section-heading"><p className="eyebrow">GOOD QUESTIONS</p><h2>What to know about WebIntentOS</h2></div>
+              <div className="faq-grid">
+                <details><summary>Does it execute real business actions right now?</summary><p>No. The current MVP interprets supported requests and generates workflow previews. It does not modify business data or execute live actions.</p></details>
+                <details><summary>Can I write requests in natural language?</summary><p>Yes. Enter an objective in the command composer. The current planner recognizes a set of supported payment, sales-report and order-review requests.</p></details>
+                <details><summary>How is execution intended to stay safe?</summary><p>The design calls for allowlisted backend actions, server-side validation, permission checks and explicit approval boundaries before real execution is enabled.</p></details>
+                <details><summary>Are workflows and activity saved permanently?</summary><p>Not yet. In this MVP, workflow previews and activity history are held in the browser session and are not persisted to a database.</p></details>
+              </div>
+            </section>
+
+            <section className="closing-cta"><span className="cta-orb">✦</span><p className="eyebrow">YOUR WORKFLOW STARTS HERE</p><h2>Have a task in mind?</h2><p>Describe the outcome. Get a workflow plan you can inspect before taking action.</p><button onClick={()=>{window.scrollTo({top:0,behavior:'smooth'});document.querySelector('.composer textarea')?.focus();}}>Build your first workflow <ArrowRight size={16}/></button></section>
           </>}
           {page === 'workflows' && <section className="workspace-page">
             <div className="page-intro"><p className="eyebrow">YOUR AUTOMATION PLANS</p><h1>Workflows</h1><p>Review the workflow previews you have created in this session.</p><button className="page-primary" onClick={()=>navigate('command')}>＋ Create workflow</button></div>
