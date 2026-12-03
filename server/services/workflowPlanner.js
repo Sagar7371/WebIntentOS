@@ -10,6 +10,16 @@ const catalog = [
     ]
   },
   {
+    match: /successful payment|pending payment|refunded payment|cancelled payment|all transactions|all payments/i,
+    title: 'Review payment transactions',
+    summary: 'Retrieve payment records by status, summarize totals, and prepare a transaction review.',
+    actions: [
+      ['fetch-payment-records', 'Fetch payment records', 'Read transactions matching the requested status and date range.'],
+      ['calculate-payment-metrics', 'Calculate payment metrics', 'Summarize successful, failed, pending, refunded, and cancelled totals.'],
+      ['prepare-payment-review', 'Prepare transaction review', 'Present matching payment records and status breakdown for review.']
+    ]
+  },
+  {
     match: /sales report|sales performance/i,
     title: 'Generate sales report',
     summary: 'Collect sales data, calculate key totals, and prepare a report.',
