@@ -1579,3 +1579,50 @@ body:has(.command-landing), #root:has(.command-landing), .app:has(.command-landi
  .failure-analysis-columns { grid-template-columns:1fr; }
  .failure-reasons-card,.failure-advice-card { padding:12px; }
 }
+
+
+/* Feature 3: anomaly detection dashboard */
+.anomaly-panel { margin:0 0 16px; padding:19px; border:1px solid rgba(255,255,255,.95); border-radius:17px; background:linear-gradient(135deg,rgba(255,255,255,.83),rgba(232,244,255,.78) 52%,rgba(255,239,247,.75)); box-shadow:0 8px 24px rgba(72,93,133,.06); animation:riseIn .4s ease both; }
+.anomaly-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:15px; }
+.anomaly-heading .eyebrow { margin:0 0 6px; font-size:8px; }
+.anomaly-heading h3 { margin:0; color:#1e2b43; font:800 18px 'Space Grotesk',sans-serif; }
+.anomaly-heading p { margin:5px 0 0; color:#748198; font-size:10px; font-weight:600; }
+.anomaly-ready { display:inline-flex; align-items:center; gap:5px; flex-shrink:0; padding:6px 9px; border:1px solid #d9e4fb; border-radius:20px; color:#4269ad; background:#f0f5ff; font-size:9px; font-weight:800; }
+.anomaly-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+.anomaly-kpis article { display:flex; flex-direction:column; gap:6px; min-width:0; padding:13px; border:1px solid rgba(255,255,255,.95); border-radius:12px; background:rgba(255,255,255,.78); }
+.anomaly-kpis small { color:#718096; font-size:9px; font-weight:700; }
+.anomaly-kpis b { overflow-wrap:anywhere; color:#24334c; font:800 21px 'Space Grotesk',sans-serif; }
+.anomaly-kpis span { color:#8793a4; font-size:9px; font-weight:600; }
+.anomaly-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:13px; }
+.anomaly-summary > div { display:flex; align-items:center; justify-content:space-between; gap:7px; padding:10px 12px; border:1px solid rgba(255,255,255,.9); border-radius:10px; background:rgba(255,255,255,.55); }
+.anomaly-summary span { color:#64748b; font-size:9px; font-weight:700; }
+.anomaly-summary b { color:#38598c; font-size:12px; font-weight:800; }
+.anomaly-list { padding:15px; border:1px solid rgba(255,255,255,.95); border-radius:13px; background:rgba(255,255,255,.7); }
+.anomaly-list h4 { margin:0 0 12px; color:#34445d; font-size:11px; font-weight:800; }
+.anomaly-list > article { margin-top:9px; padding:12px; border:1px solid #e8edf5; border-radius:11px; background:rgba(255,255,255,.83); }
+.anomaly-list > article:first-of-type { margin-top:0; }
+.anomaly-record-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.anomaly-record-head > div { display:flex; flex-direction:column; gap:4px; }
+.anomaly-record-head b { color:#2a3c57; font-size:10px; font-weight:800; }
+.anomaly-record-head small { color:#8793a4; font-size:9px; }
+.severity-review,.severity-watch { padding:5px 8px; border-radius:20px; font-size:8px; font-weight:800; }
+.severity-review { color:#ad4058; background:#ffe5eb; }
+.severity-watch { color:#946516; background:#fff1d2; }
+.anomaly-record-meta { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:10px 0; color:#748198; font-size:9px; font-weight:600; }
+.anomaly-record-meta b { color:#354c70; font-size:11px; font-weight:800; }
+.anomaly-signal { display:flex; align-items:flex-start; gap:8px; margin-top:7px; padding:9px 10px; border:1px solid #e5ebf7; border-radius:8px; color:#61728b; background:#f8faff; }
+.anomaly-signal svg { flex-shrink:0; margin-top:1px; color:#c18b32; }
+.anomaly-signal b { color:#435775; font-size:9px; font-weight:800; }
+.anomaly-signal p { margin:3px 0 0; color:#7b899c; font-size:9px; line-height:1.5; }
+.anomaly-empty { display:flex; flex-direction:column; align-items:center; gap:7px; padding:30px 10px; color:#75859b; text-align:center; }
+.anomaly-empty svg { color:#20966d; }
+.anomaly-empty b { color:#34445d; font-size:12px; }
+.anomaly-empty span { font-size:9px; }
+@media(max-width:700px) {
+ .anomaly-panel { padding:13px 11px; }
+ .anomaly-heading { flex-direction:column; }
+ .anomaly-kpis { grid-template-columns:1fr; gap:7px; }
+ .anomaly-kpis article { padding:10px; }
+ .anomaly-summary { grid-template-columns:1fr; }
+ .anomaly-list { padding:11px; }
+}
