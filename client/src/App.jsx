@@ -85,7 +85,9 @@ function AuthScreen({ onContinue }) {
 function Dashboard({ user, onLogout }) {
   const [command,setCommand] = useState('');
   const [result,setResult] = useState(null);
-  const [dataResults,setDataResults] = useState(null);\n  const [paymentSearch,setPaymentSearch] = useState('');\n  const [paymentPeriod,setPaymentPeriod] = useState('3');
+  const [dataResults,setDataResults] = useState(null);
+  const [paymentSearch,setPaymentSearch] = useState('');
+  const [paymentPeriod,setPaymentPeriod] = useState('3');
   const [loading,setLoading] = useState(false);
   const [page,setPage] = useState('command');
   const [workflows,setWorkflows] = useState([]);
