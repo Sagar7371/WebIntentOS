@@ -2239,3 +2239,50 @@ header.workspace-header .open-console-button {
 @media(max-width:620px) {
   header.workspace-header { position:sticky !important; top:0 !important; }
 }
+
+
+/* Contextual back navigation for every workspace section */
+.section-backbar {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  margin:0 0 20px;
+  padding:0 0 12px;
+  border-bottom:1px solid #e6edf5;
+}
+.section-back-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:38px;
+  padding:0 14px;
+  border:1px solid #d7e2f0;
+  border-radius:11px;
+  color:#183153;
+  background:#ffffff;
+  box-shadow:0 3px 10px rgba(25,48,82,.06);
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.section-back-button svg { color:#2869d8; }
+.section-back-button:hover {
+  color:#174fae;
+  background:#f0f5ff;
+  border-color:#a9c3ef;
+  transform:translateX(-2px);
+  box-shadow:0 6px 15px rgba(42,94,170,.12);
+}
+.section-back-context {
+  color:#718096;
+  font-size:11px;
+  font-weight:600;
+}
+@media(max-width:600px) {
+  .section-backbar { margin-bottom:14px; padding-bottom:9px; }
+  .section-back-button { min-height:35px; padding:0 11px; }
+  .section-back-context { font-size:10px; }
+}
