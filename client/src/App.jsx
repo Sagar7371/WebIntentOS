@@ -182,7 +182,8 @@ function Dashboard({ user, onLogout }) {
                 const link=document.createElement('a');link.href=url;link.download='webintentos-transactions.csv';link.click();URL.revokeObjectURL(url);
               };
               const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(value);
-              const failedCount=visiblePayments.filter(r=>r.status==='Failed').length;\n              const failureRate=visiblePayments.length ? Math.round(failedCount/visiblePayments.length*100) : 0;
+              const failedCount=visiblePayments.filter(r=>r.status==='Failed').length;
+              const failureRate=visiblePayments.length ? Math.round(failedCount/visiblePayments.length*100) : 0;
               return <section id="search-results" className={`transaction-dashboard status-${dataResults.selectedStatus.toLowerCase()}`}>
                 <div className="transaction-toolbar">
                   <div className="transaction-title"><span className="transaction-title-icon"><CreditCard size={25}/></span><div><h2>{dataResults.title || 'Transaction Details'}</h2><p>Showing {visiblePayments.length} matching records</p></div></div>
