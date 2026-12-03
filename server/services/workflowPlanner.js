@@ -1,5 +1,15 @@
 const catalog = [
   {
+    match: /why.*payments?.*(?:fail|declin)|analy[sz]e.*payment failures?|payment failure analysis|suggest.*payment.*solutions?/i,
+    title: 'Analyze payment failures',
+    summary: 'Group failed payments by reason, quantify the impact, and recommend practical next steps.',
+    actions: [
+      ['fetch-failed-payments', 'Fetch failed payments', 'Retrieve failed payment records for the requested period.'],
+      ['analyze-failure-patterns', 'Analyze failure patterns', 'Rank failure reasons by transaction count and amount at risk.'],
+      ['recommend-corrective-actions', 'Recommend corrective actions', 'Suggest next steps based on the observed failure reasons.']
+    ]
+  },
+  {
     match: /failed transaction|failed payment|payment failure/i,
     title: 'Investigate failed transactions',
     summary: 'Review failed payment records, group common failure reasons, and prepare a summary.',
@@ -107,7 +117,8 @@ export function getIntentResults(command) {
 
   const days = getRequestedDays(command);
   const normalized = command.toLowerCase();
-  let selectedStatus = 'All';
+  const isFailureAnalysis = /why.*payments?.*(?:fail|declin)|analy[sz]e.*payment failures?|payment failure analysis|suggest.*payment.*solutions?/i.test(command);
+  let selectedStatus = isFailureAnalysis ? 'Failed' : 'All';
   if (/\\bfailed\\b|\\bfailure\\b|\\bdeclined\\b/.test(normalized)) selectedStatus = 'Failed';
   else if (/\\bsuccess(?:ful)?\\b|\\bcompleted\\b|\\bpaid\\b/.test(normalized)) selectedStatus = 'Successful';
   else if (/\\bpending\\b|\\bprocessing\\b|\\bawaiting\\b/.test(normalized)) selectedStatus = 'Pending';
@@ -136,6 +147,36 @@ export function getIntentResults(command) {
     return acc;
   }, {});
 
+  const failedRecords = records.filter(payment => payment.status === 'Failed');
+  const failureReasons = Object.entries(failedRecords.reduce((acc, payment) => {
+    const key = payment.reason;
+    if (!acc[key]) acc[key] = { reason:key, count:0, amount:0, methods:{}, providers:{} };
+    acc[key].count += 1;
+    acc[key].amount += payment.amount;
+    acc[key].methods[payment.method] = (acc[key].methods[payment.method] || 0) + 1;
+    acc[key].providers[payment.provider] = (acc[key].providers[payment.provider] || 0) + 1;
+    return acc;
+  }, {})).map(([reason, item]) => ({
+    ...item,
+    topMethod:Object.entries(item.methods).sort((a,b)=>b[1]-a[1])[0]?.[0] || 'Not available',
+    topProvider:Object.entries(item.providers).sort((a,b)=>b[1]-a[1])[0]?.[0] || 'Not available'
+  })).sort((a,b)=>b.count-a.count);
+
+  const recommendationMap = {
+    'Insufficient funds': { priority:'Customer action', recommendation:'Ask the customer to check their account balance or use another payment method.', action:'Offer an alternate payment method' },
+    'Card declined by issuer': { priority:'Issuer review', recommendation:'Ask the customer to contact their card issuer or retry with a different card.', action:'Suggest another card or issuer confirmation' },
+    'Bank server unavailable': { priority:'Provider / bank', recommendation:'Check bank and gateway status, then retry after the service is available.', action:'Review provider health and retry later' },
+    'Incorrect CVV': { priority:'Customer action', recommendation:'Ask the customer to re-enter the card security code carefully.', action:'Prompt secure card-detail re-entry' },
+    'Payment timed out': { priority:'Technical review', recommendation:'Inspect gateway response latency and timeout logs before retrying.', action:'Review gateway latency and timeout settings' },
+    'Card expired': { priority:'Customer action', recommendation:'Ask the customer to use an unexpired card or another payment method.', action:'Request an updated payment method' }
+  };
+  const recommendations = failureReasons.map(item => ({
+    reason:item.reason,
+    count:item.count,
+    amount:item.amount,
+    ...(recommendationMap[item.reason] || {priority:'Investigation',recommendation:'Review the gateway response and transaction logs for this failure reason.',action:'Investigate gateway response details'})
+  }));
+
   return {
     source:'DEMO DATASET',
     selectedStatus,
@@ -147,6 +188,14 @@ export function getIntentResults(command) {
     averageAmount:records.length ? Math.round(records.reduce((sum,payment)=>sum+payment.amount,0)/records.length) : 0,
     reasonBreakdown:Object.entries(reasonCounts).map(([reason,count])=>({reason,count})).sort((a,b)=>b.count-a.count),
     statusBreakdown:Object.entries(statusCounts).map(([status,count])=>({status,count})),
+    isFailureAnalysis,
+    failureAnalysis: isFailureAnalysis ? {
+      failedCount:failedRecords.length,
+      failedAmount:failedRecords.reduce((sum,payment)=>sum+payment.amount,0),
+      topReason:failureReasons[0] || null,
+      reasons:failureReasons,
+      recommendations
+    } : null,
     records
   };
 }
