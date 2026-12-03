@@ -73,15 +73,47 @@ function getRequestedDays(command) {
   return match ? Math.min(Math.max(Number(match[1]), 1), 90) : 3;
 }
 
+
+const additionalPayments = [
+  { id:'PAY-10501', customer:'Neha Kapoor', email:'neha.kapoor@example.com', amount:3299, method:'UPI', reason:'Payment completed', provider:'Razorpay', reference:'rzp_2N8P10501', status:'Successful', hoursAgo:2 },
+  { id:'PAY-10502', customer:'Rohan Das', email:'rohan.das@example.com', amount:7499, method:'Credit Card', reason:'Payment completed', provider:'Stripe', reference:'pi_5T4K10502', status:'Successful', hoursAgo:6 },
+  { id:'PAY-10503', customer:'Aditi Roy', email:'aditi.roy@example.com', amount:1599, method:'Debit Card', reason:'Payment completed', provider:'PayU', reference:'payu_8C3M10503', status:'Successful', hoursAgo:11 },
+  { id:'PAY-10504', customer:'Karan Shah', email:'karan.shah@example.com', amount:5299, method:'UPI', reason:'Payment completed', provider:'Razorpay', reference:'rzp_4Q7B10504', status:'Successful', hoursAgo:19 },
+  { id:'PAY-10505', customer:'Tara Bose', email:'tara.bose@example.com', amount:999, method:'Net Banking', reason:'Payment completed', provider:'PayU', reference:'payu_1A6D10505', status:'Successful', hoursAgo:28 },
+  { id:'PAY-10506', customer:'Manav Jain', email:'manav.jain@example.com', amount:2199, method:'UPI', reason:'Awaiting bank confirmation', provider:'Razorpay', reference:'rzp_9L2E10506', status:'Pending', hoursAgo:1 },
+  { id:'PAY-10507', customer:'Sara Ali', email:'sara.ali@example.com', amount:8999, method:'Credit Card', reason:'Awaiting payment gateway response', provider:'Stripe', reference:'pi_6V3H10507', status:'Pending', hoursAgo:5 },
+  { id:'PAY-10508', customer:'Yash Arora', email:'yash.arora@example.com', amount:1899, method:'UPI', reason:'Payment processing', provider:'Razorpay', reference:'rzp_7M5J10508', status:'Pending', hoursAgo:14 },
+  { id:'PAY-10509', customer:'Riya Sen', email:'riya.sen@example.com', amount:4199, method:'Net Banking', reason:'Awaiting bank confirmation', provider:'PayU', reference:'payu_3P8W10509', status:'Pending', hoursAgo:33 },
+  { id:'PAY-10510', customer:'Advik Nair', email:'advik.nair@example.com', amount:6499, method:'Debit Card', reason:'Payment processing', provider:'Stripe', reference:'pi_2R9X10510', status:'Pending', hoursAgo:58 },
+  { id:'PAY-10511', customer:'Mira Thomas', email:'mira.thomas@example.com', amount:2799, method:'UPI', reason:'Refund processed', provider:'Razorpay', reference:'rzp_8R2T10511', status:'Refunded', hoursAgo:20 },
+  { id:'PAY-10512', customer:'Ibrahim Khan', email:'ibrahim.khan@example.com', amount:1199, method:'Credit Card', reason:'Refund initiated', provider:'Stripe', reference:'pi_4Y6N10512', status:'Refunded', hoursAgo:43 },
+  { id:'PAY-10513', customer:'Pooja Iyer', email:'pooja.iyer@example.com', amount:3699, method:'Debit Card', reason:'Refund processed', provider:'PayU', reference:'payu_5D1G10513', status:'Refunded', hoursAgo:72 },
+  { id:'PAY-10514', customer:'Om Prakash', email:'om.prakash@example.com', amount:899, method:'UPI', reason:'Payment cancelled by customer', provider:'Razorpay', reference:'rzp_3J7C10514', status:'Cancelled', hoursAgo:9 },
+  { id:'PAY-10515', customer:'Kiara Paul', email:'kiara.paul@example.com', amount:5599, method:'Credit Card', reason:'Order cancelled before capture', provider:'Stripe', reference:'pi_7F2L10515', status:'Cancelled', hoursAgo:51 }
+];
+
 export function getIntentResults(command) {
-  if (!/failed\s+(?:transactions?|payments?)|payment\s+failures?/i.test(command)) return null;
+  if (!/payments?|transactions?|payment\\s+(?:failures?|status|records?)/i.test(command)) return null;
 
   const days = getRequestedDays(command);
+  const normalized = command.toLowerCase();
+  let selectedStatus = 'All';
+  if (/\\bfailed\\b|\\bfailure\\b|\\bdeclined\\b/.test(normalized)) selectedStatus = 'Failed';
+  else if (/\\bsuccess(?:ful)?\\b|\\bcompleted\\b|\\bpaid\\b/.test(normalized)) selectedStatus = 'Successful';
+  else if (/\\bpending\\b|\\bprocessing\\b|\\bawaiting\\b/.test(normalized)) selectedStatus = 'Pending';
+  else if (/\\brefund(?:ed)?\\b/.test(normalized)) selectedStatus = 'Refunded';
+  else if (/\\bcancelled\\b|\\bcanceled\\b/.test(normalized)) selectedStatus = 'Cancelled';
+
   const now = Date.now();
   const cutoff = now - days * 24 * 60 * 60 * 1000;
-  const records = demoPayments
-    .map(({hoursAgo, ...payment}) => ({...payment, createdAt:new Date(now - hoursAgo * 60 * 60 * 1000).toISOString(), status:'Failed'}))
+  const allDemo = [
+    ...demoPayments.map(payment => ({...payment,status:'Failed'})),
+    ...additionalPayments
+  ];
+  const records = allDemo
+    .map(({hoursAgo, ...payment}) => ({...payment, createdAt:new Date(now - hoursAgo * 60 * 60 * 1000).toISOString()}))
     .filter(payment => new Date(payment.createdAt).getTime() >= cutoff)
+    .filter(payment => selectedStatus === 'All' || payment.status === selectedStatus)
     .sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
 
   const reasonCounts = records.reduce((acc, payment) => {
@@ -89,14 +121,22 @@ export function getIntentResults(command) {
     return acc;
   }, {});
 
+  const statusCounts = records.reduce((acc, payment) => {
+    acc[payment.status] = (acc[payment.status] || 0) + 1;
+    return acc;
+  }, {});
+
   return {
     source:'DEMO DATASET',
+    selectedStatus,
+    title:selectedStatus === 'All' ? 'All transactions' : selectedStatus + ' payments',
     periodLabel:`Last ${days} days`,
     generatedAt:new Date(now).toISOString(),
     totalCount:records.length,
     totalAmount:records.reduce((sum,payment)=>sum+payment.amount,0),
     averageAmount:records.length ? Math.round(records.reduce((sum,payment)=>sum+payment.amount,0)/records.length) : 0,
     reasonBreakdown:Object.entries(reasonCounts).map(([reason,count])=>({reason,count})).sort((a,b)=>b.count-a.count),
+    statusBreakdown:Object.entries(statusCounts).map(([status,count])=>({status,count})),
     records
   };
 }
