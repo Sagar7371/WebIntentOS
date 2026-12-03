@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, BarChart3, CheckCircle2, Database, Eye, EyeOff, LockKeyhole, Mail, Plus, Search, ShieldCheck, Sparkles, Users, Workflow, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BarChart3, CheckCircle2, Database, Eye, EyeOff, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, Users, Workflow, X, Zap } from 'lucide-react';
 
 const examples = [
   'Find failed transactions today and summarize the main reasons.',
@@ -88,7 +88,7 @@ function Dashboard({ user, onLogout }) {
   const [loading,setLoading] = useState(false);
   const [page,setPage] = useState('command');
   const [workflows,setWorkflows] = useState([]);
-  const [activity,setActivity] = useState([]);
+  const [activity,setActivity] = useState([]);\n  const [sidebarOpen,setSidebarOpen] = useState(false);
 
   function navigate(nextPage) {
     setPage(nextPage);
@@ -118,17 +118,18 @@ function Dashboard({ user, onLogout }) {
   const pageTitle = page === 'command' ? 'Command center' : page === 'workflows' ? 'Workflows' : 'Activity history';
 
   return (
-    <div className="app">
+    <div className={`app ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
+      {sidebarOpen && <button className="sidebar-backdrop" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}/>}
       <aside className="sidebar">
         <div className="logo"><span>W</span> WebIntent<span className="violet">OS</span></div>
         <p className="label">WORKSPACE</p>
-        <button type="button" className={`nav ${page === 'command' ? 'active' : ''}`} onClick={()=>navigate('command')}><span>▦　Command center</span></button>
-        <button type="button" className={`nav ${page === 'workflows' ? 'active' : ''}`} onClick={()=>navigate('workflows')}><span>◇　Workflows</span><small>{workflows.length}</small></button>
-        <button type="button" className={`nav ${page === 'activity' ? 'active' : ''}`} onClick={()=>navigate('activity')}><span>◷　Activity history</span><small>{activity.length}</small></button>
+        <button type="button" className={`nav ${page === 'command' ? 'active' : ''}`} onClick={()=>{navigate('command');setSidebarOpen(false);}}><span>▦　Command center</span></button>
+        <button type="button" className={`nav ${page === 'workflows' ? 'active' : ''}`} onClick={()=>{navigate('workflows');setSidebarOpen(false);}}><span>◇　Workflows</span><small>{workflows.length}</small></button>
+        <button type="button" className={`nav ${page === 'activity' ? 'active' : ''}`} onClick={()=>{navigate('activity');setSidebarOpen(false);}}><span>◷　Activity history</span><small>{activity.length}</small></button>
         <div className="side-bottom">🛡️ Secure execution<br/><small>Permission checks enabled</small><hr/><b>{user}</b><small>Demo workspace</small><button className="logout-button" onClick={onLogout}>Sign out</button></div>
       </aside>
       <main>
-        <header><span>Workspace　›　<b>{pageTitle}</b></span><span className="online">● API connection · local</span></header>
+        <header><div className="header-left"><button type="button" className="sidebar-toggle" onClick={()=>setSidebarOpen(v=>!v)} aria-label={sidebarOpen?'Close sidebar':'Open sidebar'} title={sidebarOpen?'Close sidebar':'Open sidebar'}>{sidebarOpen?<X size={19}/>:<Menu size={19}/>}</button><span>Workspace　›　<b>{pageTitle}</b></span></div><span className="online">● API connection · local</span></header>
         <section className="content">
           {page === 'command' && <>
             <section className="command-landing">
