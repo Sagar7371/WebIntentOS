@@ -1538,3 +1538,44 @@ body:has(.command-landing), #root:has(.command-landing), .app:has(.command-landi
  .status-breakdown { padding:12px 9px; }
  .status-breakdown-row { grid-template-columns:72px minmax(40px,1fr) 55px; gap:7px; }
 }
+
+
+/* Feature 2: payment failure analysis and recommendations */
+.failure-analysis-panel { margin:0 0 16px; padding:19px; border:1px solid rgba(255,255,255,.95); border-radius:17px; background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,241,248,.72)); box-shadow:0 8px 24px rgba(111,74,125,.055); animation:riseIn .4s ease both; }
+.failure-analysis-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.failure-analysis-heading .eyebrow { margin:0 0 6px; font-size:8px; }
+.failure-analysis-heading h3 { margin:0; color:#1e2b43; font:800 18px 'Space Grotesk',sans-serif; }
+.failure-analysis-heading p { margin:5px 0 0; color:#748198; font-size:10px; font-weight:600; }
+.analysis-chip { display:inline-flex; align-items:center; gap:5px; flex-shrink:0; padding:6px 9px; border:1px solid #e7d7fa; border-radius:20px; color:#8246b5; background:#f7efff; font-size:9px; font-weight:800; }
+.failure-summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:13px; }
+.failure-summary-grid article { display:flex; flex-direction:column; gap:6px; min-width:0; padding:13px; border:1px solid rgba(255,255,255,.95); border-radius:12px; background:rgba(255,255,255,.78); }
+.failure-summary-grid article small { color:#718096; font-size:9px; font-weight:700; }
+.failure-summary-grid article b { overflow-wrap:anywhere; color:#24334c; font:800 21px 'Space Grotesk',sans-serif; }
+.failure-summary-grid article > span { color:#8b96a7; font-size:9px; font-weight:600; }
+.failure-summary-grid .top-reason-value { font-size:14px; line-height:1.35; }
+.failure-analysis-columns { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:12px; }
+.failure-reasons-card,.failure-advice-card { min-width:0; padding:15px; border:1px solid rgba(255,255,255,.95); border-radius:13px; background:rgba(255,255,255,.76); }
+.failure-reasons-card h4,.failure-advice-card h4 { margin:0 0 13px; color:#34445d; font-size:11px; font-weight:800; }
+.failure-analysis-row { margin-top:13px; }
+.failure-analysis-row-title { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; }
+.failure-analysis-row-title b { color:#53637a; font-size:9px; font-weight:800; }
+.failure-analysis-row-title span { color:#8793a4; font-size:9px; font-weight:700; white-space:nowrap; }
+.failure-analysis-track { height:7px; overflow:hidden; border-radius:20px; background:#f0eaf1; }
+.failure-analysis-track i { display:block; height:100%; border-radius:20px; background:linear-gradient(90deg,#df75a4,#a27be1); }
+.failure-advice-card article { position:relative; margin-top:9px; padding:11px; border:1px solid #f0e8f3; border-radius:10px; background:linear-gradient(120deg,#fff,#fff9fc); }
+.failure-advice-card article:first-of-type { margin-top:0; }
+.advice-priority { display:inline-block; margin-bottom:6px; padding:4px 7px; border-radius:15px; color:#8c579e; background:#f5eafa; font-size:8px; font-weight:800; }
+.failure-advice-card article > b { display:block; color:#34445d; font-size:10px; font-weight:800; }
+.failure-advice-card article p { margin:5px 0; color:#6e7c91; font-size:9px; line-height:1.55; }
+.failure-advice-card article small { color:#258260; font-size:8px; font-weight:800; line-height:1.5; }
+.failure-empty { color:#8390a2; font-size:10px; }
+.analysis-disclaimer { display:flex; align-items:flex-start; gap:7px; margin:13px 0 0; padding:9px 11px; border:1px solid #e5e7f2; border-radius:9px; color:#68778e; background:rgba(255,255,255,.65); font-size:9px; font-weight:600; line-height:1.5; }
+.analysis-disclaimer svg { flex-shrink:0; margin-top:1px; }
+@media(max-width:700px) {
+ .failure-analysis-panel { padding:13px 11px; }
+ .failure-analysis-heading { flex-direction:column; }
+ .failure-summary-grid { grid-template-columns:1fr; gap:7px; }
+ .failure-summary-grid article { padding:10px; }
+ .failure-analysis-columns { grid-template-columns:1fr; }
+ .failure-reasons-card,.failure-advice-card { padding:12px; }
+}
