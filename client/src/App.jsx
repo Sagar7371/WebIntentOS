@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, Sparkles, Workflow, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BarChart3, CheckCircle2, Database, Eye, EyeOff, LockKeyhole, Mail, Plus, Search, ShieldCheck, Sparkles, Users, Workflow, Zap } from 'lucide-react';
 
 const examples = [
   'Find failed transactions today and summarize the main reasons.',
@@ -131,9 +131,27 @@ function Dashboard({ user, onLogout }) {
         <header><span>Workspace　›　<b>{pageTitle}</b></span><span className="online">● API connection · local</span></header>
         <section className="content">
           {page === 'command' && <>
-            <div className="hero"><p className="eyebrow">✦ INTENT-BASED WORK AUTOMATION</p><h1>What would you like<br/>to get done?</h1><p>Describe your goal. WebIntentOS will turn it into a clear, permission-checked workflow.</p></div>
-            <section className="composer"><label>YOUR OBJECTIVE</label><textarea value={command} onChange={e=>setCommand(e.target.value)} placeholder="e.g. Find failed transactions today and generate a report..."/><div className="composer-bottom"><span>✧ Natural language command</span><button onClick={()=>preview()} disabled={!command.trim()||loading}>{loading?'Planning…':'Build workflow　↗'}</button></div></section>
-            <div className="examples"><b>TRY AN EXAMPLE</b>{examples.map(x=><button key={x} onClick={()=>preview(x)}>{x} ↗</button>)}</div>
+            <section className="command-landing">
+              <div className="command-hero">
+                <span className="hero-kicker"><Sparkles size={14}/> YOUR INTELLIGENT WORKFLOW ASSISTANT</span>
+                <h1>Your AI-powered workflow assistant,<br/><span>ready to get things done.</span></h1>
+                <p>Describe a goal, build a workflow, and understand every step before action is taken.</p>
+              </div>
+              <section className="composer">
+                <textarea aria-label="Describe your objective" value={command} onChange={e=>setCommand(e.target.value)} placeholder="Build a performance report with integrated segment creation..."/>
+                <div className="composer-bottom">
+                  <div className="composer-tools"><button type="button" className="composer-add" title="Add context" onClick={()=>document.querySelector('.composer textarea')?.focus()}><Plus size={17}/></button><span className="mode-chip">Intent mode <span>⌄</span></span><span className="mode-chip">Workflow planner <span>⌄</span></span></div>
+                  <button className="composer-send" onClick={()=>preview()} disabled={!command.trim()||loading} aria-label="Build workflow">{loading?'Planning…':<ArrowRight size={18}/>}</button>
+                </div>
+              </section>
+              <div className="starter-grid">
+                <button className="starter-card" onClick={()=>preview('Explore the database schema and identify key table relationships.')}><Search size={18}/><b>Explore schema</b><p>Browse tables and relationships in your data sources</p><span>Explore data <ArrowUpRight size={13}/></span></button>
+                <button className="starter-card" onClick={()=>preview('Generate a monthly revenue report and chart the trends.')}><BarChart3 size={18}/><b>Revenue insights</b><p>Create a report showing monthly revenue trends</p><span>Build report <ArrowUpRight size={13}/></span></button>
+                <button className="starter-card" onClick={()=>preview('Create a customer segmentation analysis based on purchase behavior.')}><Users size={18}/><b>Segment customers</b><p>Plan a customer segmentation analysis workflow</p><span>Build segment <ArrowUpRight size={13}/></span></button>
+                <button className="starter-card" onClick={()=>preview('Find the top customers by total purchase value.')}><Database size={18}/><b>Top customers</b><p>Identify high-value customers from sales data</p><span>Find customers <ArrowUpRight size={13}/></span></button>
+              </div>
+              <div className="landing-footnote"><ShieldCheck size={14}/> Secure by design <span>•</span> Preview before execution <span>•</span> You stay in control</div>
+            </section>
             {result && <section className="result"><div className="result-head"><div><p className="eyebrow">WORKFLOW PREVIEW</p><h2>{result.error?'Service unavailable':result.title}</h2></div><span className="pill">{result.error?'Not connected':'Preview only'}</span></div>{result.error?<p>{result.error}. Start the backend and retry.</p>:<><p className="muted">{result.summary}</p>{result.actions?.map((a,i)=><div className="action" key={a.id}><span>{i+1}</span><div><b>{a.label}</b><small>{a.description}</small></div><em>Planned</em></div>)}<p className="safe">🛡️ Preview only — no business data has been changed.</p></>}</section>}
             <section className="how"><p className="eyebrow">HOW IT WORKS</p><h2>From intent to outcome</h2><div className="grid">{[['01','✦','Understand intent','Identify the goal and required data'],['02','◇','Build workflow','Select the smallest valid action sequence'],['03','♧','Check permissions','Validate access before every action'],['04','✓','Execute and verify','Run approved tools and confirm results']].map(x=><article key={x[0]}><span className="num">{x[0]}</span><div className="ico">{x[1]}</div><h3>{x[2]}</h3><p>{x[3]}</p></article>)}</div></section>
             <section className="platform-section capability-section">
