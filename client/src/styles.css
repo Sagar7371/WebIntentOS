@@ -2435,3 +2435,244 @@ header.workspace-header .open-console-button {
     margin-left:0 !important;
   }
 }
+
+
+/* ===== Command Center visual match: pastel intent workspace ===== */
+.app:has(.command-landing) {
+  --intent-purple:#7627df;
+  --intent-violet:#9c42ee;
+  background:transparent!important;
+}
+.app:has(.command-landing) > .sidebar {
+  width:208px!important;
+  padding:22px 14px 18px!important;
+  background:linear-gradient(180deg,rgba(237,255,242,.96),rgba(248,244,255,.97) 58%,rgba(244,249,255,.98))!important;
+  border-right:1px solid rgba(214,226,239,.8)!important;
+  box-shadow:5px 0 25px rgba(71,73,133,.06)!important;
+}
+.app:has(.command-landing) > .sidebar .logo {
+  gap:5px!important;
+  min-height:48px!important;
+  margin:0 0 28px!important;
+  padding:0 5px 15px!important;
+  font-size:18px!important;
+  letter-spacing:-.6px!important;
+  border-bottom:0!important;
+}
+.app:has(.command-landing) > .sidebar .logo span:first-child {
+  width:37px!important;height:37px!important;flex-basis:37px!important;
+  border-radius:11px!important;
+  background:linear-gradient(145deg,#b44cff,#6422d8)!important;
+  box-shadow:0 6px 16px rgba(133,52,225,.25)!important;
+}
+.app:has(.command-landing) > .sidebar .logo .violet {color:#7026d9!important}
+.app:has(.command-landing) > .sidebar .label {display:none!important}
+.app:has(.command-landing) > .sidebar .nav {
+  min-height:41px!important;
+  margin:4px 0!important;
+  padding:0 12px!important;
+  border-radius:11px!important;
+  color:#1d2437!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.app:has(.command-landing) > .sidebar .nav.active {
+  color:#fff!important;
+  background:linear-gradient(105deg,#a43df0,#6420d5)!important;
+  box-shadow:0 5px 13px rgba(121,43,215,.24)!important;
+}
+.app:has(.command-landing) > .sidebar .nav:hover:not(.active) {
+  color:#7128d6!important;background:rgba(255,255,255,.7)!important;
+}
+.app:has(.command-landing) > .sidebar .side-bottom {
+  margin-top:auto!important;
+  padding:14px!important;
+  border:1px solid rgba(255,255,255,.7)!important;
+  border-radius:16px!important;
+  color:#fff!important;
+  background:linear-gradient(145deg,#a84bf0,#5d24ce)!important;
+  box-shadow:0 10px 25px rgba(111,46,202,.2)!important;
+}
+.app:has(.command-landing) > .sidebar .side-bottom small,
+.app:has(.command-landing) > .sidebar .side-bottom b {color:#fff!important}
+.app:has(.command-landing) > .sidebar .side-bottom hr {border-color:rgba(255,255,255,.25)!important}
+.app:has(.command-landing) > main {
+  width:calc(100% - 208px)!important;
+  margin-left:208px!important;
+}
+.app:has(.command-landing).sidebar-closed > main {
+  width:100%!important;margin-left:0!important;
+}
+.app:has(.command-landing) > main > header.workspace-header {
+  min-height:68px!important;height:68px!important;
+  padding:8px 24px!important;
+  gap:16px!important;
+  background:rgba(255,255,255,.34)!important;
+  border-bottom:1px solid rgba(223,224,243,.58)!important;
+  box-shadow:none!important;
+}
+.app:has(.command-landing) > main > header .header-left {
+  flex:1 1 auto!important;gap:18px!important;
+}
+.app:has(.command-landing) > main > header .header-brand {display:none!important}
+.app:has(.command-landing) > main > header .header-brand-toggle {gap:0!important}
+.app:has(.command-landing) > main > header .sidebar-toggle {
+  width:34px!important;height:34px!important;flex-basis:34px!important;
+  color:#111827!important;background:transparent!important;border:0!important;
+}
+.app:has(.command-landing) > main > header .breadcrumb {
+  color:#15172a!important;font-size:12px!important;font-weight:750!important;
+}
+.app:has(.command-landing) > main > header .breadcrumb > b,
+.app:has(.command-landing) > main > header .breadcrumb .breadcrumb-current {color:#15172a!important}
+.app:has(.command-landing) > main > header .header-actions {
+  display:flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;
+  gap:12px!important;padding:0!important;position:relative!important;
+}
+.app:has(.command-landing) > main > header .header-notification-wrap,
+.app:has(.command-landing) > main > header .header-online-indicator {
+  position:static!important;display:block!important;
+}
+.app:has(.command-landing) > main > header .header-online-indicator {display:none!important}
+.app:has(.command-landing) > main > header .header-icon-button {
+  width:38px!important;height:38px!important;color:#22223b!important;
+  background:rgba(255,255,255,.75)!important;border:1px solid rgba(220,218,244,.8)!important;
+}
+.app:has(.command-landing) > main > header .profile-trigger {
+  min-width:174px!important;min-height:42px!important;padding:3px 8px!important;
+  background:rgba(255,255,255,.72)!important;border:1px solid rgba(221,218,243,.7)!important;
+  border-radius:13px!important;
+}
+.app:has(.command-landing) > main > header .profile-copy b {color:#16172b!important}
+.app:has(.command-landing) > main > header .profile-copy small {color:#596078!important}
+.app:has(.command-landing) > main > header .open-console-button {
+  width:auto!important;min-width:150px!important;min-height:40px!important;
+  padding:0 15px!important;border-radius:12px!important;
+  background:linear-gradient(110deg,#a13cf0,#6421d5)!important;
+  box-shadow:0 7px 17px rgba(113,37,209,.22)!important;
+}
+.app:has(.command-landing) > main > .content {
+  width:100%!important;max-width:none!important;
+  margin:0!important;padding:18px clamp(24px,3.4vw,48px) 22px!important;
+}
+.command-landing {max-width:1120px;margin:0 auto!important;padding-top:0!important}
+.command-hero {margin:0 auto 25px!important;text-align:center!important}
+.command-hero .hero-kicker,
+.hero-kicker {
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  padding:9px 17px!important;border:1px solid rgba(255,255,255,.82)!important;
+  border-radius:30px!important;color:#262447!important;
+  background:rgba(255,255,255,.58)!important;
+  box-shadow:0 5px 18px rgba(105,81,160,.08)!important;
+  font-size:10px!important;font-weight:850!important;letter-spacing:1.45px!important;
+}
+.command-hero h1 {
+  margin:16px 0 10px!important;color:#11142b!important;
+  font:800 clamp(31px,3.2vw,42px)/1.13 'Space Grotesk',sans-serif!important;
+  letter-spacing:-1.65px!important;
+}
+.command-hero h1 span {
+  color:#6d27cb!important;
+  background:linear-gradient(90deg,#6926ca,#9a36e6)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+.command-hero > p {margin:0!important;color:#454b70!important;font-size:13px!important}
+.command-landing .composer {
+  max-width:905px!important;min-height:124px!important;margin:0 auto!important;
+  padding:13px 18px!important;border:2px solid #b64bf0!important;
+  border-radius:22px!important;background:rgba(255,255,255,.72)!important;
+  box-shadow:0 12px 26px rgba(115,47,203,.17),0 0 0 5px rgba(190,110,242,.06)!important;
+}
+.command-landing .composer textarea {
+  min-height:48px!important;padding:4px 4px 9px!important;
+  color:#29304d!important;font-size:14px!important;resize:none!important;
+}
+.command-landing .composer textarea::placeholder {color:#525875!important;opacity:1!important}
+.command-landing .composer-bottom {
+  padding-top:9px!important;border-top:0!important;
+}
+.command-landing .composer-tools {display:flex!important;align-items:center!important;gap:10px!important}
+.command-landing .composer .composer-add {
+  display:grid!important;place-items:center!important;width:37px!important;height:36px!important;
+  padding:0!important;border-radius:11px!important;background:linear-gradient(145deg,#ad3df0,#6720d5)!important;
+}
+.command-landing .mode-chip {
+  display:inline-flex!important;align-items:center!important;gap:10px!important;
+  padding:9px 12px!important;border-radius:18px!important;color:#282b48!important;
+  background:rgba(245,241,255,.88)!important;font-size:11px!important;font-weight:700!important;
+}
+.command-landing .composer .composer-send {
+  display:grid!important;place-items:center!important;width:45px!important;height:38px!important;
+  padding:0!important;border-radius:12px!important;background:linear-gradient(145deg,#a33df0,#6220d5)!important;
+}
+.starter-grid {
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:17px!important;margin:34px auto 25px!important;max-width:1040px!important;
+}
+.starter-card {
+  position:relative!important;min-height:132px!important;padding:17px 18px!important;
+  border:1px solid rgba(255,255,255,.9)!important;border-radius:17px!important;
+  color:#15172d!important;text-align:left!important;
+  background:rgba(255,255,255,.48)!important;
+  box-shadow:0 7px 19px rgba(73,70,126,.07)!important;
+  backdrop-filter:blur(12px)!important;
+}
+.starter-card:nth-child(1){background:linear-gradient(135deg,rgba(215,255,232,.86),rgba(238,255,249,.72))!important}
+.starter-card:nth-child(2){background:linear-gradient(135deg,rgba(245,229,255,.85),rgba(255,245,255,.72))!important}
+.starter-card:nth-child(3){background:linear-gradient(135deg,rgba(255,231,226,.85),rgba(255,247,242,.75))!important}
+.starter-card:nth-child(4){background:linear-gradient(135deg,rgba(220,242,255,.9),rgba(240,249,255,.76))!important}
+.starter-card > svg {color:#7728d9!important;margin-bottom:10px!important}
+.starter-card b {display:block!important;margin-bottom:5px!important;font-size:14px!important;font-weight:850!important}
+.starter-card p {margin:0!important;color:#46506d!important;font-size:11px!important;line-height:1.5!important}
+.starter-card > span {display:none!important}
+.starter-card:hover {transform:translateY(-4px)!important;box-shadow:0 13px 25px rgba(91,57,154,.13)!important}
+.recent-prompts {max-width:1040px;margin:24px auto 0}
+.recent-prompts-heading {display:flex;align-items:center;justify-content:space-between;margin:0 5px 10px}
+.recent-prompts-heading h2 {display:flex;align-items:center;gap:9px;margin:0;color:#17182e;font-size:15px;font-weight:850}
+.recent-prompts-heading button {display:flex;align-items:center;gap:6px;border:0;color:#6b2bd0;background:transparent;font-size:11px;font-weight:800;cursor:pointer}
+.recent-prompts-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.recent-prompts-grid button {
+  display:flex;align-items:center;gap:12px;min-width:0;min-height:43px;padding:9px 14px;
+  border:1px solid rgba(255,255,255,.9);border-radius:12px;color:#252943;
+  background:rgba(255,255,255,.55);box-shadow:0 5px 15px rgba(83,66,137,.06);
+  text-align:left;font-size:11px;font-weight:700;cursor:pointer;
+}
+.recent-prompts-grid button svg {flex:0 0 auto;color:#7430d7}
+.recent-prompts-grid button:hover {transform:translateY(-2px);background:#fff}
+.landing-footnote {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:14px!important;margin:25px auto 0!important;color:#424766!important;font-size:10px!important;
+}
+.landing-footnote i {height:15px;border-left:1px solid rgba(72,73,113,.35)}
+.landing-footnote .online-dot {width:9px;height:9px;border-radius:50%;background:#28d36c}
+@media(max-width:1000px) {
+ .app:has(.command-landing) > .sidebar {width:208px!important}
+ .app:has(.command-landing) > main {width:calc(100% - 208px)!important;margin-left:208px!important}
+ .starter-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:800px) {
+ .app:has(.command-landing) > main,
+ .app:has(.command-landing).sidebar-open > main,
+ .app:has(.command-landing).sidebar-closed > main {width:100%!important;margin-left:0!important}
+ .app:has(.command-landing) > main > .content {padding:22px 16px 30px!important}
+ .app:has(.command-landing) > main > header.workspace-header {height:auto!important;min-height:66px!important;padding:8px 12px!important}
+ .app:has(.command-landing) > main > header .header-actions {gap:6px!important}
+ .app:has(.command-landing) > main > header .profile-trigger {min-width:0!important}
+ .app:has(.command-landing) > main > header .open-console-button {min-width:0!important;padding:0 10px!important}
+ .recent-prompts-grid {grid-template-columns:1fr!important}
+}
+@media(max-width:560px) {
+ .command-hero h1 {font-size:29px!important;letter-spacing:-1px!important}
+ .command-hero > p {font-size:11px!important}
+ .starter-grid {gap:9px!important;margin-top:22px!important}
+ .starter-card {min-height:138px!important;padding:13px!important}
+ .starter-card b {font-size:12px!important}
+ .starter-card p {font-size:9px!important}
+ .command-landing .composer {padding:11px!important}
+ .command-landing .mode-chip {font-size:9px!important;padding:8px!important}
+ .landing-footnote {flex-wrap:wrap!important;gap:8px!important;font-size:8px!important}
+}
