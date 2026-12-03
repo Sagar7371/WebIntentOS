@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap } from 'lucide-react';
 
 const examples = [
@@ -94,6 +94,12 @@ function Dashboard({ user, onLogout }) {
   const [activity,setActivity] = useState([]);
   const [sidebarOpen,setSidebarOpen] = useState(false);
 
+  useEffect(() => {
+    if (result || dataResults) {
+      requestAnimationFrame(() => document.getElementById('search-results')?.scrollIntoView({behavior:'smooth',block:'start'}));
+    }
+  }, [result,dataResults]);
+
   function navigate(nextPage) {
     setPage(nextPage);
     setResult(null);
@@ -173,13 +179,13 @@ function Dashboard({ user, onLogout }) {
                 const rows=visiblePayments.map(r=>[r.id,r.reference,r.customer,r.email,r.amount,r.method,r.provider,r.reason,r.createdAt,r.status]);
                 const csv=[headers,...rows].map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(',')).join('\\n');
                 const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
-                const link=document.createElement('a');link.href=url;link.download='webintentos-failed-payments.csv';link.click();URL.revokeObjectURL(url);
+                const link=document.createElement('a');link.href=url;link.download='webintentos-transactions.csv';link.click();URL.revokeObjectURL(url);
               };
               const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(value);
-              const failureRate=dataResults.records.length ? Math.round(dataResults.records.length/Math.max(dataResults.records.length,1)*100) : 0;
-              return <section className="transaction-dashboard">
+              const failedCount=visiblePayments.filter(r=>r.status==='Failed').length;\n              const failureRate=visiblePayments.length ? Math.round(failedCount/visiblePayments.length*100) : 0;
+              return <section id="search-results" className={`transaction-dashboard status-${dataResults.selectedStatus.toLowerCase()}`}>
                 <div className="transaction-toolbar">
-                  <div className="transaction-title"><span className="transaction-title-icon"><CreditCard size={25}/></span><div><h2>Transaction <em>Details</em></h2><p>Showing {visiblePayments.length} matching records</p></div></div>
+                  <div className="transaction-title"><span className="transaction-title-icon"><CreditCard size={25}/></span><div><h2>{dataResults.title || 'Transaction Details'}</h2><p>Showing {visiblePayments.length} matching records</p></div></div>
                   <div className="transaction-controls">
                     <label className="transaction-search"><Search size={17}/><input value={paymentSearch} onChange={e=>setPaymentSearch(e.target.value)} placeholder="Search by ID, customer or amount..."/>{paymentSearch&&<button onClick={()=>setPaymentSearch('')} aria-label="Clear search"><X size={15}/></button>}</label>
                     <label className="period-select"><CalendarDays size={17}/><select value={paymentPeriod} onChange={e=>setPaymentPeriod(e.target.value)}><option value="1">Last 24 Hours</option><option value="3">Last 3 Days</option><option value="7">Last 7 Days</option><option value="30">Last 30 Days</option><option value="90">Last 90 Days</option></select></label>
@@ -188,13 +194,13 @@ function Dashboard({ user, onLogout }) {
                 </div>
                 <div className="transaction-kpis">
                   <article className="kpi-total"><span className="kpi-icon"><CreditCard size={22}/></span><div><small>Total Transactions</small><b>{visiblePayments.length}</b></div></article>
-                  <article className="kpi-failed"><span className="kpi-icon"><XCircle size={23}/></span><div><small>Failed Transactions</small><b>{visiblePayments.filter(r=>r.status==='Failed').length}</b></div></article>
+                  <article className="kpi-failed"><span className="kpi-icon"><XCircle size={23}/></span><div><small>Failed Transactions</small><b>{failedCount}</b></div></article>
                   <article className="kpi-amount"><span className="kpi-icon"><IndianRupee size={23}/></span><div><small>Total Amount</small><b>{money(totalAmount)}</b></div></article>
                   <article className="kpi-rate"><span className="kpi-icon"><TrendingUp size={22}/></span><div><small>Failure Rate</small><b>{failureRate}%</b></div></article>
                 </div>
                 <div className="transaction-table-card">
                   <div className="transaction-table-wrap"><table className="transaction-table"><thead><tr><th><Layers size={14}/> Transaction</th><th><Users size={14}/> Customer</th><th><IndianRupee size={14}/> Amount</th><th><CreditCard size={14}/> Payment Method</th><th><AlertTriangle size={14}/> Failure Reason</th><th><Clock size={14}/> Date & Time</th><th><Layers size={14}/> Status</th></tr></thead>
-                  <tbody>{visiblePayments.map(record=><tr key={record.id}><td><span className="transaction-id-bar"/><div><b>{record.id}</b><small>{record.reference}</small></div></td><td><div className="customer-cell"><span>{record.customer.split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase()}</span><div><b>{record.customer}</b><small>{record.email}</small></div></div></td><td><b className="transaction-amount">{money(record.amount)}</b></td><td><b>{record.method}</b><small>{record.provider}</small></td><td><span className="failure-reason">{record.reason}</span></td><td><span className="date-cell"><CalendarDays size={14}/>{new Date(record.createdAt).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true})}</span></td><td><span className="transaction-failed"><X size={13}/> Failed</span></td></tr>)}</tbody></table>
+                  <tbody>{visiblePayments.map(record=><tr key={record.id}><td><span className="transaction-id-bar"/><div><b>{record.id}</b><small>{record.reference}</small></div></td><td><div className="customer-cell"><span>{record.customer.split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase()}</span><div><b>{record.customer}</b><small>{record.email}</small></div></div></td><td><b className="transaction-amount">{money(record.amount)}</b></td><td><b>{record.method}</b><small>{record.provider}</small></td><td><span className="failure-reason">{record.reason}</span></td><td><span className="date-cell"><CalendarDays size={14}/>{new Date(record.createdAt).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true})}</span></td><td><span className={`transaction-status-pill status-${record.status.toLowerCase()}`}>{record.status==='Failed'?<X size={13}/>:record.status==='Successful'?<CheckCircle2 size={13}/>:record.status==='Pending'?<Clock size={13}/>:record.status==='Refunded'?<IndianRupee size={13}/>:<XCircle size={13}/>} {record.status}</span></td></tr>)}</tbody></table>
                   {visiblePayments.length===0&&<div className="transaction-empty"><Search size={25}/><b>No matching transactions</b><span>Try another search term or expand the date range.</span></div>}
                   </div>
                 </div>
