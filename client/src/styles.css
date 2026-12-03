@@ -1501,3 +1501,40 @@ body:has(.command-landing), #root:has(.command-landing), .app:has(.command-landi
 .status-pending .transaction-title h2 em { color:#b27a14; }
 .status-refunded .transaction-title h2 em { color:#8c4fc4; }
 .status-cancelled .transaction-title h2 em { color:#66758b; }
+
+
+/* Payment intelligence insights panel */
+.payment-insights { margin:0 0 16px; padding:18px; border:1px solid rgba(255,255,255,.92); border-radius:16px; background:rgba(255,255,255,.58); box-shadow:0 6px 20px rgba(80,91,127,.04); }
+.insights-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:15px; }
+.insights-heading .eyebrow { margin:0 0 5px; font-size:8px; }
+.insights-heading h3 { margin:0; color:#1e2b43; font:800 16px 'Space Grotesk',sans-serif; }
+.insights-heading p { margin:5px 0 0; color:#748198; font-size:10px; font-weight:600; }
+.insights-live { flex-shrink:0; padding:6px 8px; border:1px solid #d7eee3; border-radius:20px; color:#258260; background:#effbf5; font-size:8px; font-weight:800; letter-spacing:.5px; }
+.insights-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.insights-grid article { display:flex; flex-direction:column; gap:7px; min-width:0; padding:13px; border:1px solid rgba(255,255,255,.9); border-radius:12px; background:rgba(255,255,255,.67); }
+.insights-grid article small { color:#6e7d91; font-size:9px; font-weight:700; }
+.insights-grid article b { overflow-wrap:anywhere; color:#1d2b43; font:800 clamp(17px,2vw,22px) 'Space Grotesk',sans-serif; }
+.insights-grid article span { font-size:9px; font-weight:700; }
+.insight-green { color:#13845e; }
+.insight-amber { color:#a16b13; }
+.insight-violet { color:#8650b7; }
+.status-breakdown { margin-top:15px; padding:14px; border:1px solid rgba(255,255,255,.88); border-radius:12px; background:rgba(255,255,255,.55); }
+.status-breakdown h4 { margin:0 0 13px; color:#35445c; font-size:11px; font-weight:800; }
+.status-breakdown-row { display:grid; grid-template-columns:85px minmax(60px,1fr) 65px; align-items:center; gap:10px; margin-top:10px; }
+.status-breakdown-row > span { color:#56677e; font-size:9px; font-weight:700; }
+.status-breakdown-row > div { height:7px; overflow:hidden; border-radius:20px; background:#edf0f5; }
+.status-breakdown-row > div i { display:block; height:100%; border-radius:20px; transition:width .35s ease; }
+.bar-successful { background:linear-gradient(90deg,#50c69a,#9be7c3); }
+.bar-failed { background:linear-gradient(90deg,#e56b8b,#f6a6b9); }
+.bar-pending { background:linear-gradient(90deg,#e5b44d,#f7d88c); }
+.bar-refunded { background:linear-gradient(90deg,#9c70d0,#c7a7ed); }
+.bar-cancelled { background:linear-gradient(90deg,#8291a5,#bac4d0); }
+.status-breakdown-row > b { color:#3c4b62; text-align:right; font-size:9px; font-weight:800; white-space:nowrap; }
+.status-breakdown-row > b small { color:#8995a5; font-size:8px; font-weight:600; }
+@media(max-width:650px) {
+ .payment-insights { padding:13px 11px; }
+ .insights-grid { grid-template-columns:1fr; gap:7px; }
+ .insights-grid article { padding:10px; }
+ .status-breakdown { padding:12px 9px; }
+ .status-breakdown-row { grid-template-columns:72px minmax(40px,1fr) 55px; gap:7px; }
+}
