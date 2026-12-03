@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap } from 'lucide-react';
 
 const examples = [
   'Find failed transactions today and summarize the main reasons.',
@@ -90,6 +90,7 @@ function Dashboard({ user, onLogout }) {
   const [paymentPeriod,setPaymentPeriod] = useState('3');
   const [loading,setLoading] = useState(false);
   const [page,setPage] = useState('command');
+  const [pageHistory,setPageHistory] = useState([]);
   const [workflows,setWorkflows] = useState([]);
   const [activity,setActivity] = useState([]);
   const [sidebarOpen,setSidebarOpen] = useState(false);
@@ -103,9 +104,26 @@ function Dashboard({ user, onLogout }) {
   }, [result,dataResults]);
 
   function navigate(nextPage) {
+    if (nextPage !== page) setPageHistory(prev => [...prev, page]);
     setPage(nextPage);
     setResult(null);
     setDataResults(null);
+  }
+
+
+  function goBack() {
+    if (!pageHistory.length) {
+      navigate('command');
+      return;
+    }
+    const previousPage = pageHistory[pageHistory.length - 1];
+    setPageHistory(prev => prev.slice(0, -1));
+    setPage(previousPage);
+    setResult(null);
+    setDataResults(null);
+    setSidebarOpen(false);
+    setProfileOpen(false);
+    setNotificationsOpen(false);
   }
 
   async function preview(value=command) {
@@ -177,6 +195,7 @@ function Dashboard({ user, onLogout }) {
           </div>
         </header>
         <section className="content">
+          {pageHistory.length > 0 && <div className="section-backbar"><button type="button" className="section-back-button" onClick={goBack}><ArrowLeft size={17}/> <span>Back</span></button><span className="section-back-context">Back to previous section</span></div>}
           {page === 'command' && <>
             <section className="command-landing">
               <div className="command-hero">
