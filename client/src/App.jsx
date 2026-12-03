@@ -151,13 +151,13 @@ function Dashboard({ user, onLogout }) {
         <div className="side-bottom">🛡️ Secure execution<br/><small>Permission checks enabled</small><hr/><b>{user}</b><small>Demo workspace</small><button className="logout-button" onClick={onLogout}>Sign out</button></div>
       </aside>
       <main>
-        <header className="workspace-header">
+        <header className="workspace-header" style={{background:"#eafbf1",color:"#17324d",minHeight:"96px",height:"auto",overflow:"visible",borderBottom:"1px solid #cfe9dc",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"12px 28px",boxSizing:"border-box"}}>
           <div className="header-left">
             <div className="header-brand-toggle">
-              <div className="header-brand"><span className="header-brand-mark">W</span><span>WebIntent<strong>OS</strong></span></div>
+              <div className="header-brand" style={{color:"#17324d",opacity:1,visibility:"visible",fontSize:"15px",fontWeight:850,display:"flex",alignItems:"center",gap:"8px"}}><span className="header-brand-mark">W</span><span style={{color:"#17324d",opacity:1,visibility:"visible"}}>WebIntent<strong style={{color:"#2869d8"}}>OS</strong></span></div>
               <button type="button" className="sidebar-toggle" onClick={()=>setSidebarOpen(v=>!v)} aria-label={sidebarOpen?'Close sidebar':'Open sidebar'} title={sidebarOpen?'Close sidebar':'Open sidebar'}>{sidebarOpen?<X size={19}/>:<Menu size={19}/>}</button>
             </div>
-            <span className="breadcrumb"><b>Workspace</b><span className="breadcrumb-separator">›</span><b className="breadcrumb-current">{pageTitle}</b></span>
+            <span className="breadcrumb" style={{display:"flex",alignItems:"center",gap:"12px",color:"#29445f",opacity:1,visibility:"visible",fontSize:"13px",fontWeight:800}}><b style={{color:"#29445f",opacity:1,visibility:"visible"}}>Workspace</b><span className="breadcrumb-separator" style={{color:"#527d9c"}}>›</span><b className="breadcrumb-current" style={{color:"#142b45",opacity:1,visibility:"visible",fontWeight:900}}>{pageTitle}</b></span>
           </div>
           <div className="header-actions">
             <div className="header-notification-wrap">
@@ -168,12 +168,12 @@ function Dashboard({ user, onLogout }) {
             <div className="profile-wrap">
               <button type="button" className={`profile-trigger ${profileOpen?'is-open':''}`} onClick={()=>{setProfileOpen(v=>!v);setNotificationsOpen(false);}}>
                 <span className="profile-avatar">{(user||'W').trim().charAt(0).toUpperCase()}</span>
-                <span className="profile-copy"><b>{user}</b><small>Workspace Admin</small></span>
-                <span className="profile-chevron">⌄</span>
+                <span className="profile-copy" style={{display:"flex",flexDirection:"column",gap:"4px",opacity:1,visibility:"visible"}}><b style={{display:"block",color:"#17324d",fontSize:"12px",fontWeight:850,opacity:1,visibility:"visible"}}>{user}</b><small style={{display:"block",color:"#526b83",fontSize:"10px",fontWeight:700,opacity:1,visibility:"visible"}}>Workspace Admin</small></span>
+                <span className="profile-chevron" style={{color:"#29445f",opacity:1}}>⌄</span>
               </button>
               {profileOpen && <div className="header-popover profile-popover"><div className="profile-popover-user"><span className="profile-avatar">{(user||'W').trim().charAt(0).toUpperCase()}</span><span><b>{user}</b><small>Workspace Admin</small></span></div><button type="button" onClick={()=>{setProfileOpen(false);navigate('security');}}>Security & permissions</button><button type="button" onClick={onLogout}>Sign out <ArrowRight size={14}/></button></div>}
             </div>
-            <button type="button" className="open-console-button" onClick={()=>{navigate('command');setSidebarOpen(false);setProfileOpen(false);setNotificationsOpen(false);}}>Open Console <ArrowRight size={18}/></button>
+            <button type="button" className="open-console-button" style={{display:"flex",alignItems:"center",justifyContent:"space-between",minWidth:"180px",minHeight:"44px",color:"#ffffff",background:"linear-gradient(110deg,#347df1,#5148ed 55%,#702de1)",fontSize:"12px",fontWeight:850,opacity:1,visibility:"visible"}} onClick={()=>{navigate('command');setSidebarOpen(false);setProfileOpen(false);setNotificationsOpen(false);}}>Open Console <ArrowRight size={18}/></button>
           </div>
         </header>
         <section className="content">
