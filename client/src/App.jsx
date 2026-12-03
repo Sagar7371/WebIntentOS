@@ -88,7 +88,8 @@ function Dashboard({ user, onLogout }) {
   const [loading,setLoading] = useState(false);
   const [page,setPage] = useState('command');
   const [workflows,setWorkflows] = useState([]);
-  const [activity,setActivity] = useState([]);\n  const [sidebarOpen,setSidebarOpen] = useState(false);
+  const [activity,setActivity] = useState([]);
+  const [sidebarOpen,setSidebarOpen] = useState(false);
 
   function navigate(nextPage) {
     setPage(nextPage);
