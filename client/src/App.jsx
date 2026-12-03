@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, BarChart3, CheckCircle2, Database, Eye, EyeOff, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, Users, Workflow, X, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap } from 'lucide-react';
 
 const examples = [
   'Find failed transactions today and summarize the main reasons.',
@@ -85,7 +85,7 @@ function AuthScreen({ onContinue }) {
 function Dashboard({ user, onLogout }) {
   const [command,setCommand] = useState('');
   const [result,setResult] = useState(null);
-  const [dataResults,setDataResults] = useState(null);
+  const [dataResults,setDataResults] = useState(null);\n  const [paymentSearch,setPaymentSearch] = useState('');\n  const [paymentPeriod,setPaymentPeriod] = useState('3');
   const [loading,setLoading] = useState(false);
   const [page,setPage] = useState('command');
   const [workflows,setWorkflows] = useState([]);
@@ -158,19 +158,47 @@ function Dashboard({ user, onLogout }) {
               <div className="landing-footnote"><ShieldCheck size={14}/> Secure by design <span>•</span> Preview before execution <span>•</span> You stay in control</div>
             </section>
             {result && <section className="result"><div className="result-head"><div><p className="eyebrow">WORKFLOW PREVIEW</p><h2>{result.error?'Service unavailable':result.title}</h2></div><span className="pill">{result.error?'Not connected':'Preview only'}</span></div>{result.error?<p>{result.error}. Start the backend and retry.</p>:<><p className="muted">{result.summary}</p>{result.actions?.map((a,i)=><div className="action" key={a.id}><span>{i+1}</span><div><b>{a.label}</b><small>{a.description}</small></div><em>Planned</em></div>)}<p className="safe">🛡️ Preview only — no business data has been changed.</p></>}</section>}
-            {dataResults && <section className="data-results">
-              <div className="data-results-head"><div><p className="eyebrow">MATCHING RECORDS · {dataResults.source}</p><h2>Failed payments</h2><p>{dataResults.periodLabel} · Generated {new Date(dataResults.generatedAt).toLocaleString()}</p></div><span className="data-status">Demo data</span></div>
-              <div className="data-kpis">
-                <article><span>Total failed</span><b>{dataResults.totalCount}</b><small>transactions</small></article>
-                <article><span>Failed value</span><b>{new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(dataResults.totalAmount)}</b><small>total amount</small></article>
-                <article><span>Average value</span><b>{new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(dataResults.averageAmount)}</b><small>per failed payment</small></article>
-              </div>
-              <div className="reason-panel"><h3>Failure reason breakdown</h3>{dataResults.reasonBreakdown.length ? dataResults.reasonBreakdown.map(item=><div className="reason-row" key={item.reason}><span>{item.reason}</span><div><i style={{width:`${Math.round(item.count/Math.max(dataResults.totalCount,1)*100)}%`}}/></div><b>{item.count}</b></div>) : <p>No failed payments found in this period.</p>}</div>
-              <div className="records-panel"><div className="records-title"><div><h3>Transaction details</h3><p>Showing {dataResults.records.length} matching records</p></div><span>{dataResults.periodLabel}</span></div>
-                {dataResults.records.length ? <div className="records-table-wrap"><table className="payments-table"><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Payment method</th><th>Failure reason</th><th>Date & time</th><th>Status</th></tr></thead><tbody>{dataResults.records.map(record=><tr key={record.id}><td><b>{record.id}</b><small>{record.reference}</small></td><td><b>{record.customer}</b><small>{record.email}</small></td><td className="amount-cell">{new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(record.amount)}</td><td>{record.method}<small>{record.provider}</small></td><td>{record.reason}</td><td>{new Date(record.createdAt).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td><span className="failed-pill">{record.status}</span></td></tr>)}</tbody></table></div> : <div className="no-records">No failed payments found for {dataResults.periodLabel.toLowerCase()}.</div>}
-              </div>
-              <p className="demo-disclaimer"><ShieldCheck size={15}/> These are sample records for the hackathon demo. Connect a real payment database to display live transactions.</p>
-            </section>}
+            {dataResults && (() => {
+              const visiblePayments = dataResults.records.filter(record => {
+                const q = paymentSearch.trim().toLowerCase();
+                const matchesSearch = !q || [record.id,record.customer,record.email,String(record.amount),record.method,record.reason,record.reference].some(value=>String(value).toLowerCase().includes(q));
+                const matchesPeriod = Date.now() - new Date(record.createdAt).getTime() <= Number(paymentPeriod) * 86400000;
+                return matchesSearch && matchesPeriod;
+              });
+              const totalAmount = visiblePayments.reduce((sum,record)=>sum+record.amount,0);
+              const exportPayments = () => {
+                const headers=['Transaction ID','Reference','Customer','Email','Amount (INR)','Payment Method','Provider','Failure Reason','Date & Time','Status'];
+                const rows=visiblePayments.map(r=>[r.id,r.reference,r.customer,r.email,r.amount,r.method,r.provider,r.reason,r.createdAt,r.status]);
+                const csv=[headers,...rows].map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(',')).join('\\n');
+                const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+                const link=document.createElement('a');link.href=url;link.download='webintentos-failed-payments.csv';link.click();URL.revokeObjectURL(url);
+              };
+              const money=value=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(value);
+              const failureRate=dataResults.records.length ? Math.round(dataResults.records.length/Math.max(dataResults.records.length,1)*100) : 0;
+              return <section className="transaction-dashboard">
+                <div className="transaction-toolbar">
+                  <div className="transaction-title"><span className="transaction-title-icon"><CreditCard size={25}/></span><div><h2>Transaction <em>Details</em></h2><p>Showing {visiblePayments.length} matching records</p></div></div>
+                  <div className="transaction-controls">
+                    <label className="transaction-search"><Search size={17}/><input value={paymentSearch} onChange={e=>setPaymentSearch(e.target.value)} placeholder="Search by ID, customer or amount..."/>{paymentSearch&&<button onClick={()=>setPaymentSearch('')} aria-label="Clear search"><X size={15}/></button>}</label>
+                    <label className="period-select"><CalendarDays size={17}/><select value={paymentPeriod} onChange={e=>setPaymentPeriod(e.target.value)}><option value="1">Last 24 Hours</option><option value="3">Last 3 Days</option><option value="7">Last 7 Days</option><option value="30">Last 30 Days</option><option value="90">Last 90 Days</option></select></label>
+                    <button className="export-payments" onClick={exportPayments}><Download size={17}/> Export</button>
+                  </div>
+                </div>
+                <div className="transaction-kpis">
+                  <article className="kpi-total"><span className="kpi-icon"><CreditCard size={22}/></span><div><small>Total Transactions</small><b>{visiblePayments.length}</b></div></article>
+                  <article className="kpi-failed"><span className="kpi-icon"><XCircle size={23}/></span><div><small>Failed Transactions</small><b>{visiblePayments.filter(r=>r.status==='Failed').length}</b></div></article>
+                  <article className="kpi-amount"><span className="kpi-icon"><IndianRupee size={23}/></span><div><small>Total Amount</small><b>{money(totalAmount)}</b></div></article>
+                  <article className="kpi-rate"><span className="kpi-icon"><TrendingUp size={22}/></span><div><small>Failure Rate</small><b>{failureRate}%</b></div></article>
+                </div>
+                <div className="transaction-table-card">
+                  <div className="transaction-table-wrap"><table className="transaction-table"><thead><tr><th><Layers size={14}/> Transaction</th><th><Users size={14}/> Customer</th><th><IndianRupee size={14}/> Amount</th><th><CreditCard size={14}/> Payment Method</th><th><AlertTriangle size={14}/> Failure Reason</th><th><Clock size={14}/> Date & Time</th><th><Layers size={14}/> Status</th></tr></thead>
+                  <tbody>{visiblePayments.map(record=><tr key={record.id}><td><span className="transaction-id-bar"/><div><b>{record.id}</b><small>{record.reference}</small></div></td><td><div className="customer-cell"><span>{record.customer.split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase()}</span><div><b>{record.customer}</b><small>{record.email}</small></div></div></td><td><b className="transaction-amount">{money(record.amount)}</b></td><td><b>{record.method}</b><small>{record.provider}</small></td><td><span className="failure-reason">{record.reason}</span></td><td><span className="date-cell"><CalendarDays size={14}/>{new Date(record.createdAt).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true})}</span></td><td><span className="transaction-failed"><X size={13}/> Failed</span></td></tr>)}</tbody></table>
+                  {visiblePayments.length===0&&<div className="transaction-empty"><Search size={25}/><b>No matching transactions</b><span>Try another search term or expand the date range.</span></div>}
+                  </div>
+                </div>
+                <div className="transaction-demo-note"><span><AlertTriangle size={16}/></span><p>These are sample records for the hackathon demo. Connect a real payment database to display live transactions.</p></div>
+              </section>;
+            })()}
             <section className="how"><p className="eyebrow">HOW IT WORKS</p><h2>From intent to outcome</h2><div className="grid">{[['01','✦','Understand intent','Identify the goal and required data'],['02','◇','Build workflow','Select the smallest valid action sequence'],['03','♧','Check permissions','Validate access before every action'],['04','✓','Execute and verify','Run approved tools and confirm results']].map(x=><article key={x[0]}><span className="num">{x[0]}</span><div className="ico">{x[1]}</div><h3>{x[2]}</h3><p>{x[3]}</p></article>)}</div></section>
             <section className="platform-section capability-section">
               <div className="section-heading"><p className="eyebrow">ONE INTERFACE · MANY OUTCOMES</p><h2>Less tab-hopping. More getting things done.</h2><p>WebIntentOS turns a plain-language objective into a structured plan that is easier to review, understand and act on.</p></div>
