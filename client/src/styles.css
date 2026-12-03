@@ -2384,3 +2384,54 @@ header.workspace-header .open-console-button {
   }
   .app > main > .workspace-header .header-brand { display:none !important; }
 }
+
+
+/* FIX: sidebar toggle must actually hide/show the left navigation */
+.app > .sidebar {
+  transform:translateX(-105%) !important;
+  visibility:hidden !important;
+  transition:transform .28s ease,visibility .28s ease !important;
+  pointer-events:none !important;
+}
+.app.sidebar-open > .sidebar {
+  transform:translateX(0) !important;
+  visibility:visible !important;
+  pointer-events:auto !important;
+}
+.app.sidebar-closed > .sidebar {
+  transform:translateX(-105%) !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+.app > main {
+  width:100% !important;
+  margin-left:0 !important;
+  transition:width .28s ease,margin-left .28s ease !important;
+}
+.app.sidebar-open > main {
+  width:calc(100% - 264px) !important;
+  margin-left:264px !important;
+}
+.app.sidebar-closed > main {
+  width:100% !important;
+  margin-left:0 !important;
+}
+.app.sidebar-open .sidebar-backdrop {
+  display:block !important;
+}
+@media(max-width:800px) {
+  .app > .sidebar {
+    width:min(284px,86vw) !important;
+    transform:translateX(-105%) !important;
+    visibility:hidden !important;
+  }
+  .app.sidebar-open > .sidebar {
+    transform:translateX(0) !important;
+    visibility:visible !important;
+  }
+  .app.sidebar-open > main,
+  .app.sidebar-closed > main {
+    width:100% !important;
+    margin-left:0 !important;
+  }
+}
