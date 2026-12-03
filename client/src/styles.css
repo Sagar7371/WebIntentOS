@@ -1400,3 +1400,90 @@ body:has(.command-landing), #root:has(.command-landing), .app:has(.command-landi
   .reason-row { grid-template-columns:minmax(100px,1fr) minmax(50px,1fr) 20px; gap:7px; }
   .reason-row > span { font-size:9px; }
 }
+
+
+/* Premium failed-payment transaction screen inspired by supplied reference */
+.transaction-dashboard {
+  margin:30px -10px 20px;
+  padding:20px;
+  border:1px solid rgba(255,255,255,.82);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(214,255,232,.88) 0%,rgba(246,255,251,.9) 36%,rgba(255,231,246,.9) 100%);
+  box-shadow:0 18px 48px rgba(112,83,147,.09);
+  animation:riseIn .45s ease both;
+}
+.transaction-toolbar { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:20px; }
+.transaction-title { display:flex; align-items:center; gap:14px; min-width:220px; }
+.transaction-title-icon { display:grid; place-items:center; width:55px; height:55px; border:1px solid rgba(255,255,255,.9); border-radius:16px; color:#236d8c; background:linear-gradient(145deg,#b9ffe1,#d9f7ff); box-shadow:0 6px 18px rgba(63,158,143,.1); }
+.transaction-title h2 { margin:0; color:#141d30; font:800 clamp(20px,2.2vw,27px)/1.2 'Space Grotesk',sans-serif; letter-spacing:-.8px; }
+.transaction-title h2 em { color:#a52bb4; font-style:normal; }
+.transaction-title p { margin:5px 0 0; color:#617184; font-size:11px; font-weight:600; }
+.transaction-controls { display:flex; align-items:center; justify-content:flex-end; gap:10px; min-width:0; }
+.transaction-search,.period-select { display:flex; align-items:center; gap:9px; height:44px; padding:0 13px; border:1px solid rgba(255,255,255,.95); border-radius:13px; color:#52647e; background:rgba(255,255,255,.83); box-shadow:0 5px 16px rgba(64,91,122,.06); }
+.transaction-search { width:min(310px,28vw); }
+.transaction-search input { width:100%; min-width:0; border:0; outline:0; color:#293a52; background:transparent; font-size:11px; font-weight:600; }
+.transaction-search input::placeholder { color:#8793a3; }
+.transaction-search button { display:grid; place-items:center; padding:3px; border:0; color:#8793a3; background:transparent; cursor:pointer; }
+.period-select { flex-shrink:0; }
+.period-select select { max-width:125px; border:0; outline:0; color:#293a52; background:transparent; font-size:11px; font-weight:800; cursor:pointer; }
+.export-payments { display:flex; align-items:center; gap:8px; height:44px; padding:0 16px; border:1px solid rgba(255,255,255,.4); border-radius:13px; color:#fff; background:linear-gradient(110deg,#df3ca9,#9239d7); box-shadow:0 7px 18px rgba(179,53,176,.2); font-size:11px; font-weight:800; cursor:pointer; transition:transform .2s ease,box-shadow .2s ease; }
+.export-payments:hover { transform:translateY(-2px); box-shadow:0 11px 23px rgba(179,53,176,.27); }
+.transaction-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; margin-bottom:17px; }
+.transaction-kpis article { display:flex; align-items:center; gap:13px; min-width:0; min-height:88px; padding:14px 16px; border:1px solid rgba(255,255,255,.94); border-radius:17px; background:rgba(255,255,255,.62); box-shadow:0 6px 17px rgba(80,91,127,.045); }
+.transaction-kpis .kpi-icon { display:grid; place-items:center; flex:0 0 47px; width:47px; height:47px; border-radius:50%; }
+.transaction-kpis article > div { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.transaction-kpis small { color:#354258; font-size:10px; font-weight:800; }
+.transaction-kpis b { overflow:hidden; color:#101a2d; font:800 clamp(19px,2vw,25px)/1.1 'Space Grotesk',sans-serif; text-overflow:ellipsis; }
+.kpi-total { background:linear-gradient(120deg,rgba(213,255,234,.84),rgba(255,255,255,.75)) !important; }
+.kpi-total .kpi-icon { color:#12896b; background:#c5ffe8; }
+.kpi-failed { background:linear-gradient(120deg,rgba(255,222,235,.86),rgba(255,255,255,.75)) !important; }
+.kpi-failed .kpi-icon { color:#e13c6a; background:#ffd4e3; }
+.kpi-amount { background:linear-gradient(120deg,rgba(230,222,255,.88),rgba(255,255,255,.75)) !important; }
+.kpi-amount .kpi-icon { color:#9341ce; background:#f0dfff; }
+.kpi-rate { background:linear-gradient(120deg,rgba(209,255,235,.88),rgba(255,255,255,.75)) !important; }
+.kpi-rate .kpi-icon { color:#18a77d; background:#caffeb; }
+.transaction-table-card { overflow:hidden; border:1px solid rgba(255,255,255,.95); border-radius:18px; background:rgba(255,255,255,.76); box-shadow:0 8px 24px rgba(83,80,120,.055); }
+.transaction-table-wrap { overflow-x:auto; }
+.transaction-table { width:100%; min-width:1040px; border-collapse:separate; border-spacing:0; text-align:left; }
+.transaction-table thead th { padding:14px 12px; border-bottom:1px solid #e9eaf2; color:#43506a; background:rgba(255,255,255,.78); font-size:10px; font-weight:800; white-space:nowrap; }
+.transaction-table thead th svg { margin-right:5px; color:#7885a1; vertical-align:middle; }
+.transaction-table tbody td { position:relative; padding:10px 12px; border-bottom:1px solid rgba(230,228,239,.7); color:#4a5870; background:rgba(255,255,255,.25); font-size:10px; font-weight:600; white-space:nowrap; }
+.transaction-table tbody tr:last-child td { border-bottom:0; }
+.transaction-table tbody tr:hover td { background:rgba(255,255,255,.82); }
+.transaction-table td:first-child { display:flex; align-items:center; gap:12px; min-height:57px; }
+.transaction-id-bar { flex:0 0 5px; width:5px; height:32px; border-radius:5px; background:linear-gradient(#d33ab1,#7544dc); }
+.transaction-table td b { color:#202b40; font-size:10px; font-weight:800; }
+.transaction-table td small { display:block; margin-top:4px; color:#8490a3; font-size:9px; font-weight:500; }
+.customer-cell { display:flex; align-items:center; gap:10px; }
+.customer-cell > span { display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px; border:1px solid #f1dfff; border-radius:50%; color:#7934a6; background:linear-gradient(145deg,#f4dfff,#dce7ff); font-size:9px; font-weight:800; }
+.customer-cell > div { min-width:0; }
+.transaction-amount { display:inline-block; padding:6px 10px; border-radius:20px; color:#5632a3 !important; background:#f0e5ff; font-size:11px !important; }
+.failure-reason { display:inline-block; padding:6px 10px; border-radius:20px; color:#9e314b; background:#ffe3eb; font-size:10px; font-weight:800; }
+.date-cell { display:flex; align-items:center; gap:7px; color:#3c4963; }
+.date-cell svg { color:#66748f; }
+.transaction-failed { display:inline-flex; align-items:center; gap:5px; padding:6px 10px; border-radius:20px; color:#b82e4b; background:#ffdce6; font-size:10px; font-weight:800; }
+.transaction-empty { display:flex; flex-direction:column; align-items:center; gap:8px; padding:45px 15px; color:#8190a4; }
+.transaction-empty b { color:#34445d; font-size:13px; }
+.transaction-empty span { font-size:10px; }
+.transaction-demo-note { display:flex; align-items:center; gap:10px; margin-top:16px; padding:12px 15px; border:1px solid rgba(231,159,228,.55); border-radius:13px; color:#49546a; background:rgba(255,239,251,.72); }
+.transaction-demo-note > span { display:grid; place-items:center; flex:0 0 27px; width:27px; height:27px; border-radius:50%; color:#b43bb0; background:#ffe0f5; }
+.transaction-demo-note p { margin:0; font-size:10px; font-weight:600; line-height:1.55; }
+@media (max-width:1050px) {
+ .transaction-toolbar { align-items:flex-start; flex-direction:column; }
+ .transaction-controls { width:100%; justify-content:flex-start; flex-wrap:wrap; }
+ .transaction-search { flex:1 1 240px; width:auto; }
+}
+@media (max-width:700px) {
+ .transaction-dashboard { margin:22px -5px 15px; padding:12px; border-radius:17px; }
+ .transaction-title-icon { width:46px; height:46px; }
+ .transaction-controls { display:grid; grid-template-columns:1fr auto; gap:8px; }
+ .transaction-search { grid-column:1/-1; width:auto; }
+ .period-select { min-width:0; padding:0 9px; }
+ .period-select select { max-width:105px; font-size:10px; }
+ .export-payments { justify-content:center; padding:0 12px; }
+ .transaction-kpis { grid-template-columns:1fr 1fr; gap:8px; }
+ .transaction-kpis article { min-height:76px; gap:9px; padding:10px; }
+ .transaction-kpis .kpi-icon { flex-basis:36px; width:36px; height:36px; }
+ .transaction-kpis small { font-size:9px; }
+ .transaction-kpis b { font-size:17px; }
+}
