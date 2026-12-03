@@ -2286,3 +2286,101 @@ header.workspace-header .open-console-button {
   .section-back-button { min-height:35px; padding:0 11px; }
   .section-back-context { font-size:10px; }
 }
+
+
+/* Permanent left navigation rail with WebIntentOS identity at its top */
+.app {
+  display:block !important;
+  min-height:100vh;
+}
+.app > .sidebar {
+  position:fixed !important;
+  inset:0 auto 0 0 !important;
+  z-index:1200 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  width:264px !important;
+  height:100vh !important;
+  min-height:100vh !important;
+  padding:24px 16px 20px !important;
+  margin:0 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  border:0 !important;
+  border-right:1px solid #dce8e2 !important;
+  border-radius:0 !important;
+  background:linear-gradient(180deg,#f0fff3 0%,#fbf8ff 58%,#f2faff 100%) !important;
+  box-shadow:8px 0 28px rgba(32,58,78,.08) !important;
+  transform:translateX(0) !important;
+  visibility:visible !important;
+}
+.app > .sidebar .logo {
+  display:flex !important;
+  align-items:center !important;
+  min-height:54px !important;
+  margin:0 0 32px !important;
+  padding:0 8px 18px !important;
+  border-bottom:1px solid #dce9e2 !important;
+  color:#111827 !important;
+  font-size:20px !important;
+  font-weight:850 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.app > .sidebar .logo span:first-child {
+  display:inline-grid !important;
+  place-items:center !important;
+  width:40px !important;
+  height:40px !important;
+  flex:0 0 40px !important;
+  margin-right:5px !important;
+  border-radius:12px !important;
+  color:#fff !important;
+  background:linear-gradient(145deg,#347df1,#5148ed) !important;
+}
+.app > .sidebar .logo .violet { color:#2869d8 !important; }
+.app > main {
+  width:calc(100% - 264px) !important;
+  min-height:100vh !important;
+  margin-left:264px !important;
+}
+.app > main > .workspace-header .header-brand { display:none !important; }
+.app > main > .workspace-header .header-brand-toggle {
+  display:flex !important;
+  align-items:center !important;
+}
+.app > main > .workspace-header .sidebar-toggle {
+  display:grid !important;
+  margin:0 !important;
+}
+.app.sidebar-closed > .sidebar {
+  transform:translateX(0) !important;
+  visibility:visible !important;
+}
+.app.sidebar-open > .sidebar {
+  transform:translateX(0) !important;
+  visibility:visible !important;
+}
+.app > .sidebar .label,
+.app > .sidebar .nav,
+.app > .sidebar .side-bottom {
+  opacity:1 !important;
+  visibility:visible !important;
+}
+@media(max-width:800px) {
+  .app > .sidebar {
+    width:min(284px,86vw) !important;
+    transform:translateX(-105%) !important;
+    visibility:hidden !important;
+    border-radius:0 !important;
+  }
+  .app.sidebar-open > .sidebar {
+    transform:translateX(0) !important;
+    visibility:visible !important;
+  }
+  .app > main {
+    width:100% !important;
+    margin-left:0 !important;
+  }
+  .app > main > .workspace-header .header-brand { display:none !important; }
+}
