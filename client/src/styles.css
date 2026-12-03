@@ -1487,3 +1487,17 @@ body:has(.command-landing), #root:has(.command-landing), .app:has(.command-landi
  .transaction-kpis small { font-size:9px; }
  .transaction-kpis b { font-size:17px; }
 }
+
+
+/* Status-aware payment dashboards and instant result positioning */
+#search-results { scroll-margin-top:18px; }
+.transaction-status-pill { display:inline-flex; align-items:center; gap:5px; padding:6px 10px; border-radius:20px; font-size:10px; font-weight:800; }
+.transaction-status-pill.status-failed { color:#b82e4b; background:#ffdce6; }
+.transaction-status-pill.status-successful { color:#087b57; background:#d5f8e8; }
+.transaction-status-pill.status-pending { color:#95620b; background:#fff0c9; }
+.transaction-status-pill.status-refunded { color:#7143ad; background:#eee2ff; }
+.transaction-status-pill.status-cancelled { color:#5e6879; background:#e8edf4; }
+.status-successful .transaction-title h2 em { color:#0b966b; }
+.status-pending .transaction-title h2 em { color:#b27a14; }
+.status-refunded .transaction-title h2 em { color:#8c4fc4; }
+.status-cancelled .transaction-title h2 em { color:#66758b; }
