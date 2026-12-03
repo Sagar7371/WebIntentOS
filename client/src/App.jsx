@@ -127,7 +127,8 @@ function Dashboard({ user, onLogout }) {
     } finally { setLoading(false); }
   }
 
-  const pageTitle = page === 'command' ? 'Command center' : page === 'workflows' ? 'Workflows' : 'Activity history';
+  const pageTitles = {command:'Command center',workflows:'Workflows',activity:'Activity history',payments:'Payment intelligence',failures:'Failure analysis',anomalies:'Anomaly detection',security:'Security & permissions',guide:'How it works'};
+  const pageTitle = pageTitles[page] || 'Workspace';
 
   return (
     <div className={`app ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
@@ -138,6 +139,13 @@ function Dashboard({ user, onLogout }) {
         <button type="button" className={`nav ${page === 'command' ? 'active' : ''}`} onClick={()=>{navigate('command');setSidebarOpen(false);}}><span>▦　Command center</span></button>
         <button type="button" className={`nav ${page === 'workflows' ? 'active' : ''}`} onClick={()=>{navigate('workflows');setSidebarOpen(false);}}><span>◇　Workflows</span><small>{workflows.length}</small></button>
         <button type="button" className={`nav ${page === 'activity' ? 'active' : ''}`} onClick={()=>{navigate('activity');setSidebarOpen(false);}}><span>◷　Activity history</span><small>{activity.length}</small></button>
+        <p className="label nav-section-label">PAYMENT INTELLIGENCE</p>
+        <button type="button" className={`nav ${page === 'payments' ? 'active' : ''}`} onClick={()=>{navigate('payments');setSidebarOpen(false);}}><span>▤　Payment intelligence</span></button>
+        <button type="button" className={`nav ${page === 'failures' ? 'active' : ''}`} onClick={()=>{navigate('failures');setSidebarOpen(false);}}><span>⚠　Failure analysis</span></button>
+        <button type="button" className={`nav ${page === 'anomalies' ? 'active' : ''}`} onClick={()=>{navigate('anomalies');setSidebarOpen(false);}}><span>⌁　Anomaly detection</span></button>
+        <p className="label nav-section-label">CONTROL CENTER</p>
+        <button type="button" className={`nav ${page === 'security' ? 'active' : ''}`} onClick={()=>{navigate('security');setSidebarOpen(false);}}><span>♧　Security & permissions</span></button>
+        <button type="button" className={`nav ${page === 'guide' ? 'active' : ''}`} onClick={()=>{navigate('guide');setSidebarOpen(false);}}><span>ⓘ　How it works</span></button>
         <div className="side-bottom">🛡️ Secure execution<br/><small>Permission checks enabled</small><hr/><b>{user}</b><small>Demo workspace</small><button className="logout-button" onClick={onLogout}>Sign out</button></div>
       </aside>
       <main>
@@ -308,6 +316,31 @@ function Dashboard({ user, onLogout }) {
             {activity.length === 0 ? <div className="empty-state"><span>◷</span><h2>No activity yet</h2><p>When you create a workflow preview, its activity will be listed here.</p><button onClick={()=>navigate('command')}>Go to command center <ArrowRight size={15}/></button></div> :
               <div className="record-list">{activity.map(item=><article className="record-card" key={item.id}><div className="record-icon"><Zap size={18}/></div><div className="record-main"><h3>{item.title}</h3><p>{item.command}</p><small>{item.createdAt}</small></div><span className={item.status === 'Preview created' ? 'record-status' : 'record-status failed'}>{item.status}</span></article>)}</div>}
             <p className="page-note">Activity is stored in React state only and clears when you sign out or reload.</p>
+          </section>}
+          {page === 'payments' && <section className="workspace-page module-page">
+            <div className="page-intro"><p className="eyebrow">PAYMENT OPERATIONS</p><h1>Payment Intelligence</h1><p>Understand transaction health, revenue movement and payment status from the connected demo dataset.</p><span className="module-demo-tag">DEMO DATASET · NOT LIVE GATEWAY DATA</span></div>
+            <div className="module-card-grid"><article className="module-card"><span>₹</span><h3>Revenue overview</h3><p>Review successful, pending and refunded payment value in one place.</p></article><article className="module-card"><span>▤</span><h3>Transaction status</h3><p>Compare successful, failed, pending, refunded and cancelled records.</p></article><article className="module-card"><span>⇩</span><h3>Export records</h3><p>Open transaction results and export the filtered records as CSV.</p></article></div>
+            <div className="module-action-panel"><div><h2>Explore payment performance</h2><p>Load the sample payment records and inspect the intelligence dashboard.</p></div><button className="page-primary" onClick={()=>preview('Show all payment transactions and payment performance today.')}>Open payment dashboard <ArrowRight size={15}/></button></div>
+          </section>}
+          {page === 'failures' && <section className="workspace-page module-page">
+            <div className="page-intro"><p className="eyebrow">ROOT-CAUSE INSIGHTS</p><h1>Failure Analysis</h1><p>Group failed payments by reason, identify recurring issues and review recommended next steps.</p><span className="module-demo-tag">RULE-BASED DEMO ANALYSIS</span></div>
+            <div className="module-card-grid"><article className="module-card"><span>⌕</span><h3>Failure reasons</h3><p>Find common declines, insufficient funds, timeouts and other failure patterns.</p></article><article className="module-card"><span>▥</span><h3>Impact assessment</h3><p>Review failed transaction count and the amount currently at risk in the sample.</p></article><article className="module-card"><span>✓</span><h3>Recommended actions</h3><p>See practical suggestions mapped to each known failure reason.</p></article></div>
+            <div className="module-action-panel"><div><h2>Investigate failed payments</h2><p>Run the failure analysis against the sample transactions.</p></div><button className="page-primary" onClick={()=>preview('Analyze payment failures and suggest solutions today.')}>Run failure analysis <ArrowRight size={15}/></button></div>
+          </section>}
+          {page === 'anomalies' && <section className="workspace-page module-page">
+            <div className="page-intro"><p className="eyebrow">TRANSACTION RISK SIGNALS</p><h1>Anomaly Detection</h1><p>Surface unusual transaction amounts and repeated provider or failure patterns for human review.</p><span className="module-demo-tag">RULE-BASED SIGNALS · NOT FRAUD PROOF</span></div>
+            <div className="module-card-grid"><article className="module-card"><span>↗</span><h3>High-value outliers</h3><p>Flag transactions that are unusually large compared with the dataset median.</p></article><article className="module-card"><span>⌁</span><h3>Provider clusters</h3><p>Spot repeated failures associated with the same payment provider.</p></article><article className="module-card"><span>◎</span><h3>Repeated patterns</h3><p>Highlight recurring failure reasons that may need operational attention.</p></article></div>
+            <div className="module-action-panel"><div><h2>Scan for unusual activity</h2><p>Review rule-based anomaly signals from the sample payment dataset.</p></div><button className="page-primary" onClick={()=>preview('Find payment anomalies and unusual transactions in last 3 days.')}>Detect anomalies <ArrowRight size={15}/></button></div>
+          </section>}
+          {page === 'security' && <section className="workspace-page module-page">
+            <div className="page-intro"><p className="eyebrow">TRUST & GOVERNANCE</p><h1>Security & Permissions</h1><p>WebIntentOS is designed to plan actions safely and keep approval boundaries explicit.</p></div>
+            <div className="module-card-grid"><article className="module-card"><span>⌑</span><h3>Allowlisted actions</h3><p>The AI planner should select only predefined backend actions—not generate arbitrary executable code.</p></article><article className="module-card"><span>✓</span><h3>Server-side validation</h3><p>Validate every requested action and its parameters on the backend before any execution.</p></article><article className="module-card"><span>♧</span><h3>Human approval</h3><p>Require explicit approval for sensitive or state-changing operations.</p></article></div>
+            <div className="module-action-panel"><div><h2>Current MVP safety status</h2><p>Workflow preview only. No live payment action or business data mutation is performed.</p></div><span className="module-status">PREVIEW MODE</span></div>
+          </section>}
+          {page === 'guide' && <section className="workspace-page module-page">
+            <div className="page-intro"><p className="eyebrow">PRODUCT GUIDE</p><h1>How WebIntentOS works</h1><p>Turn a natural-language objective into a structured, reviewable workflow.</p></div>
+            <div className="guide-steps"><article><b>01</b><div><h3>Understand intent</h3><p>Interpret the user's objective and identify the requested outcome.</p></div></article><article><b>02</b><div><h3>Plan actions</h3><p>Build an ordered workflow using supported action definitions.</p></div></article><article><b>03</b><div><h3>Validate permissions</h3><p>Check action allowlists, parameters and approval requirements on the server.</p></div></article><article><b>04</b><div><h3>Execute and verify</h3><p>Future execution layer: run approved actions, verify results and record an audit trail.</p></div></article></div>
+            <div className="module-action-panel"><div><h2>Try your first intent</h2><p>Open Command Center and describe a task in plain language.</p></div><button className="page-primary" onClick={()=>navigate('command')}>Go to Command Center <ArrowRight size={15}/></button></div>
           </section>}
           <footer>WebIntentOS · Hackathon MVP <span>Safe by design</span></footer>
         </section>
