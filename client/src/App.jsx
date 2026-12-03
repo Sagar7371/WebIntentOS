@@ -211,6 +211,17 @@ function Dashboard({ user, onLogout }) {
                     {['Successful','Failed','Pending','Refunded','Cancelled'].map(status=>{const count=visiblePayments.filter(r=>r.status===status).length;const percent=visiblePayments.length?Math.round(count/visiblePayments.length*100):0;return <div className="status-breakdown-row" key={status}><span>{status}</span><div><i className={`bar-${status.toLowerCase()}`} style={{width:percent+'%'}}/></div><b>{count} <small>({percent}%)</small></b></div>;})}
                   </div>
                 </section>
+                {dataResults.isAnomalyAnalysis && (() => {
+                  const anomaly = dataResults.anomalyAnalysis;
+                  const moneyFmt=value=>money(value);
+                  return <section className="anomaly-panel">
+                    <div className="anomaly-heading"><div><span className="eyebrow">PAYMENT RISK MONITOR</span><h3>Unusual payment activity</h3><p>Pattern checks across the selected demo transaction window</p></div><span className="anomaly-ready"><Sparkles size={13}/> Scan complete</span></div>
+                    <div className="anomaly-kpis"><article><small>Flagged records</small><b>{anomaly.totalFlagged}</b><span>Need review</span></article><article><small>Dataset median</small><b>{moneyFmt(anomaly.medianAmount)}</b><span>Reference amount</span></article><article><small>Pattern categories</small><b>{anomaly.summary.filter(item=>item.count>0).length}</b><span>With detections</span></article></div>
+                    <div className="anomaly-summary">{anomaly.summary.map(item=><div key={item.label}><span>{item.label}</span><b>{item.count}</b></div>)}</div>
+                    <div className="anomaly-list"><h4>Flagged transactions and patterns</h4>{anomaly.anomalies.length?anomaly.anomalies.map(item=><article key={item.paymentId}><div className="anomaly-record-head"><div><b>{item.paymentId}</b><small>{item.customer} · {item.provider}</small></div><strong className={item.severity==='Review'?'severity-review':'severity-watch'}>{item.severity}</strong></div><div className="anomaly-record-meta"><b>{moneyFmt(item.amount)}</b><span>{item.status}</span><span>{new Date(item.createdAt).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div>{item.signals.map(signal=><div className="anomaly-signal" key={signal.type}><AlertTriangle size={13}/><div><b>{signal.type}</b><p>{signal.detail}</p></div></div>)}</article>):<div className="anomaly-empty"><CheckCircle2 size={22}/><b>No unusual patterns detected</b><span>No records crossed the current demo detection rules.</span></div>}</div>
+                    <p className="analysis-disclaimer"><ShieldCheck size={14}/> Rule-based anomaly flags from demo data only. These are review signals, not proof of fraud. Validate against real gateway and customer context.</p>
+                  </section>;
+                })()}
                 {dataResults.isFailureAnalysis && (() => {
                   const failed = visiblePayments.filter(record=>record.status==='Failed');
                   const grouped = Object.values(failed.reduce((acc,record)=>{if(!acc[record.reason])acc[record.reason]={reason:record.reason,count:0,amount:0,methods:{}};acc[record.reason].count++;acc[record.reason].amount+=record.amount;acc[record.reason].methods[record.method]=(acc[record.reason].methods[record.method]||0)+1;return acc;},{})).sort((a,b)=>b.count-a.count);
