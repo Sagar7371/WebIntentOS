@@ -141,7 +141,7 @@ function Dashboard({ user, onLogout }) {
         <div className="side-bottom">🛡️ Secure execution<br/><small>Permission checks enabled</small><hr/><b>{user}</b><small>Demo workspace</small><button className="logout-button" onClick={onLogout}>Sign out</button></div>
       </aside>
       <main>
-        <header><div className="header-left"><button type="button" className="sidebar-toggle" onClick={()=>setSidebarOpen(v=>!v)} aria-label={sidebarOpen?'Close sidebar':'Open sidebar'} title={sidebarOpen?'Close sidebar':'Open sidebar'}>{sidebarOpen?<X size={19}/>:<Menu size={19}/>}</button><span>Workspace　›　<b>{pageTitle}</b></span></div><span className="online">● API connection · local</span></header>
+        <header><div className="header-left"><div className="header-brand-toggle"><div className="header-brand"><span className="header-brand-mark">W</span><span>WebIntent<strong>OS</strong></span></div><button type="button" className="sidebar-toggle" onClick={()=>setSidebarOpen(v=>!v)} aria-label={sidebarOpen?'Close sidebar':'Open sidebar'} title={sidebarOpen?'Close sidebar':'Open sidebar'}>{sidebarOpen?<X size={19}/>:<Menu size={19}/>}</button></div><span className="breadcrumb"><b>Workspace</b><span className="breadcrumb-separator">›</span><b className="breadcrumb-current">{pageTitle}</b></span></div><span className="online">● API connection · local</span></header>
         <section className="content">
           {page === 'command' && <>
             <section className="command-landing">
