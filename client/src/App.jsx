@@ -85,6 +85,7 @@ function AuthScreen({ onContinue }) {
 function Dashboard({ user, onLogout }) {
   const [command,setCommand] = useState('');
   const [result,setResult] = useState(null);
+  const [dataResults,setDataResults] = useState(null);
   const [loading,setLoading] = useState(false);
   const [page,setPage] = useState('command');
   const [workflows,setWorkflows] = useState([]);
@@ -94,11 +95,12 @@ function Dashboard({ user, onLogout }) {
   function navigate(nextPage) {
     setPage(nextPage);
     setResult(null);
+    setDataResults(null);
   }
 
   async function preview(value=command) {
     if (!value.trim() || loading) return;
-    setCommand(value); setLoading(true); setResult(null);
+    setCommand(value); setLoading(true); setResult(null); setDataResults(null);
     const startedAt = new Date();
     try {
       const r = await fetch('http://localhost:5000/api/workflows/preview', {
@@ -108,6 +110,7 @@ function Dashboard({ user, onLogout }) {
       if (!r.ok) throw new Error(data.error || 'Request failed');
       const workflow = data.workflow;
       setResult(workflow);
+      setDataResults(data.results || null);
       setWorkflows(prev => [{...workflow, id:Date.now(), command:value, createdAt:startedAt.toLocaleString()}, ...prev]);
       setActivity(prev => [{id:Date.now(), title:workflow?.title || 'Workflow preview', command:value, status:'Preview created', createdAt:startedAt.toLocaleString()}, ...prev]);
     } catch(e) {
@@ -155,6 +158,19 @@ function Dashboard({ user, onLogout }) {
               <div className="landing-footnote"><ShieldCheck size={14}/> Secure by design <span>•</span> Preview before execution <span>•</span> You stay in control</div>
             </section>
             {result && <section className="result"><div className="result-head"><div><p className="eyebrow">WORKFLOW PREVIEW</p><h2>{result.error?'Service unavailable':result.title}</h2></div><span className="pill">{result.error?'Not connected':'Preview only'}</span></div>{result.error?<p>{result.error}. Start the backend and retry.</p>:<><p className="muted">{result.summary}</p>{result.actions?.map((a,i)=><div className="action" key={a.id}><span>{i+1}</span><div><b>{a.label}</b><small>{a.description}</small></div><em>Planned</em></div>)}<p className="safe">🛡️ Preview only — no business data has been changed.</p></>}</section>}
+            {dataResults && <section className="data-results">
+              <div className="data-results-head"><div><p className="eyebrow">MATCHING RECORDS · {dataResults.source}</p><h2>Failed payments</h2><p>{dataResults.periodLabel} · Generated {new Date(dataResults.generatedAt).toLocaleString()}</p></div><span className="data-status">Demo data</span></div>
+              <div className="data-kpis">
+                <article><span>Total failed</span><b>{dataResults.totalCount}</b><small>transactions</small></article>
+                <article><span>Failed value</span><b>{new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(dataResults.totalAmount)}</b><small>total amount</small></article>
+                <article><span>Average value</span><b>{new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(dataResults.averageAmount)}</b><small>per failed payment</small></article>
+              </div>
+              <div className="reason-panel"><h3>Failure reason breakdown</h3>{dataResults.reasonBreakdown.length ? dataResults.reasonBreakdown.map(item=><div className="reason-row" key={item.reason}><span>{item.reason}</span><div><i style={{width:`${Math.round(item.count/Math.max(dataResults.totalCount,1)*100)}%`}}/></div><b>{item.count}</b></div>) : <p>No failed payments found in this period.</p>}</div>
+              <div className="records-panel"><div className="records-title"><div><h3>Transaction details</h3><p>Showing {dataResults.records.length} matching records</p></div><span>{dataResults.periodLabel}</span></div>
+                {dataResults.records.length ? <div className="records-table-wrap"><table className="payments-table"><thead><tr><th>Transaction</th><th>Customer</th><th>Amount</th><th>Payment method</th><th>Failure reason</th><th>Date & time</th><th>Status</th></tr></thead><tbody>{dataResults.records.map(record=><tr key={record.id}><td><b>{record.id}</b><small>{record.reference}</small></td><td><b>{record.customer}</b><small>{record.email}</small></td><td className="amount-cell">{new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(record.amount)}</td><td>{record.method}<small>{record.provider}</small></td><td>{record.reason}</td><td>{new Date(record.createdAt).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td><span className="failed-pill">{record.status}</span></td></tr>)}</tbody></table></div> : <div className="no-records">No failed payments found for {dataResults.periodLabel.toLowerCase()}.</div>}
+              </div>
+              <p className="demo-disclaimer"><ShieldCheck size={15}/> These are sample records for the hackathon demo. Connect a real payment database to display live transactions.</p>
+            </section>}
             <section className="how"><p className="eyebrow">HOW IT WORKS</p><h2>From intent to outcome</h2><div className="grid">{[['01','✦','Understand intent','Identify the goal and required data'],['02','◇','Build workflow','Select the smallest valid action sequence'],['03','♧','Check permissions','Validate access before every action'],['04','✓','Execute and verify','Run approved tools and confirm results']].map(x=><article key={x[0]}><span className="num">{x[0]}</span><div className="ico">{x[1]}</div><h3>{x[2]}</h3><p>{x[3]}</p></article>)}</div></section>
             <section className="platform-section capability-section">
               <div className="section-heading"><p className="eyebrow">ONE INTERFACE · MANY OUTCOMES</p><h2>Less tab-hopping. More getting things done.</h2><p>WebIntentOS turns a plain-language objective into a structured plan that is easier to review, understand and act on.</p></div>
