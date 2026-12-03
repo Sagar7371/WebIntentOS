@@ -86,46 +86,75 @@ function Dashboard({ user, onLogout }) {
   const [command,setCommand] = useState('');
   const [result,setResult] = useState(null);
   const [loading,setLoading] = useState(false);
+  const [page,setPage] = useState('command');
+  const [workflows,setWorkflows] = useState([]);
+  const [activity,setActivity] = useState([]);
+
+  function navigate(nextPage) {
+    setPage(nextPage);
+    setResult(null);
+  }
 
   async function preview(value=command) {
     if (!value.trim() || loading) return;
     setCommand(value); setLoading(true); setResult(null);
+    const startedAt = new Date();
     try {
       const r = await fetch('http://localhost:5000/api/workflows/preview', {
         method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({command:value})
       });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || 'Request failed');
-      setResult(data.workflow);
-    } catch(e) { setResult({error:e.message}); }
-    finally { setLoading(false); }
+      const workflow = data.workflow;
+      setResult(workflow);
+      setWorkflows(prev => [{...workflow, id:Date.now(), command:value, createdAt:startedAt.toLocaleString()}, ...prev]);
+      setActivity(prev => [{id:Date.now(), title:workflow?.title || 'Workflow preview', command:value, status:'Preview created', createdAt:startedAt.toLocaleString()}, ...prev]);
+    } catch(e) {
+      setResult({error:e.message});
+      setActivity(prev => [{id:Date.now(), title:'Workflow preview failed', command:value, status:e.message, createdAt:startedAt.toLocaleString()}, ...prev]);
+    } finally { setLoading(false); }
   }
+
+  const pageTitle = page === 'command' ? 'Command center' : page === 'workflows' ? 'Workflows' : 'Activity history';
 
   return (
     <div className="app">
       <aside className="sidebar">
         <div className="logo"><span>W</span> WebIntent<span className="violet">OS</span></div>
         <p className="label">WORKSPACE</p>
-        <div className="nav active">▦　Command center</div>
-        <div className="nav disabled">◇　Workflows <small>SOON</small></div>
-        <div className="nav disabled">◷　Activity history <small>SOON</small></div>
+        <button type="button" className={`nav ${page === 'command' ? 'active' : ''}`} onClick={()=>navigate('command')}><span>▦　Command center</span></button>
+        <button type="button" className={`nav ${page === 'workflows' ? 'active' : ''}`} onClick={()=>navigate('workflows')}><span>◇　Workflows</span><small>{workflows.length}</small></button>
+        <button type="button" className={`nav ${page === 'activity' ? 'active' : ''}`} onClick={()=>navigate('activity')}><span>◷　Activity history</span><small>{activity.length}</small></button>
         <div className="side-bottom">🛡️ Secure execution<br/><small>Permission checks enabled</small><hr/><b>{user}</b><small>Demo workspace</small><button className="logout-button" onClick={onLogout}>Sign out</button></div>
       </aside>
       <main>
-        <header><span>Workspace　›　<b>Command center</b></span><span className="online">● API connection · local</span></header>
+        <header><span>Workspace　›　<b>{pageTitle}</b></span><span className="online">● API connection · local</span></header>
         <section className="content">
-          <div className="hero"><p className="eyebrow">✦ INTENT-BASED WORK AUTOMATION</p><h1>What would you like<br/>to get done?</h1><p>Describe your goal. WebIntentOS will turn it into a clear, permission-checked workflow.</p></div>
-          <section className="composer"><label>YOUR OBJECTIVE</label><textarea value={command} onChange={e=>setCommand(e.target.value)} placeholder="e.g. Find failed transactions today and generate a report..."/><div className="composer-bottom"><span>✧ Natural language command</span><button onClick={()=>preview()} disabled={!command.trim()||loading}>{loading?'Planning…':'Build workflow　↗'}</button></div></section>
-          <div className="examples"><b>TRY AN EXAMPLE</b>{examples.map(x=><button key={x} onClick={()=>preview(x)}>{x} ↗</button>)}</div>
-          {result && <section className="result"><div className="result-head"><div><p className="eyebrow">WORKFLOW PREVIEW</p><h2>{result.error?'Service unavailable':result.title}</h2></div><span className="pill">{result.error?'Not connected':'Preview only'}</span></div>{result.error?<p>{result.error}. Start the backend and retry.</p>:<><p className="muted">{result.summary}</p>{result.actions?.map((a,i)=><div className="action" key={a.id}><span>{i+1}</span><div><b>{a.label}</b><small>{a.description}</small></div><em>Planned</em></div>)}<p className="safe">🛡️ Preview only — no business data has been changed.</p></>}</section>}
-          <section className="how"><p className="eyebrow">HOW IT WORKS</p><h2>From intent to outcome</h2><div className="grid">{[['01','✦','Understand intent','Identify the goal and required data'],['02','◇','Build workflow','Select the smallest valid action sequence'],['03','♧','Check permissions','Validate access before every action'],['04','✓','Execute and verify','Run approved tools and confirm results']].map(x=><article key={x[0]}><span className="num">{x[0]}</span><div className="ico">{x[1]}</div><h3>{x[2]}</h3><p>{x[3]}</p></article>)}</div></section>
+          {page === 'command' && <>
+            <div className="hero"><p className="eyebrow">✦ INTENT-BASED WORK AUTOMATION</p><h1>What would you like<br/>to get done?</h1><p>Describe your goal. WebIntentOS will turn it into a clear, permission-checked workflow.</p></div>
+            <section className="composer"><label>YOUR OBJECTIVE</label><textarea value={command} onChange={e=>setCommand(e.target.value)} placeholder="e.g. Find failed transactions today and generate a report..."/><div className="composer-bottom"><span>✧ Natural language command</span><button onClick={()=>preview()} disabled={!command.trim()||loading}>{loading?'Planning…':'Build workflow　↗'}</button></div></section>
+            <div className="examples"><b>TRY AN EXAMPLE</b>{examples.map(x=><button key={x} onClick={()=>preview(x)}>{x} ↗</button>)}</div>
+            {result && <section className="result"><div className="result-head"><div><p className="eyebrow">WORKFLOW PREVIEW</p><h2>{result.error?'Service unavailable':result.title}</h2></div><span className="pill">{result.error?'Not connected':'Preview only'}</span></div>{result.error?<p>{result.error}. Start the backend and retry.</p>:<><p className="muted">{result.summary}</p>{result.actions?.map((a,i)=><div className="action" key={a.id}><span>{i+1}</span><div><b>{a.label}</b><small>{a.description}</small></div><em>Planned</em></div>)}<p className="safe">🛡️ Preview only — no business data has been changed.</p></>}</section>}
+            <section className="how"><p className="eyebrow">HOW IT WORKS</p><h2>From intent to outcome</h2><div className="grid">{[['01','✦','Understand intent','Identify the goal and required data'],['02','◇','Build workflow','Select the smallest valid action sequence'],['03','♧','Check permissions','Validate access before every action'],['04','✓','Execute and verify','Run approved tools and confirm results']].map(x=><article key={x[0]}><span className="num">{x[0]}</span><div className="ico">{x[1]}</div><h3>{x[2]}</h3><p>{x[3]}</p></article>)}</div></section>
+          </>}
+          {page === 'workflows' && <section className="workspace-page">
+            <div className="page-intro"><p className="eyebrow">YOUR AUTOMATION PLANS</p><h1>Workflows</h1><p>Review the workflow previews you have created in this session.</p><button className="page-primary" onClick={()=>navigate('command')}>＋ Create workflow</button></div>
+            {workflows.length === 0 ? <div className="empty-state"><span>◇</span><h2>No workflows yet</h2><p>Your generated workflow previews will appear here.</p><button onClick={()=>navigate('command')}>Build your first workflow <ArrowRight size={15}/></button></div> :
+              <div className="record-list">{workflows.map(w=><article className="record-card" key={w.id}><div className="record-icon"><Workflow size={18}/></div><div className="record-main"><h3>{w.title || 'Workflow preview'}</h3><p>{w.command}</p><small>{w.createdAt} · {w.actions?.length || 0} planned actions</small></div><span className="record-status">Preview</span><button className="record-open" onClick={()=>{setResult(w);setCommand(w.command);setPage('command');}}>View</button></article>)}</div>}
+            <p className="page-note">These are session-only previews. No business actions have been executed.</p>
+          </section>}
+          {page === 'activity' && <section className="workspace-page">
+            <div className="page-intro"><p className="eyebrow">WORKSPACE AUDIT TRAIL</p><h1>Activity history</h1><p>See what you have tried in this browser session.</p></div>
+            {activity.length === 0 ? <div className="empty-state"><span>◷</span><h2>No activity yet</h2><p>When you create a workflow preview, its activity will be listed here.</p><button onClick={()=>navigate('command')}>Go to command center <ArrowRight size={15}/></button></div> :
+              <div className="record-list">{activity.map(item=><article className="record-card" key={item.id}><div className="record-icon"><Zap size={18}/></div><div className="record-main"><h3>{item.title}</h3><p>{item.command}</p><small>{item.createdAt}</small></div><span className={item.status === 'Preview created' ? 'record-status' : 'record-status failed'}>{item.status}</span></article>)}</div>}
+            <p className="page-note">Activity is stored in React state only and clears when you sign out or reload.</p>
+          </section>}
           <footer>WebIntentOS · Hackathon MVP <span>Safe by design</span></footer>
         </section>
       </main>
     </div>
   );
 }
-
 export default function App() {
   const [user, setUser] = useState(() => sessionStorage.getItem('webintentos-demo-user') || '');
   function continueToDashboard(displayName) {
