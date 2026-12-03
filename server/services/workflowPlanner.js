@@ -69,12 +69,12 @@ const demoPayments = [
 ];
 
 function getRequestedDays(command) {
-  const match = command.match(/last\\s+(\\d+)\\s+days?/i);
+  const match = command.match(/last\s+(\d+)\s+days?/i);
   return match ? Math.min(Math.max(Number(match[1]), 1), 90) : 3;
 }
 
 export function getIntentResults(command) {
-  if (!/failed\\s+(?:transactions?|payments?)|payment\\s+failures?/i.test(command)) return null;
+  if (!/failed\s+(?:transactions?|payments?)|payment\s+failures?/i.test(command)) return null;
 
   const days = getRequestedDays(command);
   const now = Date.now();
