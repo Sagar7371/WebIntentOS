@@ -93,7 +93,7 @@ function Dashboard({ user, onLogout }) {
   const [pageHistory,setPageHistory] = useState([]);
   const [workflows,setWorkflows] = useState([]);
   const [activity,setActivity] = useState([]);
-  const [sidebarOpen,setSidebarOpen] = useState(false);
+  const [sidebarOpen,setSidebarOpen] = useState(true);
   const [profileOpen,setProfileOpen] = useState(false);
   const [notificationsOpen,setNotificationsOpen] = useState(false);
 
@@ -156,16 +156,15 @@ function Dashboard({ user, onLogout }) {
       <aside className="sidebar">
         <div className="logo"><span>W</span> WebIntent<span className="violet">OS</span></div>
         <p className="label">WORKSPACE</p>
-        <button type="button" className={`nav ${page === 'command' ? 'active' : ''}`} onClick={()=>{navigate('command');setSidebarOpen(false);}}><span>▦　Command center</span></button>
-        <button type="button" className={`nav ${page === 'workflows' ? 'active' : ''}`} onClick={()=>{navigate('workflows');setSidebarOpen(false);}}><span>◇　Workflows</span><small>{workflows.length}</small></button>
-        <button type="button" className={`nav ${page === 'activity' ? 'active' : ''}`} onClick={()=>{navigate('activity');setSidebarOpen(false);}}><span>◷　Activity history</span><small>{activity.length}</small></button>
-        <p className="label nav-section-label">PAYMENT INTELLIGENCE</p>
-        <button type="button" className={`nav ${page === 'payments' ? 'active' : ''}`} onClick={()=>{navigate('payments');setSidebarOpen(false);}}><span>▤　Payment intelligence</span></button>
-        <button type="button" className={`nav ${page === 'failures' ? 'active' : ''}`} onClick={()=>{navigate('failures');setSidebarOpen(false);}}><span>⚠　Failure analysis</span></button>
-        <button type="button" className={`nav ${page === 'anomalies' ? 'active' : ''}`} onClick={()=>{navigate('anomalies');setSidebarOpen(false);}}><span>⌁　Anomaly detection</span></button>
-        <p className="label nav-section-label">CONTROL CENTER</p>
-        <button type="button" className={`nav ${page === 'security' ? 'active' : ''}`} onClick={()=>{navigate('security');setSidebarOpen(false);}}><span>♧　Security & permissions</span></button>
-        <button type="button" className={`nav ${page === 'guide' ? 'active' : ''}`} onClick={()=>{navigate('guide');setSidebarOpen(false);}}><span>ⓘ　How it works</span></button>
+        <button type="button" className={`nav ${page === 'command' ? 'active' : ''}`} onClick={()=>{navigate('command');setSidebarOpen(false);}}><span>⌂　Command Center</span></button>
+        <button type="button" className={`nav ${page === 'workflows' ? 'active' : ''}`} onClick={()=>{navigate('workflows');setSidebarOpen(false);}}><span>ϟ　Workflows</span><small>{workflows.length}</small></button>
+        <button type="button" className={`nav ${page === 'payments' ? 'active' : ''}`} onClick={()=>{navigate('payments');setSidebarOpen(false);}}><span>▣　Transactions</span></button>
+        <button type="button" className={`nav ${page === 'failures' ? 'active' : ''}`} onClick={()=>{navigate('failures');setSidebarOpen(false);}}><span>♧　Customers</span></button>
+        <button type="button" className={`nav ${page === 'anomalies' ? 'active' : ''}`} onClick={()=>{navigate('anomalies');setSidebarOpen(false);}}><span>▥　Analytics</span></button>
+        <button type="button" className={`nav ${page === 'activity' ? 'active' : ''}`} onClick={()=>{navigate('activity');setSidebarOpen(false);}}><span>◷　Activity History</span><small>{activity.length}</small></button>
+        <div className="sidebar-spacer"/>
+        <button type="button" className={`nav ${page === 'security' ? 'active' : ''}`} onClick={()=>{navigate('security');setSidebarOpen(false);}}><span>⚙　Settings</span></button>
+        <button type="button" className={`nav ${page === 'guide' ? 'active' : ''}`} onClick={()=>{navigate('guide');setSidebarOpen(false);}}><span>ⓘ　Help & Support</span></button>
         <div className="side-bottom">🛡️ Secure execution<br/><small>Permission checks enabled</small><hr/><b>{user}</b><small>Demo workspace</small><button className="logout-button" onClick={onLogout}>Sign out</button></div>
       </aside>
       <main>
@@ -216,7 +215,15 @@ function Dashboard({ user, onLogout }) {
                 <button className="starter-card" onClick={()=>preview('Create a customer segmentation analysis based on purchase behavior.')}><Users size={18}/><b>Segment customers</b><p>Plan a customer segmentation analysis workflow</p><span>Build segment <ArrowUpRight size={13}/></span></button>
                 <button className="starter-card" onClick={()=>preview('Find the top customers by total purchase value.')}><Database size={18}/><b>Top customers</b><p>Identify high-value customers from sales data</p><span>Find customers <ArrowUpRight size={13}/></span></button>
               </div>
-              <div className="landing-footnote"><ShieldCheck size={14}/> Secure by design <span>•</span> Preview before execution <span>•</span> You stay in control</div>
+              <section className="recent-prompts">
+                <div className="recent-prompts-heading"><h2><Clock size={17}/> Recent prompts</h2><button type="button" onClick={()=>navigate('activity')}>View all <ArrowRight size={14}/></button></div>
+                <div className="recent-prompts-grid">
+                  <button type="button" onClick={()=>preview('Show failed payments of last 3 days')}><BarChart3 size={17}/>Show failed payments of last 3 days</button>
+                  <button type="button" onClick={()=>preview('Get top 10 customers by revenue')}><Users size={17}/>Get top 10 customers by revenue</button>
+                  <button type="button" onClick={()=>preview('Create a monthly sales report')}><Layers size={17}/>Create a monthly sales report</button>
+                </div>
+              </section>
+              <div className="landing-footnote"><span className="online-dot"/> AI Assistant Online <i/> <Zap size={15}/> Workflow Execution (Preview) <i/> <ShieldCheck size={15}/> Secure & Private</div>
             </section>
             {result && <section className="result"><div className="result-head"><div><p className="eyebrow">WORKFLOW PREVIEW</p><h2>{result.error?'Service unavailable':result.title}</h2></div><span className="pill">{result.error?'Not connected':'Preview only'}</span></div>{result.error?<p>{result.error}. Start the backend and retry.</p>:<><p className="muted">{result.summary}</p>{result.actions?.map((a,i)=><div className="action" key={a.id}><span>{i+1}</span><div><b>{a.label}</b><small>{a.description}</small></div><em>Planned</em></div>)}<p className="safe">🛡️ Preview only — no business data has been changed.</p></>}</section>}
             {dataResults && (() => {
