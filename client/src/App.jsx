@@ -93,6 +93,8 @@ function Dashboard({ user, onLogout }) {
   const [workflows,setWorkflows] = useState([]);
   const [activity,setActivity] = useState([]);
   const [sidebarOpen,setSidebarOpen] = useState(false);
+  const [profileOpen,setProfileOpen] = useState(false);
+  const [notificationsOpen,setNotificationsOpen] = useState(false);
 
   useEffect(() => {
     if (result || dataResults) {
@@ -149,7 +151,31 @@ function Dashboard({ user, onLogout }) {
         <div className="side-bottom">🛡️ Secure execution<br/><small>Permission checks enabled</small><hr/><b>{user}</b><small>Demo workspace</small><button className="logout-button" onClick={onLogout}>Sign out</button></div>
       </aside>
       <main>
-        <header><div className="header-left"><div className="header-brand-toggle"><div className="header-brand"><span className="header-brand-mark">W</span><span>WebIntent<strong>OS</strong></span></div><button type="button" className="sidebar-toggle" onClick={()=>setSidebarOpen(v=>!v)} aria-label={sidebarOpen?'Close sidebar':'Open sidebar'} title={sidebarOpen?'Close sidebar':'Open sidebar'}>{sidebarOpen?<X size={19}/>:<Menu size={19}/>}</button></div><span className="breadcrumb"><b>Workspace</b><span className="breadcrumb-separator">›</span><b className="breadcrumb-current">{pageTitle}</b></span></div><span className="online">● API connection · local</span></header>
+        <header className="workspace-header">
+          <div className="header-left">
+            <div className="header-brand-toggle">
+              <div className="header-brand"><span className="header-brand-mark">W</span><span>WebIntent<strong>OS</strong></span></div>
+              <button type="button" className="sidebar-toggle" onClick={()=>setSidebarOpen(v=>!v)} aria-label={sidebarOpen?'Close sidebar':'Open sidebar'} title={sidebarOpen?'Close sidebar':'Open sidebar'}>{sidebarOpen?<X size={19}/>:<Menu size={19}/>}</button>
+            </div>
+            <span className="breadcrumb"><b>Workspace</b><span className="breadcrumb-separator">›</span><b className="breadcrumb-current">{pageTitle}</b></span>
+          </div>
+          <div className="header-actions">
+            <div className="header-notification-wrap">
+              <button type="button" className={`header-icon-button ${notificationsOpen?'is-open':''}`} aria-label="Notifications" onClick={()=>{setNotificationsOpen(v=>!v);setProfileOpen(false);}}><span className="notification-dot"/><span className="bell-glyph">♧</span></button>
+              {notificationsOpen && <div className="header-popover notification-popover"><b>Notifications</b><p><span className="popover-status-dot"/> Workspace API is running locally.</p><p><ShieldCheck size={14}/> Workflow previews require review before execution.</p><small>No new alerts</small></div>}
+            </div>
+            <span className="header-online-indicator" title="Local demo environment is active"/>
+            <div className="profile-wrap">
+              <button type="button" className={`profile-trigger ${profileOpen?'is-open':''}`} onClick={()=>{setProfileOpen(v=>!v);setNotificationsOpen(false);}}>
+                <span className="profile-avatar">{(user||'W').trim().charAt(0).toUpperCase()}</span>
+                <span className="profile-copy"><b>{user}</b><small>Workspace Admin</small></span>
+                <span className="profile-chevron">⌄</span>
+              </button>
+              {profileOpen && <div className="header-popover profile-popover"><div className="profile-popover-user"><span className="profile-avatar">{(user||'W').trim().charAt(0).toUpperCase()}</span><span><b>{user}</b><small>Workspace Admin</small></span></div><button type="button" onClick={()=>{setProfileOpen(false);navigate('security');}}>Security & permissions</button><button type="button" onClick={onLogout}>Sign out <ArrowRight size={14}/></button></div>}
+            </div>
+            <button type="button" className="open-console-button" onClick={()=>{navigate('command');setSidebarOpen(false);setProfileOpen(false);setNotificationsOpen(false);}}>Open Console <ArrowRight size={18}/></button>
+          </div>
+        </header>
         <section className="content">
           {page === 'command' && <>
             <section className="command-landing">
