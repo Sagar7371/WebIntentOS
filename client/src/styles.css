@@ -2979,3 +2979,47 @@ body:has(.app.theme-dark),
 .app.theme-dark .command-landing .composer textarea::placeholder {
   color: #aab6cd !important;
 }
+
+
+/* ===== Functional Open Console dialog ===== */
+.console-overlay {
+  position:fixed!important;inset:0!important;z-index:5000!important;
+  display:grid!important;place-items:center!important;padding:22px!important;
+  background:rgba(5,10,22,.72)!important;backdrop-filter:blur(9px)!important;
+}
+.console-window {
+  width:min(720px,100%)!important;padding:0!important;overflow:hidden!important;
+  border:1px solid #46516d!important;border-radius:20px!important;
+  color:#edf2ff!important;background:#111a2d!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.48)!important;
+}
+.console-window-header {
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  padding:20px 22px!important;border-bottom:1px solid #2c3852!important;
+}
+.console-window-header > div {display:flex!important;align-items:center!important;gap:12px!important}
+.console-live-dot {width:10px!important;height:10px!important;border-radius:50%!important;background:#36d995!important;box-shadow:0 0 0 5px rgba(54,217,149,.12)!important}
+.console-window-header h2 {margin:0!important;color:#f5f7ff!important;font-size:18px!important;font-weight:850!important}
+.console-window-header p {margin:4px 0 0!important;color:#9eabc4!important;font-size:11px!important}
+.console-close {display:grid!important;place-items:center!important;width:36px!important;height:36px!important;border:1px solid #35415b!important;border-radius:10px!important;color:#e8edfa!important;background:#202b42!important;cursor:pointer!important}
+.console-status {display:flex!important;justify-content:space-between!important;gap:10px!important;padding:13px 22px!important;border-bottom:1px solid #27334b!important;color:#aebbd2!important;font-size:9px!important;font-weight:850!important;letter-spacing:1px!important}
+.console-status span:first-child {color:#53d9a0!important}
+.console-input-label {display:block!important;margin:22px 22px 9px!important;color:#eaf0ff!important;font-size:12px!important;font-weight:800!important}
+.console-command-input {display:block!important;width:calc(100% - 44px)!important;min-height:130px!important;margin:0 22px!important;padding:15px!important;resize:vertical!important;border:1px solid #465575!important;border-radius:13px!important;outline:none!important;color:#f5f7ff!important;background:#0b1221!important;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important}
+.console-command-input:focus {border-color:#a15af0!important;box-shadow:0 0 0 3px rgba(161,90,240,.15)!important}
+.console-command-input::placeholder {color:#8492ac!important}
+.console-examples {display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;padding:13px 22px 18px!important;color:#9eabc4!important;font-size:10px!important}
+.console-examples button {padding:7px 10px!important;border:1px solid #35415b!important;border-radius:20px!important;color:#d9c5ff!important;background:#20213a!important;font-size:10px!important;cursor:pointer!important}
+.console-window-footer {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;padding:16px 22px!important;border-top:1px solid #2c3852!important;background:#151f33!important}
+.console-window-footer p {max-width:380px!important;margin:0!important;color:#aebbd2!important;font-size:10px!important;line-height:1.5!important}
+.console-run-button {display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:42px!important;padding:0 16px!important;border:0!important;border-radius:11px!important;color:#fff!important;background:linear-gradient(110deg,#a13cf0,#6421d5)!important;font-size:11px!important;font-weight:850!important;white-space:nowrap!important;cursor:pointer!important}
+.console-run-button:disabled {opacity:.45!important;cursor:not-allowed!important}
+@media(max-width:560px) {
+ .console-overlay {padding:12px!important}
+ .console-window-header,.console-status {padding-left:15px!important;padding-right:15px!important}
+ .console-input-label {margin-left:15px!important}
+ .console-command-input {width:calc(100% - 30px)!important;margin:0 15px!important}
+ .console-examples {padding-left:15px!important;padding-right:15px!important}
+ .console-window-footer {align-items:stretch!important;flex-direction:column!important;padding:14px 15px!important}
+ .console-run-button {width:100%!important}
+}
