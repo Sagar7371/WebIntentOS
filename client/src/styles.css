@@ -395,6 +395,9 @@ footer span { color: #2563eb; font-weight: 600; }
 .auth-tabs button.selected { color: #1d4ed8; background: #fff; box-shadow: 0 1px 4px rgba(15, 40, 80, .1); }
 .auth-form { display: flex; flex-direction: column; gap: 14px; margin-top: 21px; }
 .auth-form > label { display: flex; flex-direction: column; gap: 7px; color: #334155; font-size: 11px; font-weight: 700; }
+.auth-form > .remember-email { display:flex; flex-direction:row; align-items:center; gap:9px; margin-top:-2px; color:#64748b; font-size:12px; font-weight:600; cursor:pointer; }
+.auth-form > .remember-email input { width:16px; height:16px; margin:0; accent-color:#7c3aed; cursor:pointer; }
+
 .auth-input { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 1px solid #dce6f2; border-radius: 8px; color: #94a3b8; background: #fff; transition: border-color .18s, box-shadow .18s; }
 .auth-input:focus-within { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(59,130,246,.1); }
 .auth-input input { width: 100%; min-width: 0; border: 0; outline: 0; color: #172b4d; background: transparent; font: 12px 'DM Sans', sans-serif; }
