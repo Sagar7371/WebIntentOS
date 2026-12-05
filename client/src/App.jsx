@@ -108,7 +108,7 @@ function Dashboard({ user, onLogout }) {
   const [uploadError,setUploadError] = useState('');
   const [uploadName,setUploadName] = useState('');
   const [loading,setLoading] = useState(false);
-  const [page,setPage] = useState('command');
+  const [page,setPage] = useState('overview');
   const [pageHistory,setPageHistory] = useState([]);
   const [workflows,setWorkflows] = useState([]);
   const [activity,setActivity] = useState([]);
