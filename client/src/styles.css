@@ -4162,3 +4162,41 @@ html[data-theme="dark"] .mapping-grid select {background:#111b30;color:#edf3ff;b
   .ai-workspace .assistant-top-new-chat {font-size:10px;padding:7px 10px}
   .ai-workspace .assistant-welcome h2 {font-size:23px!important}
 }
+
+
+/* AI Assistant: scale the workspace to the actual viewport like the reference */
+.ai-workspace {max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
+.ai-workspace .assistant-app {
+  width:100%!important;min-height:min(760px,calc(100dvh - 190px))!important;
+  height:auto!important;border-radius:14px!important;
+}
+.ai-workspace .assistant-chat-content {
+  max-width:920px!important;padding:clamp(24px,4vw,48px) clamp(16px,4vw,44px) 20px!important;
+}
+.ai-workspace .assistant-welcome h2 {font-size:clamp(24px,3vw,32px)!important}
+.ai-workspace .assistant-welcome>p {font-size:13px!important}
+.ai-workspace .assistant-composer {min-height:130px!important;padding:14px!important}
+.ai-workspace .assistant-composer textarea {min-height:66px!important;font-size:13px!important}
+.ai-workspace .assistant-prompts button {min-height:96px!important;font-size:11px!important}
+.ai-workspace .assistant-disclaimer {font-size:10px!important}
+@media(max-width:760px) {
+  .ai-workspace .assistant-app {
+    display:flex!important;flex-direction:column!important;
+    min-height:calc(100dvh - 245px)!important;height:auto!important;
+    border-radius:14px!important;
+  }
+  .ai-workspace .assistant-sidebar {display:none!important}
+  .ai-workspace .assistant-chat-area {width:100%!important;min-height:inherit!important}
+  .ai-workspace .assistant-chat-topbar {padding:10px 12px!important}
+  .ai-workspace .assistant-chat-content {
+    justify-content:flex-start!important;min-height:calc(100dvh - 320px)!important;
+    padding:clamp(38px,9vh,82px) 16px 20px!important;
+  }
+  .ai-workspace .assistant-welcome h2 {font-size:clamp(23px,6vw,29px)!important;line-height:1.2!important}
+  .ai-workspace .assistant-welcome>p {font-size:12px!important;margin-bottom:25px!important}
+  .ai-workspace .assistant-composer {min-height:140px!important;padding:13px!important}
+  .ai-workspace .assistant-composer textarea {min-height:72px!important;font-size:14px!important}
+  .ai-workspace .assistant-prompts {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  .ai-workspace .assistant-prompts button {min-height:90px!important;padding:11px!important;font-size:11px!important}
+  .ai-workspace .assistant-disclaimer {margin-top:16px!important}
+}
