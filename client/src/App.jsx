@@ -532,7 +532,7 @@ function Dashboard({ user, onLogout }) {
                 <button type="button" className="assistant-new-chat" onClick={()=>{setAssistantReply(null);setAssistantError('');setCommand('');setResult(null);setDataResults(null);}}> <Plus size={15}/> New Chat</button>
                 <div className="assistant-search"><Search size={14}/><span>Payment assistant</span></div>
                 <div className="assistant-side-links">
-                  <button type="button" className="active"><Bot size={15}/> Assistant</button>
+                  <button type="button" className="active"><Sparkles size={15}/> Assistant</button>
                   <button type="button" onClick={()=>navigate('workflows')}><Workflow size={15}/> Workflows</button>
                   <button type="button" onClick={()=>navigate('security')}><Settings size={15}/> Settings</button>
                 </div>
