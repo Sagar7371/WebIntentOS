@@ -3150,3 +3150,26 @@ body:has(.app.theme-dark),
     width: 17px !important; height: 17px !important; flex: 0 0 17px !important;
   }
 }
+
+
+/* FINAL MOBILE PROFILE OVERRIDE: avatar only, never show account name in header */
+@media screen and (max-width: 800px) {
+  header.workspace-header .header-actions .profile-wrap { flex: 0 0 42px !important; width:42px !important; min-width:42px !important; max-width:42px !important; }
+  header.workspace-header .header-actions .profile-wrap > .profile-trigger {
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    width:42px !important; min-width:42px !important; max-width:42px !important;
+    height:42px !important; min-height:42px !important; padding:3px !important;
+    border-radius:50% !important; gap:0 !important; overflow:hidden !important;
+  }
+  header.workspace-header .header-actions .profile-wrap > .profile-trigger > .profile-copy,
+  header.workspace-header .header-actions .profile-wrap > .profile-trigger > .profile-chevron {
+    display:none !important; visibility:hidden !important; width:0 !important; height:0 !important;
+    overflow:hidden !important; flex:0 0 0 !important;
+  }
+  header.workspace-header .header-actions .profile-wrap > .profile-trigger > .profile-avatar {
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    width:34px !important; min-width:34px !important; max-width:34px !important;
+    height:34px !important; min-height:34px !important; margin:0 !important;
+    border-radius:50% !important; font-size:15px !important; line-height:1 !important;
+  }
+}
