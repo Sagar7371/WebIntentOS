@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Moon, Sun, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap, House, Settings, CircleHelp, Crown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Moon, Sun, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap, House, Settings, CircleHelp, Crown, LayoutDashboard, Bot, WandSparkles, ChartNoAxesCombined, GitCompareArrows, Plug, FileBarChart, BrainCircuit } from 'lucide-react';
 
 const examples = [
   'Find failed transactions today and summarize the main reasons.',
@@ -154,7 +154,7 @@ function Dashboard({ user, onLogout }) {
     } finally { setLoading(false); }
   }
 
-  const pageTitles = {command:'Command center',workflows:'Workflows',activity:'Activity history',payments:'Payment intelligence',failures:'Failure analysis',anomalies:'Anomaly detection',security:'Security & permissions',guide:'How it works'};
+  const pageTitles = {overview:'Overview',command:'Command Center',workflows:'Workflow Automation',payments:'Transactions',analytics:'Payment Analytics',failures:'Failure Intelligence',ai:'AI Assistant',revenue:'Revenue Insights',reconciliation:'Reconciliation',integrations:'Integrations',reports:'Reports',security:'Settings',activity:'Activity History',guide:'How it works'};
   const pageTitle = pageTitles[page] || 'Workspace';
 
   return (
@@ -163,15 +163,19 @@ function Dashboard({ user, onLogout }) {
       <aside className="sidebar">
         <div className="logo"><span>W</span> WebIntent<span className="violet">OS</span></div>
         <div className="sidebar-brand-copy"><small>AI Workflow Platform</small></div>
+        <button type="button" className={`nav ${page === 'overview' ? 'active' : ''}`} onClick={()=>{navigate('overview');setSidebarOpen(false);}}><span><i><LayoutDashboard size={19}/></i>Overview</span></button>
         <button type="button" className={`nav ${page === 'command' ? 'active' : ''}`} onClick={()=>{navigate('command');setSidebarOpen(false);}}><span><i><House size={19}/></i>Command Center</span></button>
-        <button type="button" className={`nav ${page === 'workflows' ? 'active' : ''}`} onClick={()=>{navigate('workflows');setSidebarOpen(false);}}><span><i><Zap size={19}/></i>Workflows</span><small>{workflows.length}</small></button>
         <button type="button" className={`nav ${page === 'payments' ? 'active' : ''}`} onClick={()=>{navigate('payments');setSidebarOpen(false);}}><span><i><CreditCard size={19}/></i>Transactions</span></button>
-        <button type="button" className={`nav ${page === 'failures' ? 'active' : ''}`} onClick={()=>{navigate('failures');setSidebarOpen(false);}}><span><i><Users size={19}/></i>Customers</span></button>
-        <button type="button" className={`nav ${page === 'anomalies' ? 'active' : ''}`} onClick={()=>{navigate('anomalies');setSidebarOpen(false);}}><span><i><BarChart3 size={19}/></i>Analytics</span></button>
-        <button type="button" className={`nav ${page === 'activity' ? 'active' : ''}`} onClick={()=>{navigate('activity');setSidebarOpen(false);}}><span><i><Clock size={19}/></i>Activity History</span><small>{activity.length}</small></button>
+        <button type="button" className={`nav ${page === 'analytics' ? 'active' : ''}`} onClick={()=>{navigate('analytics');setSidebarOpen(false);}}><span><i><ChartNoAxesCombined size={19}/></i>Payment Analytics</span></button>
+        <button type="button" className={`nav ${page === 'failures' ? 'active' : ''}`} onClick={()=>{navigate('failures');setSidebarOpen(false);}}><span><i><AlertTriangle size={19}/></i>Failure Intelligence</span></button>
+        <button type="button" className={`nav ${page === 'ai' ? 'active' : ''}`} onClick={()=>{navigate('ai');setSidebarOpen(false);}}><span><i><BrainCircuit size={19}/></i>AI Assistant</span></button>
+        <button type="button" className={`nav ${page === 'workflows' ? 'active' : ''}`} onClick={()=>{navigate('workflows');setSidebarOpen(false);}}><span><i><Workflow size={19}/></i>Workflow Automation</span><small>{workflows.length}</small></button>
+        <button type="button" className={`nav ${page === 'revenue' ? 'active' : ''}`} onClick={()=>{navigate('revenue');setSidebarOpen(false);}}><span><i><TrendingUp size={19}/></i>Revenue Insights</span></button>
+        <button type="button" className={`nav ${page === 'reconciliation' ? 'active' : ''}`} onClick={()=>{navigate('reconciliation');setSidebarOpen(false);}}><span><i><GitCompareArrows size={19}/></i>Reconciliation</span></button>
+        <button type="button" className={`nav ${page === 'integrations' ? 'active' : ''}`} onClick={()=>{navigate('integrations');setSidebarOpen(false);}}><span><i><Plug size={19}/></i>Integrations</span></button>
+        <button type="button" className={`nav ${page === 'reports' ? 'active' : ''}`} onClick={()=>{navigate('reports');setSidebarOpen(false);}}><span><i><FileBarChart size={19}/></i>Reports</span></button>
         <div className="sidebar-divider"/>
         <button type="button" className={`nav ${page === 'security' ? 'active' : ''}`} onClick={()=>{navigate('security');setSidebarOpen(false);}}><span><i><Settings size={19}/></i>Settings</span></button>
-        <button type="button" className={`nav ${page === 'guide' ? 'active' : ''}`} onClick={()=>{navigate('guide');setSidebarOpen(false);}}><span><i><CircleHelp size={19}/></i>Help &amp; Support</span></button>
         <div className="side-bottom upgrade-card">
           <span className="upgrade-crown"><Crown size={20}/></span>
           <h3>Upgrade to Pro</h3>
@@ -212,7 +216,7 @@ function Dashboard({ user, onLogout }) {
         </header>
         <section className="content">
           {pageHistory.length > 0 && <div className="section-backbar"><button type="button" className="section-back-button" onClick={goBack}><ArrowLeft size={17}/> <span>Back</span></button><span className="section-back-context">Back to previous section</span></div>}
-          {page === 'command' && <>
+          {(page === 'command' || page === 'overview') && <>
             <section className="command-landing">
               <div className="command-hero">
                 <span className="hero-kicker"><Sparkles size={14}/> YOUR INTELLIGENT WORKFLOW ASSISTANT</span>
@@ -396,7 +400,7 @@ function Dashboard({ user, onLogout }) {
             <div className="module-card-grid"><article className="module-card"><span>⌕</span><h3>Failure reasons</h3><p>Find common declines, insufficient funds, timeouts and other failure patterns.</p></article><article className="module-card"><span>▥</span><h3>Impact assessment</h3><p>Review failed transaction count and the amount currently at risk in the sample.</p></article><article className="module-card"><span>✓</span><h3>Recommended actions</h3><p>See practical suggestions mapped to each known failure reason.</p></article></div>
             <div className="module-action-panel"><div><h2>Investigate failed payments</h2><p>Run the failure analysis against the sample transactions.</p></div><button className="page-primary" onClick={()=>preview('Analyze payment failures and suggest solutions today.')}>Run failure analysis <ArrowRight size={15}/></button></div>
           </section>}
-          {page === 'anomalies' && <section className="workspace-page module-page">
+          {page === 'analytics' && <section className="workspace-page module-page">
             <div className="page-intro"><p className="eyebrow">TRANSACTION RISK SIGNALS</p><h1>Anomaly Detection</h1><p>Surface unusual transaction amounts and repeated provider or failure patterns for human review.</p><span className="module-demo-tag">RULE-BASED SIGNALS · NOT FRAUD PROOF</span></div>
             <div className="module-card-grid"><article className="module-card"><span>↗</span><h3>High-value outliers</h3><p>Flag transactions that are unusually large compared with the dataset median.</p></article><article className="module-card"><span>⌁</span><h3>Provider clusters</h3><p>Spot repeated failures associated with the same payment provider.</p></article><article className="module-card"><span>◎</span><h3>Repeated patterns</h3><p>Highlight recurring failure reasons that may need operational attention.</p></article></div>
             <div className="module-action-panel"><div><h2>Scan for unusual activity</h2><p>Review rule-based anomaly signals from the sample payment dataset.</p></div><button className="page-primary" onClick={()=>preview('Find payment anomalies and unusual transactions in last 3 days.')}>Detect anomalies <ArrowRight size={15}/></button></div>
@@ -410,6 +414,30 @@ function Dashboard({ user, onLogout }) {
             <div className="page-intro"><p className="eyebrow">PRODUCT GUIDE</p><h1>How WebIntentOS works</h1><p>Turn a natural-language objective into a structured, reviewable workflow.</p></div>
             <div className="guide-steps"><article><b>01</b><div><h3>Understand intent</h3><p>Interpret the user's objective and identify the requested outcome.</p></div></article><article><b>02</b><div><h3>Plan actions</h3><p>Build an ordered workflow using supported action definitions.</p></div></article><article><b>03</b><div><h3>Validate permissions</h3><p>Check action allowlists, parameters and approval requirements on the server.</p></div></article><article><b>04</b><div><h3>Execute and verify</h3><p>Future execution layer: run approved actions, verify results and record an audit trail.</p></div></article></div>
             <div className="module-action-panel"><div><h2>Try your first intent</h2><p>Open Command Center and describe a task in plain language.</p></div><button className="page-primary" onClick={()=>navigate('command')}>Go to Command Center <ArrowRight size={15}/></button></div>
+          </section>}
+          {page === 'ai' && <section className="workspace-page module-page">
+            <div className="page-intro"><p className="eyebrow">NATURAL LANGUAGE OPERATIONS</p><h1>AI Assistant</h1><p>Describe a payment or reporting task. The assistant will create a reviewable workflow preview.</p><span className="module-demo-tag">ASSISTED PLANNING · PREVIEW ONLY</span></div>
+            <div className="module-action-panel ai-assistant-panel"><div><h2>What would you like to accomplish?</h2><p>Try: “Explain why payments failed today” or “Create a revenue report for last month”.</p><textarea value={command} onChange={e=>setCommand(e.target.value)} placeholder="Ask WebIntentOS to analyze, summarize or prepare a workflow…"/></div><button className="page-primary" disabled={!command.trim()||loading} onClick={()=>{navigate('command');preview(command);}}>Ask assistant <ArrowRight size={15}/></button></div>
+          </section>}
+          {page === 'revenue' && <section className="workspace-page module-page">
+            <div className="page-intro"><p className="eyebrow">REVENUE PERFORMANCE</p><h1>Revenue Insights</h1><p>Explore successful payment value, refunds and pending revenue using the sample dataset.</p><span className="module-demo-tag">DEMO DATASET · NOT LIVE FINANCIAL DATA</span></div>
+            <div className="module-card-grid"><article className="module-card"><span>₹</span><h3>Collected revenue</h3><p>Summarize successful payments and total collected value.</p></article><article className="module-card"><span>↗</span><h3>Pending revenue</h3><p>Identify payment value that has not reached a final status.</p></article><article className="module-card"><span>↩</span><h3>Refund exposure</h3><p>Review refunded amounts alongside successful collections.</p></article></div>
+            <div className="module-action-panel"><div><h2>Generate revenue summary</h2><p>Load payment data and build a revenue-focused workflow preview.</p></div><button className="page-primary" onClick={()=>{setCommand('Generate a revenue insights report for all payment transactions today.');navigate('command');preview('Generate a revenue insights report for all payment transactions today.');}}>Analyze revenue <ArrowRight size={15}/></button></div>
+          </section>}
+          {page === 'reconciliation' && <section className="workspace-page module-page">
+            <div className="page-intro"><p className="eyebrow">SETTLEMENT CONTROL</p><h1>Reconciliation</h1><p>Prepare a reconciliation review between internal transactions and settlement records.</p><span className="module-demo-tag">WORKFLOW PREVIEW · NO BANK SETTLEMENT CONNECTION</span></div>
+            <div className="module-card-grid"><article className="module-card"><span>01</span><h3>Internal transactions</h3><p>Collect payment records for the selected reconciliation period.</p></article><article className="module-card"><span>02</span><h3>Settlement matching</h3><p>Plan matching by reference, amount, status and settlement date.</p></article><article className="module-card"><span>03</span><h3>Exception review</h3><p>Identify unmatched, duplicate or amount-mismatch records for review.</p></article></div>
+            <div className="module-action-panel"><div><h2>Start reconciliation preview</h2><p>This creates a proposed checklist only. No external settlement file is currently connected.</p></div><button className="page-primary" onClick={()=>{const q='Prepare a payment reconciliation workflow and identify unmatched or duplicate settlement records.';setCommand(q);navigate('command');preview(q);}}>Prepare reconciliation <ArrowRight size={15}/></button></div>
+          </section>}
+          {page === 'integrations' && <section className="workspace-page module-page">
+            <div className="page-intro"><p className="eyebrow">CONNECTED WORKSPACE</p><h1>Integrations</h1><p>Manage the systems that can supply data to WebIntentOS workflows.</p><span className="module-demo-tag">CONNECTORS NOT CONFIGURED</span></div>
+            <div className="module-card-grid"><article className="module-card"><span><CreditCard size={19}/></span><h3>Payment gateway</h3><p>Connect a gateway to retrieve payment status and provider references.</p><small>Not connected</small></article><article className="module-card"><span><Database size={19}/></span><h3>Database / CSV</h3><p>Connect transaction tables or upload exports for analysis.</p><small>Demo data active</small></article><article className="module-card"><span><Mail size={19}/></span><h3>Email & alerts</h3><p>Configure notifications for reports and operational exceptions.</p><small>Not connected</small></article></div>
+            <p className="page-note">Integration cards are currently informational. No API keys or credentials are collected on this page.</p>
+          </section>}
+          {page === 'reports' && <section className="workspace-page module-page">
+            <div className="page-intro"><p className="eyebrow">BUSINESS OUTPUTS</p><h1>Reports</h1><p>Create structured summaries for transaction health, failures and revenue.</p><span className="module-demo-tag">REPORT WORKFLOWS · DEMO DATA</span></div>
+            <div className="module-card-grid"><article className="module-card"><span><FileBarChart size={19}/></span><h3>Transaction report</h3><p>Summarize payment counts, statuses and values.</p></article><article className="module-card"><span><AlertTriangle size={19}/></span><h3>Failure report</h3><p>Group failure reasons and highlight the amount at risk.</p></article><article className="module-card"><span><TrendingUp size={19}/></span><h3>Revenue report</h3><p>Summarize collected, pending and refunded payment value.</p></article></div>
+            <div className="module-action-panel"><div><h2>Build a report</h2><p>Generate a report workflow preview from the current demo payment dataset.</p></div><button className="page-primary" onClick={()=>{const q='Generate a comprehensive payment transactions, failures and revenue report for the last 3 days.';setCommand(q);navigate('command');preview(q);}}>Generate report <ArrowRight size={15}/></button></div>
           </section>}
           <footer>WebIntentOS · Hackathon MVP <span>Safe by design</span></footer>
         </section>
