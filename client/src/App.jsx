@@ -131,7 +131,7 @@ function Dashboard({ user, onLogout }) {
     setCommand(value); setLoading(true); setResult(null); setDataResults(null);
     const startedAt = new Date();
     try {
-      const r = await fetch('http://localhost:5000/api/workflows/preview', {
+      const r = await fetch(`${(import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')}/api/workflows/preview`, {
         method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({command:value})
       });
       const data = await r.json();
