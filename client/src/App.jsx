@@ -554,9 +554,11 @@ function Dashboard({ user, onLogout }) {
                   <label className="assistant-model-select"><Sparkles size={13}/><select value={assistantModel} onChange={e=>setAssistantModel(e.target.value)}><option>WebIntentOS Planner · Preview</option></select></label>
                 </div>
                 <div className="assistant-chat-content">
-                  {!assistantReply && <div className="assistant-welcome">
+                  <div className="assistant-welcome assistant-welcome-persistent">
                     <h2>Welcome back, Alexa 👋</h2>
                     <p>What would you like to work on today?</p>
+                  </div>
+                  {!assistantReply && <div className="assistant-welcome assistant-start-content">
                     <form className="assistant-composer" onSubmit={async e=>{e.preventDefault();const question=command.trim();if(!question||loading)return;setAssistantError('');const data=await preview(question);const reply={question,...(data||{error:'No response received.'}),style:assistantWritingStyle,attachment:assistantAttachment?.name};setAssistantReply(reply);setAssistantConversations(prev=>[{id:Date.now(),title:question,reply},...prev]);}}>
                       <textarea maxLength={2000} value={command} onChange={e=>setCommand(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.currentTarget.form?.requestSubmit();}}} placeholder="Ask AI a question or make a request..." rows={4}/>
                       <div className="assistant-composer-footer">
