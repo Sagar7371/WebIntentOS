@@ -159,7 +159,7 @@ function Dashboard({ user, onLogout }) {
     const errors=[];
     const records=uploadRows.map((row,index)=>{
       const read=key=>uploadMapping[key]?row[uploadMapping[key]]:'';
-      const amount=Number(String(read('amount')).replace(/[₹,$,\\s]/g,'').replace(/,/g,''));
+      const amount=Number(String(read('amount')).replace(/[₹,$]/g,'').replace(/\\s/g,'').replace(/,/g,''));
       const rawStatus=String(read('status')).trim().toLowerCase();
       const statusMap={success:'Successful',successful:'Successful',paid:'Successful',completed:'Successful',failed:'Failed',failure:'Failed',declined:'Failed',pending:'Pending',processing:'Pending',refunded:'Refunded',refund:'Refunded',cancelled:'Cancelled',canceled:'Cancelled'};
       const status=statusMap[rawStatus];
