@@ -2899,3 +2899,83 @@ body:has(.app.theme-dark) { background:#0b1020!important; color:#e7eaf4!importan
   .theme-toggle { min-width:38px;padding:0 9px; }
   .theme-toggle span { display:none; }
 }
+
+
+/* ===== Dark mode contrast fix for command centre ===== */
+body:has(.app.theme-dark),
+#root:has(.app.theme-dark),
+.app.theme-dark,
+.app.theme-dark > main,
+.app.theme-dark > main > .content,
+.app.theme-dark:has(.command-landing) > main > .content {
+  background: #0b1020 !important;
+  color: #eef2ff !important;
+}
+.app.theme-dark:has(.command-landing) > main > .content {
+  background:
+    radial-gradient(ellipse at 22% 8%, rgba(39, 105, 88, .20), transparent 42%),
+    radial-gradient(ellipse at 82% 78%, rgba(91, 43, 145, .20), transparent 45%),
+    #0b1020 !important;
+}
+.app.theme-dark .command-hero h1 {
+  color: #f4f6ff !important;
+  -webkit-text-fill-color: #f4f6ff !important;
+  text-shadow: none !important;
+}
+.app.theme-dark .command-hero h1 span {
+  color: #c18aff !important;
+  background: linear-gradient(90deg, #b779ff, #e0a4ff) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.app.theme-dark .command-hero > p {
+  color: #c1cbe0 !important;
+}
+.app.theme-dark .starter-card,
+.app.theme-dark .starter-card:nth-child(n) {
+  background: linear-gradient(145deg, #18243a, #211d38) !important;
+  border: 1px solid #394662 !important;
+  color: #f2f4ff !important;
+}
+.app.theme-dark .starter-card b {
+  color: #f4f6ff !important;
+  -webkit-text-fill-color: #f4f6ff !important;
+}
+.app.theme-dark .starter-card p {
+  color: #c0cbe0 !important;
+}
+.app.theme-dark .starter-card > svg {
+  color: #c69aff !important;
+}
+.app.theme-dark .recent-prompts-heading h2 {
+  color: #f1f4ff !important;
+}
+.app.theme-dark .recent-prompts-heading button {
+  color: #c79aff !important;
+}
+.app.theme-dark .recent-prompts-grid button {
+  background: #18243a !important;
+  border: 1px solid #394662 !important;
+  color: #f1f4ff !important;
+}
+.app.theme-dark .recent-prompts-grid button svg {
+  color: #c69aff !important;
+}
+.app.theme-dark .landing-footnote,
+.app.theme-dark .landing-footnote span {
+  color: #c0cbe0 !important;
+}
+.app.theme-dark .landing-footnote i {
+  border-color: #56617a !important;
+}
+.app.theme-dark .command-landing .composer {
+  background: #151f33 !important;
+  border-color: #8b4cda !important;
+}
+.app.theme-dark .command-landing .composer textarea {
+  color: #f1f4ff !important;
+}
+.app.theme-dark .command-landing .composer textarea::placeholder {
+  color: #aab6cd !important;
+}
