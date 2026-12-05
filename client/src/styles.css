@@ -3173,3 +3173,84 @@ body:has(.app.theme-dark),
     border-radius:50% !important; font-size:15px !important; line-height:1 !important;
   }
 }
+
+
+/* DARK THEME: readable surfaces and text across every workspace section */
+html[data-theme="dark"], html[data-theme="dark"] body {
+  color-scheme:dark;
+  --text:#e8eefc; --muted:#aab8d0; --line:rgba(148,163,184,.22); --surface:#151d31;
+  background:#080f20 !important; color:#e8eefc !important;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] .app,
+html[data-theme="dark"] .app > main,
+html[data-theme="dark"] .content,
+html[data-theme="dark"] .workspace-page {
+  background:#080f20 !important; color:#e8eefc !important;
+}
+html[data-theme="dark"] .page-intro,
+html[data-theme="dark"] .module-card,
+html[data-theme="dark"] .module-action-panel,
+html[data-theme="dark"] .guide-steps article,
+html[data-theme="dark"] .data-results,
+html[data-theme="dark"] .payment-insights,
+html[data-theme="dark"] .failure-analysis-panel,
+html[data-theme="dark"] .anomaly-panel,
+html[data-theme="dark"] .workflow-card,
+html[data-theme="dark"] .activity-card,
+html[data-theme="dark"] .report-card,
+html[data-theme="dark"] .settings-card,
+html[data-theme="dark"] .integration-card,
+html[data-theme="dark"] .module-panel,
+html[data-theme="dark"] .section-panel {
+  color:#e8eefc !important;
+  background:linear-gradient(145deg,#17223a 0%,#111a2d 100%) !important;
+  border-color:rgba(148,163,184,.24) !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.2) !important;
+}
+html[data-theme="dark"] .module-card h3,
+html[data-theme="dark"] .module-action-panel h2,
+html[data-theme="dark"] .data-results-head h2,
+html[data-theme="dark"] .page-intro h1,
+html[data-theme="dark"] .page-intro h2,
+html[data-theme="dark"] .page-intro h3,
+html[data-theme="dark"] .module-card strong,
+html[data-theme="dark"] .module-action-panel strong,
+html[data-theme="dark"] .guide-steps article h3,
+html[data-theme="dark"] .guide-steps article b {
+  color:#f5f8ff !important;
+}
+html[data-theme="dark"] .module-card p,
+html[data-theme="dark"] .module-action-panel p,
+html[data-theme="dark"] .page-intro p,
+html[data-theme="dark"] .guide-steps article p,
+html[data-theme="dark"] .data-results-head p,
+html[data-theme="dark"] .module-card small {
+  color:#b8c5da !important;
+}
+html[data-theme="dark"] .data-kpis article,
+html[data-theme="dark"] .status-breakdown,
+html[data-theme="dark"] .status-breakdown-row,
+html[data-theme="dark"] .failure-reason,
+html[data-theme="dark"] .anomaly-item,
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] .results-table-wrap {
+  background:#111b30 !important; color:#e8eefc !important; border-color:rgba(148,163,184,.22) !important;
+}
+html[data-theme="dark"] .data-kpis article b,
+html[data-theme="dark"] .data-kpis article small,
+html[data-theme="dark"] .status-breakdown-row span,
+html[data-theme="dark"] .status-breakdown-row b,
+html[data-theme="dark"] table th,
+html[data-theme="dark"] table td {
+  color:#e8eefc !important;
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color:#f1f5ff !important; background:#111b30 !important; border-color:#394967 !important;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color:#91a2bd !important; }
+html[data-theme="dark"] .module-demo-tag { color:#9dd8c0 !important; background:#12372f !important; border-color:#245b4d !important; }
+html[data-theme="dark"] .module-card > span { color:#a9c8ff !important; background:linear-gradient(135deg,#243b61,#173d3a) !important; }
