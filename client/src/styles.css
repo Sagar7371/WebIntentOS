@@ -3431,3 +3431,37 @@ html[data-theme="dark"] .module-card > span { color:#a9c8ff !important; backgrou
   }
   .app > main > header.workspace-header > .header-actions { flex:0 0 auto !important; gap:4px !important; }
 }
+
+
+/* MOBILE BRAND ORDER: menu first, WebIntentOS wordmark immediately to its right */
+@media screen and (max-width:800px) {
+  .app > main > header.workspace-header > .header-left {
+    display:flex !important; flex:1 1 auto !important; width:auto !important;
+    min-width:0 !important; max-width:none !important; gap:7px !important;
+    overflow:visible !important;
+  }
+  .app > main > header.workspace-header .header-brand-toggle {
+    display:flex !important; flex-direction:row !important; flex:0 1 auto !important;
+    align-items:center !important; justify-content:flex-start !important;
+    gap:7px !important; min-width:0 !important; width:auto !important;
+  }
+  .app > main > header.workspace-header .sidebar-toggle {
+    order:0 !important; flex:0 0 32px !important; width:32px !important;
+    min-width:32px !important; height:32px !important; margin:0 !important;
+  }
+  .app > main > header.workspace-header .header-brand {
+    order:1 !important; display:flex !important; flex:0 1 auto !important;
+    min-width:0 !important; width:auto !important; white-space:nowrap !important;
+    gap:4px !important; font-size:10px !important;
+  }
+  .app > main > header.workspace-header .header-brand-mark {
+    display:none !important;
+  }
+  .app > main > header.workspace-header .header-brand > span:last-child {
+    display:inline !important; font-size:10px !important; white-space:nowrap !important;
+    color:#f4f7ff !important;
+  }
+  .app > main > header.workspace-header > .header-actions {
+    flex:0 0 auto !important; gap:4px !important;
+  }
+}
