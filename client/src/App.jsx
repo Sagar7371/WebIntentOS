@@ -97,6 +97,12 @@ function Dashboard({ user, onLogout }) {
   const [command,setCommand] = useState('');
   const [assistantReply,setAssistantReply] = useState(null);
   const [assistantError,setAssistantError] = useState('');
+  const [assistantSearch,setAssistantSearch] = useState('');
+  const [assistantConversations,setAssistantConversations] = useState([]);
+  const [assistantWritingStyle,setAssistantWritingStyle] = useState('Professional');
+  const [assistantAttachment,setAssistantAttachment] = useState(null);
+  const [assistantModel,setAssistantModel] = useState('WebIntentOS Planner · Preview');
+
   const [result,setResult] = useState(null);
   const [dataResults,setDataResults] = useState(null);
   const [paymentSearch,setPaymentSearch] = useState('');
@@ -528,50 +534,62 @@ function Dashboard({ user, onLogout }) {
           {page === 'ai' && <section className="workspace-page module-page ai-workspace">
             <div className="assistant-app">
               <aside className="assistant-sidebar">
-                <div className="assistant-brand"><Layers size={18}/> <b>WebIntent<span>OS</span></b></div>
-                <button type="button" className="assistant-new-chat" onClick={()=>{setAssistantReply(null);setAssistantError('');setCommand('');setResult(null);setDataResults(null);}}> <Plus size={15}/> New Chat</button>
-                <div className="assistant-search"><Search size={14}/><span>Payment assistant</span></div>
+                <div className="assistant-brand"><span className="assistant-brand-mark"><Layers size={17}/></span><b>WebIntent<span>OS</span></b></div>
+                <button type="button" className="assistant-new-chat" onClick={()=>{if(assistantReply)setAssistantConversations(prev=>[{id:Date.now(),title:assistantReply.question,reply:assistantReply},...prev]);setAssistantReply(null);setAssistantError('');setCommand('');setAssistantAttachment(null);}}><Plus size={15}/> New Chat</button>
+                <label className="assistant-search"><Search size={14}/><input value={assistantSearch} onChange={e=>setAssistantSearch(e.target.value)} placeholder="Search conversations"/></label>
                 <div className="assistant-side-links">
                   <button type="button" className="active"><Sparkles size={15}/> Agents</button>
                   <button type="button" onClick={()=>navigate('workflows')}><Workflow size={15}/> Workflows</button>
                   <button type="button" onClick={()=>navigate('security')}><Settings size={15}/> Settings</button>
                 </div>
-                <small className="assistant-history-label">RECENT PROMPTS</small>
+                <small className="assistant-history-label">HISTORY</small>
                 <div className="assistant-history">
-                  {['Failed payment analysis','Pending transactions','Unusual payment activity','Revenue report'].map((item,i)=><button type="button" key={item} onClick={()=>{setCommand(['Why are payments failing today?','Show all pending payments','Find unusual payment activity','Create a revenue report for last 3 days'][i]);setAssistantError('');}}>{item}</button>)}
+                  {assistantConversations.filter(item=>item.title.toLowerCase().includes(assistantSearch.toLowerCase())).map(item=><button type="button" key={item.id} onClick={()=>setAssistantReply(item.reply)}>{item.title}</button>)}
+                  {assistantConversations.length===0 && <span className="assistant-empty-history">Your conversations will appear here</span>}
                 </div>
-                <div className="assistant-sidebar-foot"><span className="assistant-online-dot"/> Demo workspace <small>WebIntentOS Copilot</small></div>
+                <div className="assistant-sidebar-foot"><span className="assistant-user-avatar">{String(user||'U').slice(0,1).toUpperCase()}</span><span>{user||'Workspace user'}<small>Personal Plan</small></span><button type="button" aria-label="Profile options" onClick={onLogout}><X size={13}/></button></div>
               </aside>
               <div className="assistant-chat-area">
-                <div className="assistant-chat-topbar"><button type="button" className="assistant-top-new-chat" onClick={()=>{setAssistantReply(null);setAssistantError('');setCommand('');setResult(null);setDataResults(null);}}><Plus size={14}/> New Chat</button><span className="assistant-model-pill"><Sparkles size={13}/> WebIntentOS AI <span>⌄</span></span></div>
+                <div className="assistant-chat-topbar">
+                  <span className="assistant-mobile-brand"><Layers size={16}/> WebIntent<span>OS</span></span>
+                  <label className="assistant-model-select"><Sparkles size={13}/><select value={assistantModel} onChange={e=>setAssistantModel(e.target.value)}><option>WebIntentOS Planner · Preview</option></select></label>
+                </div>
                 <div className="assistant-chat-content">
                   {!assistantReply && <div className="assistant-welcome">
-                    <span className="assistant-welcome-icon"><Sparkles size={22}/></span>
-                    <h2>Welcome back, Alexa👋</h2>
+                    <h2>Welcome back, Alexa 👋</h2>
                     <p>What would you like to work on today?</p>
-                    <form className="assistant-composer" onSubmit={async e=>{e.preventDefault();const question=command.trim();if(!question||loading)return;setAssistantError('');const data=await preview(question);setAssistantReply({question,...(data||{error:'No response received.'})});}}>
-                      <textarea value={command} onChange={e=>setCommand(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.currentTarget.form?.requestSubmit();}}} placeholder="Ask WebIntentOS about payments or make a request…" rows={3}/>
-                      <div className="assistant-composer-footer"><small>＋ Attach&nbsp;&nbsp; · &nbsp;Enter to send</small><button type="submit" disabled={!command.trim()||loading} aria-label="Send message">{loading?'…':<ArrowRight size={17}/>}</button></div>
+                    <form className="assistant-composer" onSubmit={async e=>{e.preventDefault();const question=command.trim();if(!question||loading)return;setAssistantError('');const data=await preview(question);const reply={question,...(data||{error:'No response received.'}),style:assistantWritingStyle,attachment:assistantAttachment?.name};setAssistantReply(reply);setAssistantConversations(prev=>[{id:Date.now(),title:question,reply},...prev]);}}>
+                      <textarea maxLength={2000} value={command} onChange={e=>setCommand(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.currentTarget.form?.requestSubmit();}}} placeholder="Ask AI a question or make a request..." rows={4}/>
+                      <div className="assistant-composer-footer">
+                        <div className="assistant-tools">
+                          <label className="assistant-attach"><Upload size={13}/> Attach<input type="file" onChange={e=>setAssistantAttachment(e.target.files?.[0]||null)} accept=".csv,.xlsx,.xls,.txt,.pdf,.doc,.docx" /></label>
+                          <label className="assistant-style-select"><select value={assistantWritingStyle} onChange={e=>setAssistantWritingStyle(e.target.value)}><option>Professional</option><option>Friendly</option><option>Concise</option><option>Creative</option></select></label>
+                          {assistantAttachment && <span className="assistant-file-name">{assistantAttachment.name}</span>}
+                        </div>
+                        <span className="assistant-counter">{command.length}/2000</span>
+                        <button type="submit" disabled={!command.trim()||loading} aria-label="Send message">{loading?<span className="assistant-loading-dots">•••</span>:<ArrowRight size={17}/>}</button>
+                      </div>
                     </form>
                     {assistantError && <p className="assistant-error">{assistantError}</p>}
                     <div className="assistant-try-label">OR TRY ONE OF THESE</div>
                     <div className="assistant-prompts">
-                      {['Why are payments failing today?','Show all pending payments','Find unusual payment activity','Create a revenue report for last 3 days'].map((prompt,i)=><button type="button" key={prompt} onClick={()=>{setCommand(prompt);setAssistantError('');}}><span>{prompt}</span><i>{[<BarChart3 size={15}/>,<CreditCard size={15}/>,<ShieldCheck size={15}/>,<TrendingUp size={15}/>][i]}</i></button>)}
+                      {['Write a to-do list for a personal project','Generate an email to reply to a job offer','Summarize this article in one paragraph','How does AI work in a technical capacity?'].map((prompt,i)=><button type="button" key={prompt} onClick={()=>setCommand(prompt)}><span>{prompt}</span><i>{[<CheckCircle2 size={15}/>,<Mail size={15}/>,<FileSpreadsheet size={15}/>,<Zap size={15}/>][i]}</i></button>)}
                     </div>
                   </div>}
                   {assistantReply && <div className="assistant-response assistant-chat-response">
                     <div className="assistant-user-message"><b>You</b><p>{assistantReply.question}</p></div>
-                    <div className="assistant-bot-message"><span className="assistant-bot-icon"><Sparkles size={16}/></span><div><b>WebIntentOS analysis</b><p>{assistantReply.error || assistantReply.workflow?.summary || 'I prepared a workflow preview for your request.'}</p>
+                    <div className="assistant-bot-message"><span className="assistant-bot-icon"><Sparkles size={16}/></span><div><b>WebIntentOS Planner</b><p>{assistantReply.error || assistantReply.workflow?.summary || 'I prepared a workflow preview for your request.'}</p>
                       {assistantReply.workflow && <div className="assistant-workflow-result"><h3>{assistantReply.workflow.title}</h3><span className="assistant-preview-label">PREVIEW · NOT EXECUTED</span><ol>{assistantReply.workflow.actions?.map((action,index)=><li key={action.id}><b>{index+1}. {action.label}</b><small>{action.description}</small></li>)}</ol></div>}
                       {assistantReply.results && <div className="assistant-data-result"><div><b>{assistantReply.results.totalCount ?? 0}</b><small>Matching records</small></div><div><b>₹{Number(assistantReply.results.totalAmount || 0).toLocaleString('en-IN')}</b><small>Total amount</small></div><p>Source: demo payment dataset · Results depend on the requested filters.</p></div>}
+                      {!assistantReply.workflow && !assistantReply.error && <p className="assistant-capability-note">This workspace is connected to the WebIntentOS workflow preview API, not a general-purpose LLM. General writing and article-summary prompts need an AI provider integration before real generated answers can be returned.</p>}
                     </div></div>
-                    {assistantError && <p className="assistant-error">{assistantError}</p>}
-                    <form className="assistant-composer assistant-followup-composer" onSubmit={async e=>{e.preventDefault();const question=command.trim();if(!question||loading)return;setAssistantError('');const data=await preview(question);setAssistantReply({question,...(data||{error:'No response received.'})});}}>
+                    <form className="assistant-composer assistant-followup-composer" onSubmit={async e=>{e.preventDefault();const question=command.trim();if(!question||loading)return;const data=await preview(question);const reply={question,...(data||{error:'No response received.'}),style:assistantWritingStyle};setAssistantReply(reply);setAssistantConversations(prev=>[{id:Date.now(),title:question,reply},...prev]);}}>
                       <textarea value={command} onChange={e=>setCommand(e.target.value)} placeholder="Ask a follow-up…" rows={2}/>
-                      <div className="assistant-composer-footer"><small>Enter to send · Shift + Enter for new line</small><button type="submit" disabled={!command.trim()||loading}>{loading?'Analyzing…':<ArrowRight size={16}/>}</button></div>
+                      <div className="assistant-composer-footer"><small>Enter to send · Shift + Enter for new line</small><button type="submit" disabled={!command.trim()||loading}>{loading?'…':<ArrowRight size={16}/>}</button></div>
                     </form>
+                    <button type="button" className="assistant-start-over" onClick={()=>{setAssistantReply(null);setCommand('');}}>＋ New conversation</button>
                   </div>}
-                  <p className="assistant-disclaimer"><ShieldCheck size={14}/> Demo data only. The assistant prepares previews and does not execute payment actions.</p>
+                  <p className="assistant-disclaimer"><ShieldCheck size={14}/> Demo payment data only. Workflow previews do not execute payment actions.</p>
                 </div>
               </div>
             </div>
