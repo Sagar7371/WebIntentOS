@@ -188,8 +188,8 @@ function Dashboard({ user, onLogout }) {
         <header className="workspace-header" style={{background:"#eafbf1",color:"#17324d",minHeight:"96px",height:"auto",overflow:"visible",borderBottom:"1px solid #cfe9dc",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"12px 28px",boxSizing:"border-box"}}>
           <div className="header-left">
             <div className="header-brand-toggle">
-              <div className="header-brand" style={{color:"#17324d",opacity:1,visibility:"visible",fontSize:"15px",fontWeight:850,display:"flex",alignItems:"center",gap:"8px"}}><span className="header-brand-mark">W</span><span style={{color:"#17324d",opacity:1,visibility:"visible"}}>WebIntent<strong style={{color:"#2869d8"}}>OS</strong></span></div>
               <button type="button" className="sidebar-toggle" onClick={()=>setSidebarOpen(v=>!v)} aria-label={sidebarOpen?'Close sidebar':'Open sidebar'} title={sidebarOpen?'Close sidebar':'Open sidebar'}>{sidebarOpen?<X size={19}/>:<Menu size={19}/>}</button>
+              <div className="header-brand" style={{color:"#17324d",opacity:1,visibility:"visible",fontSize:"15px",fontWeight:850,display:"flex",alignItems:"center",gap:"8px"}}><span className="header-brand-mark">W</span><span style={{color:"#17324d",opacity:1,visibility:"visible"}}>WebIntent<strong style={{color:"#2869d8"}}>OS</strong></span></div>
             </div>
             <span className="breadcrumb" style={{display:"flex",alignItems:"center",gap:"12px",color:"#29445f",opacity:1,visibility:"visible",fontSize:"13px",fontWeight:800}}><b style={{color:"#29445f",opacity:1,visibility:"visible"}}>Workspace</b><span className="breadcrumb-separator" style={{color:"#527d9c"}}>›</span><b className="breadcrumb-current" style={{color:"#142b45",opacity:1,visibility:"visible",fontWeight:900}}>{pageTitle}</b></span>
           </div>
