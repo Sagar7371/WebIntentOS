@@ -3402,3 +3402,32 @@ html[data-theme="dark"] .module-card > span { color:#a9c8ff !important; backgrou
     display:block !important; width:17px !important; height:17px !important; margin:0 !important;
   }
 }
+
+
+/* Show WebIntentOS wordmark beside the menu on mobile */
+@media screen and (max-width:800px) {
+  .app > main > header.workspace-header > .header-left {
+    flex:0 1 auto !important; width:auto !important; max-width:none !important;
+    min-width:0 !important; gap:8px !important;
+  }
+  .app > main > header.workspace-header .header-brand-toggle {
+    flex-direction:row !important; align-items:center !important; gap:7px !important;
+  }
+  .app > main > header.workspace-header .header-brand {
+    display:flex !important; align-items:center !important; gap:5px !important;
+    flex:0 1 auto !important; white-space:nowrap !important;
+    font-size:11px !important; line-height:1 !important;
+  }
+  .app > main > header.workspace-header .header-brand > span:last-child {
+    display:inline !important; white-space:nowrap !important;
+    font-size:11px !important; color:#fff !important;
+  }
+  .app > main > header.workspace-header .header-brand-mark {
+    display:grid !important; flex:0 0 27px !important; width:27px !important;
+    height:27px !important; border-radius:8px !important; font-size:13px !important;
+  }
+  .app > main > header.workspace-header .sidebar-toggle {
+    flex:0 0 32px !important; width:32px !important; height:32px !important;
+  }
+  .app > main > header.workspace-header > .header-actions { flex:0 0 auto !important; gap:4px !important; }
+}
