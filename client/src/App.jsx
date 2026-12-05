@@ -295,7 +295,22 @@ function Dashboard({ user, onLogout }) {
         </header>
         <section className="content">
           {pageHistory.length > 0 && <div className="section-backbar"><button type="button" className="section-back-button" onClick={goBack}><ArrowLeft size={17}/> <span>Back</span></button><span className="section-back-context">Back to previous section</span></div>}
-          {(page === 'command' || page === 'overview') && <>
+          {page === 'overview' && <section className="overview-dashboard">
+            <div className="overview-welcome">
+              <span className="overview-eyebrow">WEBINTENT OS · PAYMENT OPERATIONS</span>
+              <h1>Good Morning, Admin</h1>
+              <p>Here's what's happening with your payments today.</p>
+              <span className="overview-demo-tag">ILLUSTRATIVE DEMO METRICS · NOT LIVE PAYMENT DATA</span>
+            </div>
+            <div className="overview-section-heading"><div><span>PERFORMANCE SNAPSHOT</span><h2>Key performance indicators</h2></div><span className="overview-period">Today</span></div>
+            <div className="overview-kpi-grid">
+              <article className="overview-kpi kpi-transactions"><span className="overview-kpi-label">Total Transactions</span><strong>12,450</strong><small><TrendingUp size={16}/> +12.5%</small></article>
+              <article className="overview-kpi kpi-failed"><span className="overview-kpi-label">Failed Payments</span><strong>384</strong><small><TrendingUp size={16}/> +4.2%</small></article>
+              <article className="overview-kpi kpi-success"><span className="overview-kpi-label">Success Rate</span><strong>96.9%</strong><small><TrendingUp size={16}/> +2.1%</small></article>
+              <article className="overview-kpi kpi-risk"><span className="overview-kpi-label">Revenue at Risk</span><strong>₹42.5K</strong><small>Estimated</small></article>
+            </div>
+          </section>}
+          {page === 'command' && <>
             <section className="command-landing">
               <div className="command-hero">
                 <span className="hero-kicker"><Sparkles size={14}/> YOUR INTELLIGENT WORKFLOW ASSISTANT</span>
