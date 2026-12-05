@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap, House, Settings, CircleHelp, Crown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Moon, Sun, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap, House, Settings, CircleHelp, Crown } from 'lucide-react';
 
 const examples = [
   'Find failed transactions today and summarize the main reasons.',
@@ -96,6 +96,12 @@ function Dashboard({ user, onLogout }) {
   const [sidebarOpen,setSidebarOpen] = useState(true);
   const [profileOpen,setProfileOpen] = useState(false);
   const [notificationsOpen,setNotificationsOpen] = useState(false);
+  const [darkMode,setDarkMode] = useState(() => window.localStorage.getItem('webintentos-theme') === 'dark');
+
+  useEffect(() => {
+    window.localStorage.setItem('webintentos-theme', darkMode ? 'dark' : 'light');
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
+  }, [darkMode]);
 
   useEffect(() => {
     if (result || dataResults) {
@@ -151,7 +157,7 @@ function Dashboard({ user, onLogout }) {
   const pageTitle = pageTitles[page] || 'Workspace';
 
   return (
-    <div className={`app ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}>
+    <div className={`app ${sidebarOpen ? 'sidebar-open' : 'sidebar-closed'} ${darkMode ? 'theme-dark' : 'theme-light'}`}>
       {sidebarOpen && <button className="sidebar-backdrop" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}/>}
       <aside className="sidebar">
         <div className="logo"><span>W</span> WebIntent<span className="violet">OS</span></div>
@@ -187,6 +193,10 @@ function Dashboard({ user, onLogout }) {
               <button type="button" className={`header-icon-button ${notificationsOpen?'is-open':''}`} aria-label="Notifications" onClick={()=>{setNotificationsOpen(v=>!v);setProfileOpen(false);}}><span className="notification-dot"/><Bell size={19}/></button>
               {notificationsOpen && <div className="header-popover notification-popover"><b>Notifications</b><p><span className="popover-status-dot"/> Workspace API is running locally.</p><p><ShieldCheck size={14}/> Workflow previews require review before execution.</p><small>No new alerts</small></div>}
             </div>
+            <button type="button" className="theme-toggle" onClick={()=>setDarkMode(v=>!v)} aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'} title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}>
+              {darkMode ? <Sun size={18}/> : <Moon size={18}/>}
+              <span>{darkMode ? 'Light' : 'Dark'}</span>
+            </button>
             <span className="header-online-indicator" title="Local demo environment is active"/>
             <div className="profile-wrap">
               <button type="button" className={`profile-trigger ${profileOpen?'is-open':''}`} onClick={()=>{setProfileOpen(v=>!v);setNotificationsOpen(false);}}>
