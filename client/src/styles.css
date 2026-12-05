@@ -4512,3 +4512,36 @@ html[data-theme="dark"] .ai-workspace .assistant-welcome-persistent>p{color:#94A
   .command-landing .composer-action-chips button{font-size:8px!important;padding:5px 7px!important}
   .command-landing .composer-stage .composer-bottom{font-size:7px!important}
 }
+
+
+/* Light mode: keep the WebIntentOS wordmark readable beside the sidebar toggle */
+html[data-theme="light"] .app > main > header.workspace-header .header-brand {
+  display:flex !important;
+  align-items:center !important;
+  color:#17324d !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  -webkit-text-fill-color:#17324d !important;
+}
+html[data-theme="light"] .app > main > header.workspace-header .header-brand > span:last-child {
+  display:inline !important;
+  color:#17324d !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  -webkit-text-fill-color:#17324d !important;
+}
+html[data-theme="light"] .app > main > header.workspace-header .header-brand strong {
+  color:#2869d8 !important;
+  -webkit-text-fill-color:#2869d8 !important;
+}
+@media screen and (max-width:800px) {
+  html[data-theme="light"] .app > main > header.workspace-header .header-brand-toggle {
+    flex-direction:row !important;
+    align-items:center !important;
+    gap:7px !important;
+  }
+  html[data-theme="light"] .app > main > header.workspace-header .header-brand > span:last-child {
+    font-size:11px !important;
+    white-space:nowrap !important;
+  }
+}
