@@ -3823,3 +3823,42 @@ html[data-theme="dark"] .mapping-grid select {background:#111b30;color:#edf3ff;b
     height:40px!important;min-height:40px!important;margin-left:auto!important;
   }
 }
+
+
+
+/* Keep the workflow send arrow beside the controls on narrow screens */
+@media (max-width:560px) {
+  .command-landing .composer-bottom {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) 42px !important;
+    align-items:center !important;
+    flex-direction:initial !important;
+    flex-wrap:nowrap !important;
+    gap:8px !important;
+    width:100% !important;
+  }
+  .command-landing .composer-tools {
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    min-width:0 !important;
+    width:100% !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    white-space:nowrap !important;
+    scrollbar-width:none !important;
+    -webkit-overflow-scrolling:touch;
+  }
+  .command-landing .composer-tools::-webkit-scrollbar {display:none!important}
+  .command-landing .composer .composer-add,
+  .command-landing .composer .mode-chip {flex-shrink:0!important}
+  .command-landing .composer button.composer-send {
+    grid-column:2 !important;
+    grid-row:1 !important;
+    justify-self:end !important;
+    align-self:center !important;
+    margin:0 !important;
+    width:42px !important;
+    min-width:42px !important;
+    max-width:42px !important;
+  }
+}
