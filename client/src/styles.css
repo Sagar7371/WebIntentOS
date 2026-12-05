@@ -3627,3 +3627,46 @@ html[data-theme="dark"] .mapping-grid select {background:#111b30;color:#edf3ff;b
   color:#c3cee1 !important;
   opacity:1 !important;
 }
+
+
+
+/* High-contrast Back button in both Light and Dark themes */
+.section-back-button,
+.section-back-button:visited {
+  color:#ffffff !important;
+  background:#3156d8 !important;
+  border:1px solid #3156d8 !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+.section-back-button svg,
+.section-back-button svg * {
+  color:#ffffff !important;
+  stroke:#ffffff !important;
+  opacity:1 !important;
+}
+.section-back-button:hover,
+.section-back-button:focus-visible {
+  color:#ffffff !important;
+  background:#2446b8 !important;
+  border-color:#2446b8 !important;
+}
+.app.theme-dark .section-back-button,
+.app.theme-dark .section-back-button:visited {
+  color:#ffffff !important;
+  background:#6d45dc !important;
+  border-color:#9b7bff !important;
+}
+.app.theme-dark .section-back-button svg,
+.app.theme-dark .section-back-button svg * {
+  color:#ffffff !important;
+  stroke:#ffffff !important;
+}
+.app.theme-dark .section-back-button:hover,
+.app.theme-dark .section-back-button:focus-visible {
+  color:#ffffff !important;
+  background:#8058ed !important;
+  border-color:#b49aff !important;
+}
+.section-back-context { color:#46536b !important; opacity:1 !important; }
+.app.theme-dark .section-back-context { color:#d4dcef !important; opacity:1 !important; }
