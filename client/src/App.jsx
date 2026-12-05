@@ -12,7 +12,10 @@ function AuthScreen({ onContinue }) {
   const [mode, setMode] = useState('login');
   const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(() => {
+    try { return localStorage.getItem('webintentos_saved_email') || ''; } catch { return ''; }
+  });
+  const [rememberEmail, setRememberEmail] = useState(true);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
@@ -28,6 +31,12 @@ function AuthScreen({ onContinue }) {
       setError('Please enter a password with at least 6 characters.');
       return;
     }
+    // Remember only the email. Passwords are intentionally left to the browser's
+    // secure password manager and are never stored in localStorage by this app.
+    try {
+      if (rememberEmail) localStorage.setItem('webintentos_saved_email', email.trim());
+      else localStorage.removeItem('webintentos_saved_email');
+    } catch { /* Storage may be unavailable; browser password manager can still work. */ }
     // Frontend-only demo: no account or credentials are sent to a server.
     onContinue(name.trim() || email.split('@')[0] || 'Workspace user');
   }
@@ -66,10 +75,11 @@ function AuthScreen({ onContinue }) {
             <button type="button" className={mode === 'register' ? 'selected' : ''} onClick={() => {setMode('register');setError('');}}>Create account</button>
           </div>
 
-          <form className="auth-form" onSubmit={submit}>
-            {mode === 'register' && <label>Full name<div className="auth-input"><input value={name} onChange={e=>setName(e.target.value)} placeholder="Enter your name" required/><span className="input-symbol">✦</span></div></label>}
-            <label>Email address<div className="auth-input"><Mail size={17}/><input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" required/></div></label>
-            <label>Password<div className="auth-input"><LockKeyhole size={17}/><input type={showPassword ? 'text' : 'password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password" minLength={6} required/><button className="password-toggle" type="button" onClick={()=>setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></div></label>
+          <form className="auth-form" onSubmit={submit} autoComplete="on">
+            {mode === 'register' && <label>Full name<div className="auth-input"><input name="name" autoComplete="name" value={name} onChange={e=>setName(e.target.value)} placeholder="Enter your name" required/><span className="input-symbol">✦</span></div></label>}
+            <label>Email address<div className="auth-input"><Mail size={17}/><input name="username" autoComplete="username" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" required/></div></label>
+            <label>Password<div className="auth-input"><LockKeyhole size={17}/><input name="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} type={showPassword ? 'text' : 'password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password" minLength={6} required/><button className="password-toggle" type="button" onClick={()=>setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></div></label>
+            {mode === 'login' && <label className="remember-email"><input type="checkbox" checked={rememberEmail} onChange={e=>setRememberEmail(e.target.checked)}/> <span>Remember my email on this device</span></label>}
             {mode === 'register' && <label>Confirm password<div className="auth-input"><LockKeyhole size={17}/><input type="password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} placeholder="Re-enter your password" required/></div></label>}
             {error && <p className="auth-error">{error}</p>}
             <button className="auth-submit" type="submit">{mode === 'login' ? 'Sign in to workspace' : 'Create account'} <ArrowRight size={17}/></button>
