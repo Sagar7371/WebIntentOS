@@ -305,8 +305,7 @@ function Dashboard({ user, onLogout }) {
               <section className="composer">
                 <textarea aria-label="Describe your objective" value={command} onChange={e=>setCommand(e.target.value)} placeholder="Build a performance report with integrated segment creation..."/>
                 <div className="composer-bottom">
-                  <div className="composer-tools"><button type="button" className="composer-add" title="Add context" onClick={()=>document.querySelector('.composer textarea')?.focus()}><Plus size={17}/></button><span className="mode-chip">Intent mode <span>⌄</span></span><span className="mode-chip">Workflow planner <span>⌄</span></span></div>
-                  <button className="composer-send" onClick={()=>preview()} disabled={!command.trim()||loading} aria-label="Build workflow">{loading?'Planning…':<ArrowRight size={18}/>}</button>
+                  <div className="composer-tools"><button type="button" className="composer-add" title="Add context" onClick={()=>document.querySelector('.composer textarea')?.focus()}><Plus size={17}/></button><span className="mode-chip">Intent mode <span>⌄</span></span><span className="mode-chip">Workflow planner <span>⌄</span></span><button type="button" className="composer-send" onClick={()=>preview()} disabled={!command.trim()||loading} aria-label="Build workflow">{loading?'…':<ArrowRight size={18}/>}</button></div>
                 </div>
               </section>
               <div className="starter-grid">
