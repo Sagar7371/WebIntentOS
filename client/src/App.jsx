@@ -100,7 +100,7 @@ function Dashboard({ user, onLogout }) {
   const [pageHistory,setPageHistory] = useState([]);
   const [workflows,setWorkflows] = useState([]);
   const [activity,setActivity] = useState([]);
-  const [sidebarOpen,setSidebarOpen] = useState(true);
+  const [sidebarOpen,setSidebarOpen] = useState(false);
   const [profileOpen,setProfileOpen] = useState(false);
   const [notificationsOpen,setNotificationsOpen] = useState(false);
   const [consoleOpen,setConsoleOpen] = useState(false);
