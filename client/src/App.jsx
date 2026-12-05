@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Moon, Sun, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap, House, Settings, CircleHelp, Crown, LayoutDashboard, Bot, WandSparkles, ChartNoAxesCombined, GitCompareArrows, Plug, FileBarChart, BrainCircuit } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Moon, Sun, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap, House, Settings, CircleHelp, Crown } from 'lucide-react';
 
 const examples = [
   'Find failed transactions today and summarize the main reasons.',
@@ -163,17 +163,17 @@ function Dashboard({ user, onLogout }) {
       <aside className="sidebar">
         <div className="logo"><span>W</span> WebIntent<span className="violet">OS</span></div>
         <div className="sidebar-brand-copy"><small>AI Workflow Platform</small></div>
-        <button type="button" className={`nav ${page === 'overview' ? 'active' : ''}`} onClick={()=>{navigate('overview');setSidebarOpen(false);}}><span><i><LayoutDashboard size={19}/></i>Overview</span></button>
+        <button type="button" className={`nav ${page === 'overview' ? 'active' : ''}`} onClick={()=>{navigate('overview');setSidebarOpen(false);}}><span><i><House size={19}/></i>Overview</span></button>
         <button type="button" className={`nav ${page === 'command' ? 'active' : ''}`} onClick={()=>{navigate('command');setSidebarOpen(false);}}><span><i><House size={19}/></i>Command Center</span></button>
         <button type="button" className={`nav ${page === 'payments' ? 'active' : ''}`} onClick={()=>{navigate('payments');setSidebarOpen(false);}}><span><i><CreditCard size={19}/></i>Transactions</span></button>
-        <button type="button" className={`nav ${page === 'analytics' ? 'active' : ''}`} onClick={()=>{navigate('analytics');setSidebarOpen(false);}}><span><i><ChartNoAxesCombined size={19}/></i>Payment Analytics</span></button>
+        <button type="button" className={`nav ${page === 'analytics' ? 'active' : ''}`} onClick={()=>{navigate('analytics');setSidebarOpen(false);}}><span><i><BarChart3 size={19}/></i>Payment Analytics</span></button>
         <button type="button" className={`nav ${page === 'failures' ? 'active' : ''}`} onClick={()=>{navigate('failures');setSidebarOpen(false);}}><span><i><AlertTriangle size={19}/></i>Failure Intelligence</span></button>
-        <button type="button" className={`nav ${page === 'ai' ? 'active' : ''}`} onClick={()=>{navigate('ai');setSidebarOpen(false);}}><span><i><BrainCircuit size={19}/></i>AI Assistant</span></button>
+        <button type="button" className={`nav ${page === 'ai' ? 'active' : ''}`} onClick={()=>{navigate('ai');setSidebarOpen(false);}}><span><i><Sparkles size={19}/></i>AI Assistant</span></button>
         <button type="button" className={`nav ${page === 'workflows' ? 'active' : ''}`} onClick={()=>{navigate('workflows');setSidebarOpen(false);}}><span><i><Workflow size={19}/></i>Workflow Automation</span><small>{workflows.length}</small></button>
         <button type="button" className={`nav ${page === 'revenue' ? 'active' : ''}`} onClick={()=>{navigate('revenue');setSidebarOpen(false);}}><span><i><TrendingUp size={19}/></i>Revenue Insights</span></button>
-        <button type="button" className={`nav ${page === 'reconciliation' ? 'active' : ''}`} onClick={()=>{navigate('reconciliation');setSidebarOpen(false);}}><span><i><GitCompareArrows size={19}/></i>Reconciliation</span></button>
-        <button type="button" className={`nav ${page === 'integrations' ? 'active' : ''}`} onClick={()=>{navigate('integrations');setSidebarOpen(false);}}><span><i><Plug size={19}/></i>Integrations</span></button>
-        <button type="button" className={`nav ${page === 'reports' ? 'active' : ''}`} onClick={()=>{navigate('reports');setSidebarOpen(false);}}><span><i><FileBarChart size={19}/></i>Reports</span></button>
+        <button type="button" className={`nav ${page === 'reconciliation' ? 'active' : ''}`} onClick={()=>{navigate('reconciliation');setSidebarOpen(false);}}><span><i><Layers size={19}/></i>Reconciliation</span></button>
+        <button type="button" className={`nav ${page === 'integrations' ? 'active' : ''}`} onClick={()=>{navigate('integrations');setSidebarOpen(false);}}><span><i><Database size={19}/></i>Integrations</span></button>
+        <button type="button" className={`nav ${page === 'reports' ? 'active' : ''}`} onClick={()=>{navigate('reports');setSidebarOpen(false);}}><span><i><Download size={19}/></i>Reports</span></button>
         <div className="sidebar-divider"/>
         <button type="button" className={`nav ${page === 'security' ? 'active' : ''}`} onClick={()=>{navigate('security');setSidebarOpen(false);}}><span><i><Settings size={19}/></i>Settings</span></button>
         <div className="side-bottom upgrade-card">
@@ -436,7 +436,7 @@ function Dashboard({ user, onLogout }) {
           </section>}
           {page === 'reports' && <section className="workspace-page module-page">
             <div className="page-intro"><p className="eyebrow">BUSINESS OUTPUTS</p><h1>Reports</h1><p>Create structured summaries for transaction health, failures and revenue.</p><span className="module-demo-tag">REPORT WORKFLOWS · DEMO DATA</span></div>
-            <div className="module-card-grid"><article className="module-card"><span><FileBarChart size={19}/></span><h3>Transaction report</h3><p>Summarize payment counts, statuses and values.</p></article><article className="module-card"><span><AlertTriangle size={19}/></span><h3>Failure report</h3><p>Group failure reasons and highlight the amount at risk.</p></article><article className="module-card"><span><TrendingUp size={19}/></span><h3>Revenue report</h3><p>Summarize collected, pending and refunded payment value.</p></article></div>
+            <div className="module-card-grid"><article className="module-card"><span><Download size={19}/></span><h3>Transaction report</h3><p>Summarize payment counts, statuses and values.</p></article><article className="module-card"><span><AlertTriangle size={19}/></span><h3>Failure report</h3><p>Group failure reasons and highlight the amount at risk.</p></article><article className="module-card"><span><TrendingUp size={19}/></span><h3>Revenue report</h3><p>Summarize collected, pending and refunded payment value.</p></article></div>
             <div className="module-action-panel"><div><h2>Build a report</h2><p>Generate a report workflow preview from the current demo payment dataset.</p></div><button className="page-primary" onClick={()=>{const q='Generate a comprehensive payment transactions, failures and revenue report for the last 3 days.';setCommand(q);navigate('command');preview(q);}}>Generate report <ArrowRight size={15}/></button></div>
           </section>}
           <footer>WebIntentOS · Hackathon MVP <span>Safe by design</span></footer>
