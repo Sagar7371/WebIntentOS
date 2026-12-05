@@ -3331,3 +3331,74 @@ html[data-theme="dark"] .module-card > span { color:#a9c8ff !important; backgrou
   }
   .app > main > header.workspace-header .open-console-button svg { width:14px !important; height:14px !important; }
 }
+
+
+/* FINAL MOBILE HEADER FIX: keep every control INSIDE one compact header row */
+@media screen and (max-width:800px) {
+  .app > main > header.workspace-header {
+    display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
+    align-items:center !important; justify-content:space-between !important;
+    gap:6px !important; width:100% !important; height:64px !important;
+    min-height:64px !important; max-height:64px !important;
+    padding:6px 9px !important; overflow:visible !important; box-sizing:border-box !important;
+  }
+  .app > main > header.workspace-header > .header-left {
+    display:flex !important; flex:0 0 auto !important; width:auto !important;
+    min-width:0 !important; max-width:82px !important; flex-direction:row !important;
+    align-items:center !important; gap:5px !important; margin:0 !important;
+  }
+  .app > main > header.workspace-header .header-brand-toggle {
+    display:flex !important; flex:0 0 auto !important; flex-direction:row !important;
+    align-items:center !important; gap:5px !important; width:auto !important;
+  }
+  .app > main > header.workspace-header .header-brand { display:none !important; }
+  .app > main > header.workspace-header .sidebar-toggle {
+    display:grid !important; flex:0 0 34px !important; width:34px !important;
+    height:34px !important; margin:0 !important; padding:0 !important;
+  }
+  .app > main > header.workspace-header .breadcrumb { display:none !important; }
+  .app > main > header.workspace-header > .header-actions {
+    position:static !important; display:flex !important; flex:1 1 auto !important;
+    flex-direction:row !important; flex-wrap:nowrap !important; align-items:center !important;
+    justify-content:flex-end !important; gap:5px !important;
+    width:auto !important; min-width:0 !important; max-width:none !important;
+    margin:0 !important; padding:0 !important;
+  }
+  .app > main > header.workspace-header .header-notification-wrap,
+  .app > main > header.workspace-header .profile-wrap {
+    position:relative !important; inset:auto !important; flex:0 0 34px !important;
+    width:34px !important; min-width:34px !important; max-width:34px !important;
+    height:34px !important; margin:0 !important;
+  }
+  .app > main > header.workspace-header .header-icon-button,
+  .app > main > header.workspace-header .theme-toggle {
+    display:flex !important; flex:0 0 34px !important; align-items:center !important;
+    justify-content:center !important; width:34px !important; min-width:34px !important;
+    height:34px !important; min-height:34px !important; padding:0 !important;
+  }
+  .app > main > header.workspace-header .theme-toggle span,
+  .app > main > header.workspace-header .profile-copy,
+  .app > main > header.workspace-header .profile-chevron,
+  .app > main > header.workspace-header .header-online-indicator { display:none !important; }
+  .app > main > header.workspace-header .profile-trigger {
+    display:flex !important; width:34px !important; min-width:34px !important;
+    max-width:34px !important; height:34px !important; min-height:34px !important;
+    padding:2px !important; margin:0 !important; border-radius:50% !important;
+    align-items:center !important; justify-content:center !important; overflow:hidden !important;
+  }
+  .app > main > header.workspace-header .profile-avatar {
+    display:flex !important; width:30px !important; min-width:30px !important;
+    height:30px !important; min-height:30px !important; border-radius:50% !important;
+    align-items:center !important; justify-content:center !important; margin:0 !important;
+  }
+  .app > main > header.workspace-header .open-console-button {
+    display:flex !important; flex:0 0 36px !important; width:36px !important;
+    min-width:36px !important; max-width:36px !important; height:36px !important;
+    min-height:36px !important; padding:0 !important; margin:0 !important;
+    align-items:center !important; justify-content:center !important; gap:0 !important;
+    font-size:0 !important; border-radius:10px !important;
+  }
+  .app > main > header.workspace-header .open-console-button svg {
+    display:block !important; width:17px !important; height:17px !important; margin:0 !important;
+  }
+}
