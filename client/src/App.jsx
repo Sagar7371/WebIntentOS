@@ -535,7 +535,7 @@ function Dashboard({ user, onLogout }) {
             <div className="assistant-app">
               <aside className="assistant-sidebar">
                 <div className="assistant-brand"><span className="assistant-brand-mark"><Layers size={17}/></span><b>WebIntent<span>OS</span></b></div>
-                <button type="button" className="assistant-new-chat" onClick={()=>{if(assistantReply)setAssistantConversations(prev=>[{id:Date.now(),title:assistantReply.question,reply:assistantReply},...prev]);setAssistantReply(null);setAssistantError('');setCommand('');setAssistantAttachment(null);}}><Plus size={15}/> New Chat</button>
+                <button type="button" className="assistant-new-chat" onClick={()=>{setAssistantReply(null);setAssistantError('');setCommand('');setAssistantAttachment(null);}}><Plus size={15}/> New Chat</button>
                 <label className="assistant-search"><Search size={14}/><input value={assistantSearch} onChange={e=>setAssistantSearch(e.target.value)} placeholder="Search conversations"/></label>
                 <div className="assistant-side-links">
                   <button type="button" className="active"><Sparkles size={15}/> Agents</button>
