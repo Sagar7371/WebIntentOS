@@ -3956,3 +3956,95 @@ html[data-theme="dark"] .mapping-grid select {background:#111b30;color:#edf3ff;b
  .overview-kpi small {font-size:13px}
 }
 @media(max-width:360px) {.overview-kpi-grid{grid-template-columns:1fr}.overview-kpi{min-height:132px}}
+
+
+/* AI Assistant only — NexuSAI-inspired dark workspace palette */
+.ai-workspace {
+  --ai-bg:#0B1020;
+  --ai-sidebar:#101729;
+  --ai-card:#151F33;
+  --ai-blue:#3B82F6;
+  --ai-purple:#8B5CF6;
+  --ai-success:#10B981;
+  --ai-error:#EF4444;
+  --ai-text:#F8FAFC;
+  --ai-muted:#94A3B8;
+  max-width:1120px;
+}
+.ai-workspace .page-intro,
+.ai-workspace .page-intro h1,
+.ai-workspace .page-intro p,
+.ai-workspace .page-intro .eyebrow {color:var(--ai-text)!important}
+.ai-workspace .page-intro p:not(.eyebrow) {color:var(--ai-muted)!important}
+.ai-workspace .page-intro .module-demo-tag {
+  color:#bfdbfe!important;background:rgba(59,130,246,.13)!important;
+  border:1px solid rgba(59,130,246,.32)!important;
+}
+.ai-workspace .assistant-shell {
+  background:var(--ai-bg)!important;color:var(--ai-text)!important;
+  border:1px solid #26344d!important;border-radius:22px!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.28)!important;
+}
+.ai-workspace .assistant-topline {
+  background:var(--ai-sidebar)!important;border-bottom:1px solid #26344d!important;
+}
+.ai-workspace .assistant-avatar,
+.ai-workspace .assistant-welcome-icon,
+.ai-workspace .assistant-bot-icon {
+  background:linear-gradient(135deg,var(--ai-blue),var(--ai-purple))!important;
+}
+.ai-workspace .assistant-topline b,
+.ai-workspace .assistant-welcome h2,
+.ai-workspace .assistant-bot-message,
+.ai-workspace .assistant-workflow-result h3,
+.ai-workspace .assistant-workflow-result li {color:var(--ai-text)!important}
+.ai-workspace .assistant-topline small,
+.ai-workspace .assistant-welcome>p,
+.ai-workspace .assistant-composer-footer small,
+.ai-workspace .assistant-disclaimer,
+.ai-workspace .assistant-bot-message>div>p,
+.ai-workspace .assistant-workflow-result li small,
+.ai-workspace .assistant-data-result>p {color:var(--ai-muted)!important}
+.ai-workspace .assistant-clear {
+  background:var(--ai-card)!important;border:1px solid #33415c!important;
+  color:var(--ai-text)!important;
+}
+.ai-workspace .assistant-prompts button {
+  background:var(--ai-card)!important;border:1px solid #2a3852!important;
+  color:var(--ai-text)!important;
+}
+.ai-workspace .assistant-prompts button:hover {
+  background:#1c2b46!important;border-color:var(--ai-blue)!important;
+}
+.ai-workspace .assistant-composer {
+  background:var(--ai-card)!important;border:1px solid var(--ai-purple)!important;
+  box-shadow:0 0 0 3px rgba(139,92,246,.08)!important;
+}
+.ai-workspace .assistant-composer textarea {
+  color:var(--ai-text)!important;background:transparent!important;
+}
+.ai-workspace .assistant-composer textarea::placeholder {color:var(--ai-muted)!important}
+.ai-workspace .assistant-composer-footer {border-color:#2a3852!important}
+.ai-workspace .assistant-composer-footer button {
+  background:var(--ai-blue)!important;color:#fff!important;
+}
+.ai-workspace .assistant-composer-footer button:hover {background:#2563eb!important}
+.ai-workspace .assistant-composer-footer button:disabled {background:#334155!important;color:#94a3b8!important}
+.ai-workspace .assistant-user-message {
+  background:#1e3a5f!important;color:#eff6ff!important;
+}
+.ai-workspace .assistant-workflow-result,
+.ai-workspace .assistant-data-result>div {
+  background:var(--ai-card)!important;border:1px solid #2a3852!important;
+}
+.ai-workspace .assistant-data-result>div b {color:var(--ai-text)!important}
+.ai-workspace .assistant-data-result>div small {color:var(--ai-muted)!important}
+.ai-workspace .assistant-preview-label {
+  background:rgba(16,185,129,.14)!important;color:#6ee7b7!important;
+}
+.ai-workspace .assistant-error {color:#fca5a5!important}
+@media(max-width:640px) {
+  .ai-workspace .assistant-shell {border-radius:18px!important}
+  .ai-workspace .assistant-topline {padding:13px 14px!important}
+  .ai-workspace .assistant-prompts button {min-height:48px}
+}
