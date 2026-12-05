@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Moon, Sun, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap, House, Settings, CircleHelp, Crown } from 'lucide-react';
+import * as XLSX from 'xlsx';
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileSpreadsheet, Upload, Moon, Sun, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap, House, Settings, CircleHelp, Crown } from 'lucide-react';
 
 const examples = [
   'Find failed transactions today and summarize the main reasons.',
@@ -88,6 +89,12 @@ function Dashboard({ user, onLogout }) {
   const [dataResults,setDataResults] = useState(null);
   const [paymentSearch,setPaymentSearch] = useState('');
   const [paymentPeriod,setPaymentPeriod] = useState('3');
+  const [uploadHeaders,setUploadHeaders] = useState([]);
+  const [uploadRows,setUploadRows] = useState([]);
+  const [uploadMapping,setUploadMapping] = useState({});
+  const [uploadedDataset,setUploadedDataset] = useState(null);
+  const [uploadError,setUploadError] = useState('');
+  const [uploadName,setUploadName] = useState('');
   const [loading,setLoading] = useState(false);
   const [page,setPage] = useState('command');
   const [pageHistory,setPageHistory] = useState([]);
@@ -109,6 +116,64 @@ function Dashboard({ user, onLogout }) {
       requestAnimationFrame(() => document.getElementById('search-results')?.scrollIntoView({behavior:'smooth',block:'start'}));
     }
   }, [result,dataResults]);
+
+  const uploadFields = [
+    {key:'id',label:'Transaction ID',aliases:['transaction id','payment id','id','txn id','order id']},
+    {key:'customer',label:'Customer',aliases:['customer','customer name','name','payer','buyer']},
+    {key:'email',label:'Email',aliases:['email','customer email','payer email']},
+    {key:'amount',label:'Amount',aliases:['amount','transaction amount','payment amount','total','value']},
+    {key:'status',label:'Payment Status',aliases:['status','payment status','transaction status','payment state']},
+    {key:'method',label:'Payment Method',aliases:['method','payment method','mode','channel']},
+    {key:'provider',label:'Provider',aliases:['provider','gateway','payment gateway']},
+    {key:'reason',label:'Failure Reason',aliases:['reason','failure reason','error','error message','description']},
+    {key:'createdAt',label:'Date / Time',aliases:['date','created at','timestamp','transaction date','payment date']}
+  ];
+
+  function autoMapColumns(headers) {
+    const normalized = headers.map(h=>String(h).trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\\s+/g,' '));
+    return Object.fromEntries(uploadFields.map(field=>{
+      const index = normalized.findIndex(h=>field.aliases.includes(h) || field.aliases.some(alias=>h.includes(alias)));
+      return [field.key,index>=0?headers[index]:''];
+    }));
+  }
+
+  async function handleUploadFile(file) {
+    setUploadError(''); setUploadedDataset(null);
+    if (!file) return;
+    const ext=file.name.split('.').pop().toLowerCase();
+    if (!['csv','xlsx','xls'].includes(ext)) {setUploadError('Please upload a CSV or Excel file (.csv, .xlsx, .xls).');return;}
+    try {
+      const buffer=await file.arrayBuffer();
+      const workbook=XLSX.read(buffer,{type:'array',cellDates:true});
+      const sheet=workbook.Sheets[workbook.SheetNames[0]];
+      const rows=XLSX.utils.sheet_to_json(sheet,{defval:'',raw:false});
+      if (!rows.length) {setUploadError('The selected file has no data rows.');return;}
+      const headers=Object.keys(rows[0]);
+      setUploadHeaders(headers); setUploadRows(rows); setUploadMapping(autoMapColumns(headers)); setUploadName(file.name);
+    } catch(e) {setUploadError('Could not read this file. Check that it is a valid CSV or Excel workbook.');}
+  }
+
+  function applyUploadMapping() {
+    const missing=['amount','status'].filter(key=>!uploadMapping[key]);
+    if (missing.length) {setUploadError('Map the required columns: Amount and Payment Status.');return;}
+    const errors=[];
+    const records=uploadRows.map((row,index)=>{
+      const read=key=>uploadMapping[key]?row[uploadMapping[key]]:'';
+      const amount=Number(String(read('amount')).replace(/[₹,$,\\s]/g,'').replace(/,/g,''));
+      const rawStatus=String(read('status')).trim().toLowerCase();
+      const statusMap={success:'Successful',successful:'Successful',paid:'Successful',completed:'Successful',failed:'Failed',failure:'Failed',declined:'Failed',pending:'Pending',processing:'Pending',refunded:'Refunded',refund:'Refunded',cancelled:'Cancelled',canceled:'Cancelled'};
+      const status=statusMap[rawStatus];
+      if (!Number.isFinite(amount) || amount<0) errors.push(`Row ${index+2}: invalid amount`);
+      if (!status) errors.push(`Row ${index+2}: unsupported status "${rawStatus || 'blank'}"`);
+      const rawDate=read('createdAt');
+      const parsedDate=rawDate?new Date(rawDate):new Date();
+      return {id:String(read('id')||`UPLOAD-${index+1}`),customer:String(read('customer')||'Unknown customer'),email:String(read('email')||''),amount:Number.isFinite(amount)?amount:0,status:status||'Unknown',method:String(read('method')||'Not specified'),provider:String(read('provider')||'Not specified'),reason:String(read('reason')||(status==='Failed'?'Not provided':'—')),reference:'',createdAt:Number.isNaN(parsedDate.getTime())?new Date().toISOString():parsedDate.toISOString()};
+    });
+    if (errors.length) {setUploadError(`${errors.length} validation issue(s). ${errors.slice(0,3).join(' · ')}`);return;}
+    if (!records.length) {setUploadError('No valid records found.');return;}
+    setUploadedDataset({name:uploadName,records,importedAt:new Date().toISOString()});
+    setUploadError('');
+  }
 
   function navigate(nextPage) {
     if (nextPage !== page) setPageHistory(prev => [...prev, page]);
@@ -391,9 +456,26 @@ function Dashboard({ user, onLogout }) {
             <p className="page-note">Activity is stored in React state only and clears when you sign out or reload.</p>
           </section>}
           {page === 'payments' && <section className="workspace-page module-page">
-            <div className="page-intro"><p className="eyebrow">PAYMENT OPERATIONS</p><h1>Payment Intelligence</h1><p>Understand transaction health, revenue movement and payment status from the connected demo dataset.</p><span className="module-demo-tag">DEMO DATASET · NOT LIVE GATEWAY DATA</span></div>
-            <div className="module-card-grid"><article className="module-card"><span>₹</span><h3>Revenue overview</h3><p>Review successful, pending and refunded payment value in one place.</p></article><article className="module-card"><span>▤</span><h3>Transaction status</h3><p>Compare successful, failed, pending, refunded and cancelled records.</p></article><article className="module-card"><span>⇩</span><h3>Export records</h3><p>Open transaction results and export the filtered records as CSV.</p></article></div>
-            <div className="module-action-panel"><div><h2>Explore payment performance</h2><p>Load the sample payment records and inspect the intelligence dashboard.</p></div><button className="page-primary" onClick={()=>preview('Show all payment transactions and payment performance today.')}>Open payment dashboard <ArrowRight size={15}/></button></div>
+            <div className="page-intro"><p className="eyebrow">PHASE 1 · PAYMENT DATA FOUNDATION</p><h1>Payment Intelligence</h1><p>Upload your payment export, map columns automatically, validate records and inspect analytics plus failure reasons.</p><span className="module-demo-tag">CSV / EXCEL · COLUMN MAPPING · VALIDATION</span></div>
+            <section className="upload-panel">
+              <div className="upload-panel-heading"><span className="upload-icon"><FileSpreadsheet size={22}/></span><div><h2>Import payment data</h2><p>Supported formats: CSV, XLSX and XLS · First worksheet is used for Excel files</p></div></div>
+              <label className="upload-dropzone"><Upload size={25}/><b>Choose CSV or Excel file</b><span>Browse your device to upload a payment export</span><input type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" onChange={e=>handleUploadFile(e.target.files?.[0])}/></label>
+              {uploadName && <p className="upload-file-name"><FileSpreadsheet size={15}/> {uploadName} · {uploadRows.length} rows detected</p>}
+              {uploadHeaders.length>0 && <div className="mapping-panel"><div className="mapping-title"><div><h3>Automatic column mapping</h3><p>We matched your file headers. Change any field that was mapped incorrectly.</p></div><span>{Object.values(uploadMapping).filter(Boolean).length}/{uploadFields.length} mapped</span></div>
+                <div className="mapping-grid">{uploadFields.map(field=><label key={field.key}><span>{field.label}{['amount','status'].includes(field.key)?' *':''}</span><select value={uploadMapping[field.key]||''} onChange={e=>setUploadMapping(prev=>({...prev,[field.key]:e.target.value}))}><option value="">Not mapped</option>{uploadHeaders.map(header=><option key={header} value={header}>{header}</option>)}</select></label>)}</div>
+                <button type="button" className="page-primary" onClick={applyUploadMapping}>Validate and import <ArrowRight size={15}/></button>
+              </div>}
+              {uploadError && <p className="upload-error"><AlertTriangle size={16}/>{uploadError}</p>}
+            </section>
+            {uploadedDataset && <section className="uploaded-results">
+              <div className="uploaded-success"><CheckCircle2 size={19}/><div><b>Import successful</b><span>{uploadedDataset.name} · {uploadedDataset.records.length} validated transactions</span></div><button type="button" onClick={()=>{const rows=uploadedDataset.records;const csv=[['Transaction ID','Customer','Amount','Status','Method','Provider','Failure Reason','Date'],...rows.map(r=>[r.id,r.customer,r.amount,r.status,r.method,r.provider,r.reason,r.createdAt])].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const link=document.createElement('a');link.href=url;link.download='validated-payments.csv';link.click();URL.revokeObjectURL(url);}}><Download size={15}/> Export</button></div>
+              <div className="upload-kpis"><article><small>Total transactions</small><b>{uploadedDataset.records.length}</b></article><article><small>Successful revenue</small><b>{new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(uploadedDataset.records.filter(r=>r.status==='Successful').reduce((s,r)=>s+r.amount,0))}</b></article><article><small>Failed transactions</small><b>{uploadedDataset.records.filter(r=>r.status==='Failed').length}</b></article><article><small>Failure rate</small><b>{Math.round(uploadedDataset.records.filter(r=>r.status==='Failed').length/uploadedDataset.records.length*100)}%</b></article></div>
+              <div className="uploaded-analysis"><div><h3>Failure reason analysis</h3><p>Breakdown from the imported file</p>{Object.entries(uploadedDataset.records.filter(r=>r.status==='Failed').reduce((acc,r)=>{const k=r.reason||'Not provided';acc[k]=(acc[k]||0)+1;return acc;},{})).sort((a,b)=>b[1]-a[1]).map(([reason,count])=><div className="uploaded-reason" key={reason}><span>{reason}</span><b>{count}</b></div>)}{uploadedDataset.records.every(r=>r.status!=='Failed')&&<p className="upload-empty">No failed transactions were found in this file.</p>}</div>
+                <div><h3>Transaction preview</h3><p>First 8 validated records</p><div className="uploaded-table-wrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Amount</th><th>Status</th><th>Reason</th></tr></thead><tbody>{uploadedDataset.records.slice(0,8).map(r=><tr key={r.id}><td>{r.id}</td><td>{r.customer}</td><td>₹{r.amount.toLocaleString('en-IN')}</td><td>{r.status}</td><td>{r.reason}</td></tr>)}</tbody></table></div></div>
+              </div>
+              <p className="upload-disclaimer">Phase 1 processes the uploaded file in your browser. The data is not sent to a payment gateway or stored on the server.</p>
+            </section>}
+            <div className="module-card-grid"><article className="module-card"><span>₹</span><h3>Payment analytics</h3><p>Successful revenue, transaction totals and failure rate from your uploaded records.</p></article><article className="module-card"><span>▤</span><h3>Automatic mapping</h3><p>Detect common payment column names and let you correct mappings before import.</p></article><article className="module-card"><span>✓</span><h3>Data validation</h3><p>Reject invalid amounts and unsupported payment statuses before analysis.</p></article></div>
           </section>}
           {page === 'failures' && <section className="workspace-page module-page">
             <div className="page-intro"><p className="eyebrow">ROOT-CAUSE INSIGHTS</p><h1>Failure Analysis</h1><p>Group failed payments by reason, identify recurring issues and review recommended next steps.</p><span className="module-demo-tag">RULE-BASED DEMO ANALYSIS</span></div>
