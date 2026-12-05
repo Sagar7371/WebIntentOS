@@ -95,6 +95,8 @@ function AuthScreen({ onContinue }) {
 
 function Dashboard({ user, onLogout }) {
   const [command,setCommand] = useState('');
+  const [assistantReply,setAssistantReply] = useState(null);
+  const [assistantError,setAssistantError] = useState('');
   const [result,setResult] = useState(null);
   const [dataResults,setDataResults] = useState(null);
   const [paymentSearch,setPaymentSearch] = useState('');
@@ -223,9 +225,11 @@ function Dashboard({ user, onLogout }) {
       setDataResults(data.results || null);
       setWorkflows(prev => [{...workflow, id:Date.now(), command:value, createdAt:startedAt.toLocaleString()}, ...prev]);
       setActivity(prev => [{id:Date.now(), title:workflow?.title || 'Workflow preview', command:value, status:'Preview created', createdAt:startedAt.toLocaleString()}, ...prev]);
+      return data;
     } catch(e) {
       setResult({error:e.message});
       setActivity(prev => [{id:Date.now(), title:'Workflow preview failed', command:value, status:e.message, createdAt:startedAt.toLocaleString()}, ...prev]);
+      return {error:e.message};
     } finally { setLoading(false); }
   }
 
@@ -507,9 +511,29 @@ function Dashboard({ user, onLogout }) {
             <div className="guide-steps"><article><b>01</b><div><h3>Understand intent</h3><p>Interpret the user's objective and identify the requested outcome.</p></div></article><article><b>02</b><div><h3>Plan actions</h3><p>Build an ordered workflow using supported action definitions.</p></div></article><article><b>03</b><div><h3>Validate permissions</h3><p>Check action allowlists, parameters and approval requirements on the server.</p></div></article><article><b>04</b><div><h3>Execute and verify</h3><p>Future execution layer: run approved actions, verify results and record an audit trail.</p></div></article></div>
             <div className="module-action-panel"><div><h2>Try your first intent</h2><p>Open Command Center and describe a task in plain language.</p></div><button className="page-primary" onClick={()=>navigate('command')}>Go to Command Center <ArrowRight size={15}/></button></div>
           </section>}
-          {page === 'ai' && <section className="workspace-page module-page">
-            <div className="page-intro"><p className="eyebrow">NATURAL LANGUAGE OPERATIONS</p><h1>AI Assistant</h1><p>Describe a payment or reporting task. The assistant will create a reviewable workflow preview.</p><span className="module-demo-tag">ASSISTED PLANNING · PREVIEW ONLY</span></div>
-            <div className="module-action-panel ai-assistant-panel"><div><h2>What would you like to accomplish?</h2><p>Try: “Explain why payments failed today” or “Create a revenue report for last month”.</p><textarea value={command} onChange={e=>setCommand(e.target.value)} placeholder="Ask WebIntentOS to analyze, summarize or prepare a workflow…"/></div><button className="page-primary" disabled={!command.trim()||loading} onClick={()=>{navigate('command');preview(command);}}>Ask assistant <ArrowRight size={15}/></button></div>
+          {page === 'ai' && <section className="workspace-page module-page ai-workspace">
+            <div className="page-intro"><p className="eyebrow">NATURAL LANGUAGE OPERATIONS</p><h1>AI Assistant</h1><p>Ask questions about payment operations, analyze the demo dataset, or prepare a workflow in plain language.</p><span className="module-demo-tag">WORKFLOW COPILOT · DEMO DATASET</span></div>
+            <div className="assistant-shell">
+              <div className="assistant-topline"><span className="assistant-avatar"><Sparkles size={19}/></span><div><b>WebIntentOS Copilot</b><small><i/> Online · Ready to help</small></div><button type="button" className="assistant-clear" onClick={()=>{setAssistantReply(null);setAssistantError('');setCommand('');setResult(null);setDataResults(null);}}>New chat</button></div>
+              <div className="assistant-welcome"><span className="assistant-welcome-icon"><Sparkles size={22}/></span><h2>What can I help you with?</h2><p>I can inspect the connected sample payment data and prepare a step-by-step workflow preview. Try one of these:</p>
+                <div className="assistant-prompts">
+                  {['Why are payments failing today?','Show all pending payments','Find unusual payment activity','Create a revenue report for last 3 days'].map(prompt=><button type="button" key={prompt} onClick={()=>{setCommand(prompt);setAssistantError('');}}>{prompt}<ArrowRight size={14}/></button>)}
+                </div>
+              </div>
+              {assistantReply && <div className="assistant-response">
+                <div className="assistant-user-message"><b>You</b><p>{assistantReply.question}</p></div>
+                <div className="assistant-bot-message"><span className="assistant-bot-icon"><Sparkles size={16}/></span><div><b>Workflow analysis</b><p>{assistantReply.error || assistantReply.workflow?.summary || 'I prepared a workflow preview for your request.'}</p>
+                  {assistantReply.workflow && <div className="assistant-workflow-result"><h3>{assistantReply.workflow.title}</h3><span className="assistant-preview-label">PREVIEW · NOT EXECUTED</span><ol>{assistantReply.workflow.actions?.map((action,index)=><li key={action.id}><b>{index+1}. {action.label}</b><small>{action.description}</small></li>)}</ol></div>}
+                  {assistantReply.results && <div className="assistant-data-result"><div><b>{assistantReply.results.totalCount ?? 0}</b><small>Matching records</small></div><div><b>₹{Number(assistantReply.results.totalAmount || 0).toLocaleString('en-IN')}</b><small>Total amount</small></div><p>Source: demo payment dataset · Results depend on the requested filters.</p></div>}
+                </div></div>
+              </div>}
+              {assistantError && <p className="assistant-error">{assistantError}</p>}
+              <form className="assistant-composer" onSubmit={async e=>{e.preventDefault();const question=command.trim();if(!question||loading)return;setAssistantError('');const data=await preview(question);setAssistantReply({question,...(data||{error:'No response received.'})});}}>
+                <textarea value={command} onChange={e=>setCommand(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.currentTarget.form?.requestSubmit();}}} placeholder="Ask about failed payments, revenue, anomalies…" rows={2}/>
+                <div className="assistant-composer-footer"><small>Enter to send · Shift + Enter for new line</small><button type="submit" disabled={!command.trim()||loading}>{loading?'Analyzing…':'Ask assistant'} <ArrowRight size={16}/></button></div>
+              </form>
+              <p className="assistant-disclaimer"><ShieldCheck size={14}/> Demo data only. The assistant prepares previews and does not execute payment actions.</p>
+            </div>
           </section>}
           {page === 'revenue' && <section className="workspace-page module-page">
             <div className="page-intro"><p className="eyebrow">REVENUE PERFORMANCE</p><h1>Revenue Insights</h1><p>Explore successful payment value, refunds and pending revenue using the sample dataset.</p><span className="module-demo-tag">DEMO DATASET · NOT LIVE FINANCIAL DATA</span></div>
