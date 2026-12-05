@@ -323,12 +323,29 @@ function Dashboard({ user, onLogout }) {
                 <h1>Your AI-powered workflow assistant,<br/><span>ready to get things done.</span></h1>
                 <p>Describe a goal, build a workflow, and understand every step before action is taken.</p>
               </div>
-              <section className="composer">
-                <textarea aria-label="Describe your objective" value={command} onChange={e=>setCommand(e.target.value)} placeholder="Build a performance report with integrated segment creation..."/>
-                <div className="composer-bottom">
-                  <div className="composer-tools"><button type="button" className="composer-add" title="Add context" onClick={()=>document.querySelector('.composer textarea')?.focus()}><Plus size={17}/></button><span className="mode-chip">Intent mode <span>⌄</span></span><span className="mode-chip">Workflow planner <span>⌄</span></span><button type="button" className="composer-send" onClick={()=>preview()} disabled={!command.trim()||loading} aria-label="Build workflow">{loading?'…':<ArrowRight size={18}/>}</button></div>
-                </div>
-              </section>
+              <div className="composer-stage">
+                <section className="composer">
+                  <div className="composer-stage-heading">
+                    <Sparkles size={19}/>
+                    <h2>What are we doing today?</h2>
+                    <p>Describe a workflow your team runs. WebIntentOS turns your intent into a reviewable plan.</p>
+                  </div>
+                  <div className="composer-input-wrap">
+                    <textarea aria-label="Describe your objective" value={command} onChange={e=>setCommand(e.target.value)} placeholder="Tell WebIntentOS what you want to accomplish..." />
+                    <button type="button" className="composer-add" title="Focus prompt" onClick={()=>document.querySelector('.composer textarea')?.focus()}><Plus size={17}/></button>
+                    <button type="button" className="composer-send" onClick={()=>preview()} disabled={!command.trim()||loading} aria-label="Build workflow">{loading?'…':<ArrowRight size={18}/>}</button>
+                  </div>
+                  <div className="composer-action-chips">
+                    <button type="button" onClick={()=>setCommand('Create an agent to review payment activity and summarize key findings.')}><Sparkles size={13}/> Create Agent</button>
+                    <button type="button" onClick={()=>setCommand('Create an approved workflow action for payment analysis.')}><Zap size={13}/> Create Action</button>
+                    <button type="button" onClick={()=>setCommand('Show the available workflow actions and their parameters.')}><Eye size={13}/> Show calls</button>
+                    <button type="button" onClick={()=>setCommand('Create a knowledge base from the uploaded business documents.')}><Database size={13}/> Create Knowledge Base</button>
+                    <button type="button" onClick={()=>setCommand('Create a safe workflow simulation for payment analysis.')}><Layers size={13}/> Create simulation</button>
+                    <button type="button" onClick={()=>preview('Run a safe simulation of the failed payment analysis workflow.')}><ArrowRight size={13}/> Run Simulation</button>
+                  </div>
+                  <div className="composer-bottom"><span>Intent mode · Workflow planner</span><span>{command.length}/2000 characters</span></div>
+                </section>
+              </div>
               <div className="starter-grid">
                 <button className="starter-card" onClick={()=>preview('Explore the database schema and identify key table relationships.')}><Search size={18}/><b>Explore schema</b><p>Browse tables and relationships in your data sources</p><span>Explore data <ArrowUpRight size={13}/></span></button>
                 <button className="starter-card" onClick={()=>preview('Generate a monthly revenue report and chart the trends.')}><BarChart3 size={18}/><b>Revenue insights</b><p>Create a report showing monthly revenue trends</p><span>Build report <ArrowUpRight size={13}/></span></button>
