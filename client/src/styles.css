@@ -3254,3 +3254,28 @@ html[data-theme="dark"] input::placeholder,
 html[data-theme="dark"] textarea::placeholder { color:#91a2bd !important; }
 html[data-theme="dark"] .module-demo-tag { color:#9dd8c0 !important; background:#12372f !important; border-color:#245b4d !important; }
 html[data-theme="dark"] .module-card > span { color:#a9c8ff !important; background:linear-gradient(135deg,#243b61,#173d3a) !important; }
+
+
+/* Keep the workspace header pinned in the same position while any section scrolls */
+.app > main > header.workspace-header {
+  position:sticky !important;
+  top:0 !important;
+  z-index:1500 !important;
+  flex-shrink:0 !important;
+  align-self:stretch !important;
+  isolation:isolate !important;
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+.app.theme-dark > main > header.workspace-header {
+  background:rgba(17,24,42,.97) !important;
+}
+@media (max-width:800px) {
+  .app > main > header.workspace-header {
+    position:sticky !important;
+    top:0 !important;
+    z-index:1500 !important;
+    flex-wrap:wrap !important;
+    min-height:96px !important;
+  }
+}
