@@ -96,6 +96,7 @@ function Dashboard({ user, onLogout }) {
   const [sidebarOpen,setSidebarOpen] = useState(true);
   const [profileOpen,setProfileOpen] = useState(false);
   const [notificationsOpen,setNotificationsOpen] = useState(false);
+  const [consoleOpen,setConsoleOpen] = useState(false);
   const [darkMode,setDarkMode] = useState(() => window.localStorage.getItem('webintentos-theme') === 'dark');
 
   useEffect(() => {
@@ -206,7 +207,7 @@ function Dashboard({ user, onLogout }) {
               </button>
               {profileOpen && <div className="header-popover profile-popover"><div className="profile-popover-user"><span className="profile-avatar">{(user||'W').trim().charAt(0).toUpperCase()}</span><span><b>{user}</b><small>Workspace Admin</small></span></div><button type="button" onClick={()=>{setProfileOpen(false);navigate('security');}}>Security & permissions</button><button type="button" onClick={onLogout}>Sign out <ArrowRight size={14}/></button></div>}
             </div>
-            <button type="button" className="open-console-button" style={{display:"flex",alignItems:"center",justifyContent:"space-between",minWidth:"180px",minHeight:"44px",color:"#ffffff",background:"linear-gradient(110deg,#347df1,#5148ed 55%,#702de1)",fontSize:"12px",fontWeight:850,opacity:1,visibility:"visible"}} onClick={()=>{navigate('command');setSidebarOpen(false);setProfileOpen(false);setNotificationsOpen(false);}}>Open Console <ArrowRight size={18}/></button>
+            <button type="button" className="open-console-button" style={{display:"flex",alignItems:"center",justifyContent:"space-between",minWidth:"180px",minHeight:"44px",color:"#ffffff",background:"linear-gradient(110deg,#347df1,#5148ed 55%,#702de1)",fontSize:"12px",fontWeight:850,opacity:1,visibility:"visible"}} onClick={()=>{setConsoleOpen(true);setProfileOpen(false);setNotificationsOpen(false);}}>Open Console <ArrowRight size={18}/></button>
           </div>
         </header>
         <section className="content">
@@ -412,6 +413,22 @@ function Dashboard({ user, onLogout }) {
           </section>}
           <footer>WebIntentOS · Hackathon MVP <span>Safe by design</span></footer>
         </section>
+        {consoleOpen && <div className="console-overlay" role="dialog" aria-modal="true" aria-labelledby="console-title" onMouseDown={e=>{if(e.target===e.currentTarget)setConsoleOpen(false);}}>
+          <section className="console-window">
+            <header className="console-window-header">
+              <div><span className="console-live-dot"/><div><h2 id="console-title">WebIntentOS Console</h2><p>Intent command interface · Preview mode</p></div></div>
+              <button type="button" className="console-close" onClick={()=>setConsoleOpen(false)} aria-label="Close console"><X size={19}/></button>
+            </header>
+            <div className="console-status"><span>WORKSPACE READY</span><span>SAFE PREVIEW · NO LIVE ACTIONS</span></div>
+            <label className="console-input-label" htmlFor="console-command">Enter a command</label>
+            <textarea id="console-command" className="console-command-input" autoFocus value={command} onChange={e=>setCommand(e.target.value)} placeholder="e.g. Show failed payments from the last 3 days"/>
+            <div className="console-examples"><span>Try:</span><button type="button" onClick={()=>setCommand('Show failed payments of last 3 days')}>Failed payments</button><button type="button" onClick={()=>setCommand('Analyze payment failures and suggest solutions')}>Failure analysis</button><button type="button" onClick={()=>setCommand('Detect unusual payment patterns')}>Anomaly detection</button></div>
+            <footer className="console-window-footer">
+              <p>Commands create a workflow preview for review. They do not execute live transactions.</p>
+              <button type="button" className="console-run-button" disabled={!command.trim()||loading} onClick={()=>{setConsoleOpen(false);preview(command);navigate('command');}}>{loading?'Planning…':'Build workflow'} <ArrowRight size={17}/></button>
+            </footer>
+          </section>
+        </div>}
       </main>
     </div>
   );
