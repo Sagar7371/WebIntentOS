@@ -3023,3 +3023,63 @@ body:has(.app.theme-dark),
  .console-window-footer {align-items:stretch!important;flex-direction:column!important;padding:14px 15px!important}
  .console-run-button {width:100%!important}
 }
+
+
+/* ===== Mobile header logo visibility fix ===== */
+@media (max-width: 800px) {
+  .app:has(.command-landing) > main > header .header-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .app:has(.command-landing) > main > header .header-brand > span:last-child {
+    display: none !important;
+  }
+  .app:has(.command-landing) > main > header .header-brand-mark {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 12px !important;
+    color: #ffffff !important;
+    background: linear-gradient(145deg,#b84cff,#6724dc) !important;
+    box-shadow: 0 5px 16px rgba(132,54,224,.3) !important;
+    font-size: 19px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .app:has(.command-landing) > main > header .header-brand-toggle {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 0 0 auto !important;
+  }
+  .app:has(.command-landing) > main > header .sidebar-toggle {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border: 1px solid #3a4562 !important;
+    border-radius: 11px !important;
+    color: #eef2ff !important;
+    background: #202a43 !important;
+  }
+  .app.theme-light:has(.command-landing) > main > header .sidebar-toggle {
+    color: #263653 !important;
+    background: #edf2ff !important;
+    border-color: #d8deef !important;
+  }
+}
