@@ -4438,3 +4438,9 @@ html[data-theme="dark"] .mapping-grid select {background:#111b30;color:#edf3ff;b
  .ai-workspace .assistant-welcome-persistent{margin-bottom:18px!important}
  .ai-workspace .assistant-welcome-persistent h2{font-size:clamp(16px,3.5vw,22px)!important}
 }
+
+/* AI welcome title: keep contrast in both light and dark themes */
+.ai-workspace .assistant-welcome-persistent h2{color:#17233b!important}
+.ai-workspace .assistant-welcome-persistent>p{color:#64748b!important}
+html[data-theme="dark"] .ai-workspace .assistant-welcome-persistent h2{color:#F8FAFC!important}
+html[data-theme="dark"] .ai-workspace .assistant-welcome-persistent>p{color:#94A3B8!important}
