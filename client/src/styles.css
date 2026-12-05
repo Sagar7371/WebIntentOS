@@ -4570,3 +4570,28 @@ html[data-theme="dark"] .ai-workspace .assistant-welcome > p {
   color:#94a3b8 !important;
   -webkit-text-fill-color:#94a3b8 !important;
 }
+
+
+/* Hard reset any inherited gradient/transparent text effects on the AI welcome title */
+.ai-workspace .assistant-welcome-persistent h2,
+.ai-workspace .assistant-welcome-persistent h2 * {
+  background:none !important;
+  background-image:none !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  -webkit-text-fill-color:currentColor !important;
+  text-shadow:none !important;
+  animation:none !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+html[data-theme="light"] .ai-workspace .assistant-welcome-persistent h2,
+html[data-theme="light"] .ai-workspace .assistant-welcome-persistent h2 * {
+  color:#17233b !important;
+  -webkit-text-fill-color:#17233b !important;
+}
+html[data-theme="dark"] .ai-workspace .assistant-welcome-persistent h2,
+html[data-theme="dark"] .ai-workspace .assistant-welcome-persistent h2 * {
+  color:#f8fafc !important;
+  -webkit-text-fill-color:#f8fafc !important;
+}
