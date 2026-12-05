@@ -4145,3 +4145,20 @@ html[data-theme="dark"] .mapping-grid select {background:#111b30;color:#edf3ff;b
   .ai-workspace .assistant-prompts button {min-height:82px}
   .ai-workspace .assistant-disclaimer {line-height:1.5;text-align:center}
 }
+
+
+/* Reference-specific finishing touches */
+.ai-workspace .assistant-chat-topbar {justify-content:space-between}
+.ai-workspace .assistant-top-new-chat {
+  display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:0;border-radius:7px;
+  background:linear-gradient(110deg,#3B82F6,#8B5CF6);color:#fff;font-size:10px;font-weight:750;cursor:pointer;
+}
+.ai-workspace .assistant-welcome h2 {font-size:28px!important;letter-spacing:-.8px!important}
+.ai-workspace .assistant-welcome h2::first-letter {color:#F8FAFC}
+.ai-workspace .assistant-welcome>p {margin-bottom:28px!important}
+.ai-workspace .assistant-model-pill {font-size:9px}
+@media(max-width:760px) {
+  .ai-workspace .assistant-chat-topbar {min-height:50px}
+  .ai-workspace .assistant-top-new-chat {font-size:10px;padding:7px 10px}
+  .ai-workspace .assistant-welcome h2 {font-size:23px!important}
+}
