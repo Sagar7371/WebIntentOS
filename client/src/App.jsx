@@ -532,7 +532,7 @@ function Dashboard({ user, onLogout }) {
                 <button type="button" className="assistant-new-chat" onClick={()=>{setAssistantReply(null);setAssistantError('');setCommand('');setResult(null);setDataResults(null);}}> <Plus size={15}/> New Chat</button>
                 <div className="assistant-search"><Search size={14}/><span>Payment assistant</span></div>
                 <div className="assistant-side-links">
-                  <button type="button" className="active"><Sparkles size={15}/> Assistant</button>
+                  <button type="button" className="active"><Sparkles size={15}/> Agents</button>
                   <button type="button" onClick={()=>navigate('workflows')}><Workflow size={15}/> Workflows</button>
                   <button type="button" onClick={()=>navigate('security')}><Settings size={15}/> Settings</button>
                 </div>
@@ -543,11 +543,11 @@ function Dashboard({ user, onLogout }) {
                 <div className="assistant-sidebar-foot"><span className="assistant-online-dot"/> Demo workspace <small>WebIntentOS Copilot</small></div>
               </aside>
               <div className="assistant-chat-area">
-                <div className="assistant-chat-topbar"><div><b>New conversation</b><small>Payment operations workspace</small></div><span className="assistant-model-pill"><Sparkles size={13}/> WebIntentOS AI <span>⌄</span></span></div>
+                <div className="assistant-chat-topbar"><button type="button" className="assistant-top-new-chat" onClick={()=>{setAssistantReply(null);setAssistantError('');setCommand('');setResult(null);setDataResults(null);}}><Plus size={14}/> New Chat</button><span className="assistant-model-pill"><Sparkles size={13}/> WebIntentOS AI <span>⌄</span></span></div>
                 <div className="assistant-chat-content">
                   {!assistantReply && <div className="assistant-welcome">
                     <span className="assistant-welcome-icon"><Sparkles size={22}/></span>
-                    <h2>Welcome back, {String(user||'there').split('@')[0]} 👋</h2>
+                    <h2>Welcome back, Alexa👋</h2>
                     <p>What would you like to work on today?</p>
                     <form className="assistant-composer" onSubmit={async e=>{e.preventDefault();const question=command.trim();if(!question||loading)return;setAssistantError('');const data=await preview(question);setAssistantReply({question,...(data||{error:'No response received.'})});}}>
                       <textarea value={command} onChange={e=>setCommand(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.currentTarget.form?.requestSubmit();}}} placeholder="Ask WebIntentOS about payments or make a request…" rows={3}/>
