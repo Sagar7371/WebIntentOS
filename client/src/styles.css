@@ -3083,3 +3083,70 @@ body:has(.app.theme-dark),
     border-color: #d8deef !important;
   }
 }
+
+
+/* ===== Compact mobile workspace header ===== */
+@media (max-width: 560px) {
+  .app:has(.command-landing) > main > header.workspace-header {
+    min-height: 72px !important;
+    height: 72px !important;
+    padding: 8px 10px !important;
+    gap: 8px !important;
+    overflow: visible !important;
+  }
+  .app:has(.command-landing) > main > header .header-left {
+    display: flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    gap: 0 !important;
+  }
+  .app:has(.command-landing) > main > header .breadcrumb { display: none !important; }
+  .app:has(.command-landing) > main > header .header-brand-toggle {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  .app:has(.command-landing) > main > header .header-brand,
+  .app:has(.command-landing) > main > header .header-brand-mark {
+    width: 36px !important; height: 36px !important; flex: 0 0 36px !important;
+    border-radius: 11px !important;
+  }
+  .app:has(.command-landing) > main > header .sidebar-toggle {
+    width: 34px !important; height: 34px !important; flex: 0 0 34px !important;
+    border-radius: 10px !important;
+  }
+  .app:has(.command-landing) > main > header .header-actions {
+    display: flex !important; align-items: center !important; justify-content: flex-end !important;
+    flex: 1 1 auto !important; min-width: 0 !important; gap: 6px !important;
+  }
+  .app:has(.command-landing) > main > header .header-icon-button,
+  .app:has(.command-landing) > main > header .theme-toggle {
+    width: 38px !important; min-width: 38px !important; height: 38px !important;
+    min-height: 38px !important; padding: 0 !important; flex: 0 0 38px !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  }
+  .app:has(.command-landing) > main > header .profile-wrap { flex: 0 0 40px !important; }
+  .app:has(.command-landing) > main > header .profile-trigger {
+    width: 40px !important; min-width: 40px !important; max-width: 40px !important;
+    height: 40px !important; min-height: 40px !important; padding: 3px !important;
+    border-radius: 50% !important; display: flex !important; align-items: center !important;
+    justify-content: center !important; gap: 0 !important; overflow: hidden !important;
+  }
+  .app:has(.command-landing) > main > header .profile-trigger .profile-avatar {
+    width: 34px !important; height: 34px !important; min-width: 34px !important;
+    border-radius: 50% !important; margin: 0 !important; font-size: 15px !important;
+  }
+  .app:has(.command-landing) > main > header .profile-trigger .profile-copy,
+  .app:has(.command-landing) > main > header .profile-trigger .profile-chevron,
+  .app:has(.command-landing) > main > header .header-online-indicator { display: none !important; }
+  .app:has(.command-landing) > main > header .open-console-button {
+    width: 42px !important; min-width: 42px !important; max-width: 42px !important;
+    height: 40px !important; min-height: 40px !important; padding: 0 !important;
+    flex: 0 0 42px !important; justify-content: center !important; gap: 0 !important;
+    border-radius: 12px !important; font-size: 0 !important; overflow: hidden !important;
+  }
+  .app:has(.command-landing) > main > header .open-console-button svg {
+    width: 17px !important; height: 17px !important; flex: 0 0 17px !important;
+  }
+}
