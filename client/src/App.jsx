@@ -240,7 +240,7 @@ function Dashboard({ user, onLogout }) {
   }
 
   async function runAssistantQuestion(question) {
-    if (assistantAttachment && /\\.(csv|xlsx|xls)$/i.test(assistantAttachment.name)) {
+    if (assistantAttachment && /\.(csv|xlsx|xls)$/i.test(assistantAttachment.name)) {
       setLoading(true);
       try {
         const buffer = await assistantAttachment.arrayBuffer();
@@ -249,7 +249,7 @@ function Dashboard({ user, onLogout }) {
         const rows = XLSX.utils.sheet_to_json(sheet, {defval:'', raw:false});
         if (!rows.length) throw new Error('The attached file has no transaction rows.');
         const headers = Object.keys(rows[0]);
-        const normalized = headers.map(h=>String(h).trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\\s+/g,' '));
+        const normalized = headers.map(h=>String(h).trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' '));
         const findColumn = aliases => {
           const index = normalized.findIndex(h=>aliases.some(alias=>h===alias || h.includes(alias)));
           return index >= 0 ? headers[index] : '';
@@ -266,7 +266,7 @@ function Dashboard({ user, onLogout }) {
         if (!columns.amount || !columns.status) throw new Error('CSV must contain Amount and Status columns. Please check the column headings.');
         const statusMap = {success:'Successful',successful:'Successful',paid:'Successful',completed:'Successful',complete:'Successful',failed:'Failed',failure:'Failed',declined:'Failed',pending:'Pending',processing:'Pending',awaiting:'Pending',refunded:'Refunded',refund:'Refunded',cancelled:'Cancelled',canceled:'Cancelled'};
         const records = rows.map((row,index)=>{
-          const rawAmount = String(row[columns.amount] ?? '').replace(/[₹,$\\s]/g,'').replace(/,/g,'');
+          const rawAmount = String(row[columns.amount] ?? '').replace(/[₹,$\s]/g,'').replace(/,/g,'');
           const amount = Number(rawAmount);
           const rawStatus = String(row[columns.status] ?? '').trim().toLowerCase();
           return {
@@ -282,11 +282,11 @@ function Dashboard({ user, onLogout }) {
         if (!records.length) throw new Error('No valid payment rows found. Check Amount and Status values in the CSV.');
         const q = question.toLowerCase();
         let selectedStatus = 'All';
-        if (/\\b(pending|processing|awaiting)\\b/.test(q)) selectedStatus='Pending';
-        else if (/\\b(success|successful|paid|completed)\\b/.test(q)) selectedStatus='Successful';
-        else if (/\\b(failed|failure|declined)\\b/.test(q)) selectedStatus='Failed';
-        else if (/\\b(refunded|refund)\\b/.test(q)) selectedStatus='Refunded';
-        else if (/\\b(cancelled|canceled)\\b/.test(q)) selectedStatus='Cancelled';
+        if (/\b(pending|processing|awaiting)\b/.test(q)) selectedStatus='Pending';
+        else if (/\b(success|successful|paid|completed)\b/.test(q)) selectedStatus='Successful';
+        else if (/\b(failed|failure|declined)\b/.test(q)) selectedStatus='Failed';
+        else if (/\b(refunded|refund)\b/.test(q)) selectedStatus='Refunded';
+        else if (/\b(cancelled|canceled)\b/.test(q)) selectedStatus='Cancelled';
         const matching = records.filter(r=>selectedStatus==='All' || r.status.toLowerCase()===selectedStatus.toLowerCase());
         const moneyTotal = list=>list.reduce((sum,r)=>sum+r.amount,0);
         const statusBreakdown = Object.entries(records.reduce((acc,r)=>{acc[r.status]=(acc[r.status]||0)+1;return acc;},{})).map(([status,count])=>({status,count,amount:moneyTotal(records.filter(r=>r.status===status))}));
