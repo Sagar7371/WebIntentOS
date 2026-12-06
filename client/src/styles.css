@@ -4673,3 +4673,41 @@ html[data-theme="dark"] .ai-workspace .assistant-welcome-persistent h2 * {
   color:#ff9fbe !important;
   -webkit-text-fill-color:#ff9fbe !important;
 }
+
+
+/* AI Assistant: confine long search/workflow results to the chat panel */
+.ai-workspace .assistant-app {
+  grid-template-rows:minmax(0,1fr)!important;
+  min-height:0!important;
+}
+.ai-workspace .assistant-chat-area {
+  min-height:0!important;
+  height:100%!important;
+  overflow:hidden!important;
+}
+.ai-workspace .assistant-chat-content {
+  min-height:0!important;
+  height:100%!important;
+  flex:1 1 0!important;
+  justify-content:flex-start!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+  scrollbar-gutter:stable;
+  -webkit-overflow-scrolling:touch;
+}
+.ai-workspace .assistant-chat-response {
+  flex:0 0 auto!important;
+  min-height:0!important;
+  padding-bottom:16px!important;
+}
+.ai-workspace .assistant-chat-response .assistant-workflow-result,
+.ai-workspace .assistant-chat-response .assistant-data-result {
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+}
+.ai-workspace .assistant-disclaimer {flex:0 0 auto!important;}
+@media(max-width:760px){
+  .ai-workspace .assistant-app {height:clamp(500px,calc(100dvh - 235px),760px)!important;min-height:0!important;}
+  .ai-workspace .assistant-chat-content {min-height:0!important;height:100%!important;padding-bottom:18px!important;}
+}
