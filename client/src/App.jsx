@@ -33,6 +33,9 @@ function Dashboard({ user, onLogout }) {
   const [loading,setLoading] = useState(false);
   const [execution,setExecution] = useState(null);
   const [executionLoading,setExecutionLoading] = useState(false);
+  const [auditLoading,setAuditLoading] = useState(false);
+  const [auditError,setAuditError] = useState('');
+  const [auditPersistence,setAuditPersistence] = useState('memory');
   const [page,setPage] = useState('overview');
   const [pageHistory,setPageHistory] = useState([]);
   const [workflows,setWorkflows] = useState([]);
@@ -53,6 +56,35 @@ function Dashboard({ user, onLogout }) {
       requestAnimationFrame(() => document.getElementById('search-results')?.scrollIntoView({behavior:'smooth',block:'start'}));
     }
   }, [result,dataResults]);
+
+  useEffect(() => {
+    if (page !== 'activity') return;
+    let active = true;
+    setAuditLoading(true);
+    setAuditError('');
+    fetch(API_BASE + '/api/workflows/audit?limit=50')
+      .then(async response => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Could not load audit history');
+        if (!active) return;
+        setAuditPersistence(data.persistence || 'memory');
+        const savedRuns = (data.runs || []).map(run => ({
+          id: run.runId,
+          title: run.title,
+          command: run.command,
+          status: run.status === 'completed' ? 'Completed' : 'Failed',
+          createdAt: new Date(run.completedAt || run.createdAt || Date.now()).toLocaleString()
+        }));
+        setActivity(prev => {
+          const previews = prev.filter(item => item.status === 'Preview created');
+          const savedIds = new Set(savedRuns.map(item => item.id));
+          return [...savedRuns, ...previews.filter(item => !savedIds.has(item.id))];
+        });
+      })
+      .catch(error => { if (active) setAuditError(error.message); })
+      .finally(() => { if (active) setAuditLoading(false); });
+    return () => { active = false; };
+  }, [page]);
 
   const uploadFields = [
     {key:'id',label:'Transaction ID',aliases:['transaction id','payment id','id','txn id','order id']},
@@ -527,10 +559,11 @@ function Dashboard({ user, onLogout }) {
             <p className="page-note">These are session-only previews. No business actions have been executed.</p>
           </section>}
           {page === 'activity' && <section className="workspace-page">
-            <div className="page-intro"><p className="eyebrow">WORKSPACE AUDIT TRAIL</p><h1>Activity history</h1><p>See what you have tried in this browser session.</p></div>
-            {activity.length === 0 ? <div className="empty-state"><span>◷</span><h2>No activity yet</h2><p>When you create a workflow preview, its activity will be listed here.</p><button onClick={()=>navigate('command')}>Go to command center <ArrowRight size={15}/></button></div> :
+            <div className="page-intro"><p className="eyebrow">WORKSPACE AUDIT TRAIL</p><h1>Activity history</h1><p>Review workflow executions and their recorded status.</p><span className="module-demo-tag">{auditPersistence === 'mongodb' ? 'MONGODB PERSISTED' : 'SESSION MEMORY'} · {auditLoading ? 'SYNCING…' : 'AUDIT LOG'}</span></div>
+            {auditError && <p className="assistant-validation-error">{auditError}</p>}
+            {activity.length === 0 && auditLoading ? <div className="empty-state"><span>◷</span><h2>Loading audit history…</h2><p>Fetching saved workflow runs.</p></div> : activity.length === 0 ? <div className="empty-state"><span>◷</span><h2>No activity yet</h2><p>When you create a workflow preview, its activity will be listed here.</p><button onClick={()=>navigate('command')}>Go to command center <ArrowRight size={15}/></button></div> :
               <div className="record-list">{activity.map(item=><article className="record-card" key={item.id}><div className="record-icon"><Zap size={18}/></div><div className="record-main"><h3>{item.title}</h3><p>{item.command}</p><small>{item.createdAt}</small></div><span className={item.status === 'Preview created' ? 'record-status' : 'record-status failed'}>{item.status}</span></article>)}</div>}
-            <p className="page-note">Activity is stored in React state only and clears when you sign out or reload.</p>
+            <p className="page-note">Workflow executions are loaded from the backend audit log. Preview-only activity remains in this browser session.</p>
           </section>}
           {page === 'payments' && <section className="workspace-page module-page">
             <div className="page-intro"><p className="eyebrow">PHASE 1 · PAYMENT DATA FOUNDATION</p><h1>Payment Intelligence</h1><p>Upload your payment export, map columns automatically, validate records and inspect analytics plus failure reasons.</p><span className="module-demo-tag">CSV / EXCEL · COLUMN MAPPING · VALIDATION</span></div>
