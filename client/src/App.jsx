@@ -122,7 +122,7 @@ function Dashboard({ user, onLogout }) {
     } catch(e) {setUploadError('Could not read this file. Check that it is a valid CSV or Excel workbook.');}
   }
 
-  function applyUploadMapping() {
+  async function applyUploadMapping() {
     const missing=['amount','status'].filter(key=>!uploadMapping[key]);
     if (missing.length) {setUploadError('Map the required columns: Amount and Payment Status.');return;}
     const errors=[];
@@ -140,8 +140,19 @@ function Dashboard({ user, onLogout }) {
     });
     if (errors.length) {setUploadError(`${errors.length} validation issue(s). ${errors.slice(0,3).join(' · ')}`);return;}
     if (!records.length) {setUploadError('No valid records found.');return;}
-    setUploadedDataset({name:uploadName,records,importedAt:new Date().toISOString()});
-    setUploadError('');
+    try {
+      const response = await fetch(API_BASE + '/api/datasets/payments', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:uploadName,records})
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not import this dataset to the backend.');
+      setUploadedDataset({name:uploadName,records,datasetId:data.dataset.datasetId,importedAt:new Date().toISOString()});
+      setUploadError('');
+    } catch (error) {
+      setUploadError(error.message || 'Backend import failed. Check that the API is available and retry.');
+    }
   }
 
   function navigate(nextPage) {
@@ -173,7 +184,7 @@ function Dashboard({ user, onLogout }) {
     const startedAt = new Date();
     try {
       const r = await fetch(API_BASE + '/api/workflows/preview', {
-        method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer ' + (localStorage.getItem('webintentos-auth-token') || '')}, body:JSON.stringify({command:value})
+        method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer ' + (localStorage.getItem('webintentos-auth-token') || '')}, body:JSON.stringify({command:value,datasetId:uploadedDataset?.datasetId || null})
       });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || 'Request failed');
@@ -198,7 +209,7 @@ function Dashboard({ user, onLogout }) {
       const response = await fetch(API_BASE + '/api/workflows/execute', {
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({command})
+        body:JSON.stringify({command,datasetId:uploadedDataset?.datasetId || null})
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Workflow execution failed');
