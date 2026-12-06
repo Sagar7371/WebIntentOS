@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import authRoutes from './routes/authRoutes.js';
 import workflowRoutes from './routes/workflowRoutes.js';
+import datasetRoutes from './routes/datasetRoutes.js';
 
 const app = express();
 const allowedOrigins = (process.env.CLIENT_URL || '').split(',').map(value => value.trim()).filter(Boolean);
@@ -15,6 +16,7 @@ app.use(express.json({ limit: '1mb' }));
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'WebIntentOS API' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/workflows', workflowRoutes);
+app.use('/api/datasets', datasetRoutes);
 app.use((error, _req, res, _next) => {
   console.error('API error:', error.message);
   const status = Number(error.status) || 500;
