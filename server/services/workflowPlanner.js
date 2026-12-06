@@ -193,13 +193,13 @@ function getOperationalResults(command, dataset, type) {
   const normalized = command.toLowerCase();
   const now = Date.now();
   const cutoff = now - days * 24 * 60 * 60 * 1000;
-  const minMatch = normalized.match(/(?:above|over|greater than|more than|at least|>=?)\\s*₹?\\s*([\\d,]+(?:\\.\\d+)?)/i);
+  const minMatch = normalized.match(/(?:above|over|greater than|more than|at least|>=?)\s*₹?\s*([\d,]+(?:\.\d+)?)/i);
   const minAmount = minMatch ? Number(minMatch[1].replace(/,/g,'')) : null;
   let records = dataset.map(({hoursAgo,...record})=>({...record,createdAt:new Date(now-hoursAgo*60*60*1000).toISOString()}))
     .filter(record=>new Date(record.createdAt).getTime()>=cutoff);
   if (type==='orders') {
-    if (/\\bpending\\b/.test(normalized)) records=records.filter(record=>record.status==='Pending');
-    else if (/\\bprocessing\\b/.test(normalized)) records=records.filter(record=>record.status==='Processing');
+    if (/\bpending\b/.test(normalized)) records=records.filter(record=>record.status==='Pending');
+    else if (/\bprocessing\b/.test(normalized)) records=records.filter(record=>record.status==='Processing');
   }
   if (minAmount!==null) records=records.filter(record=>record.amount>=minAmount);
   records.sort((a,b)=>b.amount-a.amount);
