@@ -1,4 +1,4 @@
-import { buildWorkflowPreview, getIntentResults } from '../services/workflowPlanner.js';
+import { buildWorkflowPreview, getIntentResults, interpretIntent } from '../services/workflowPlanner.js';
 
 export function previewWorkflow(req, res) {
   const { command } = req.body ?? {};
@@ -12,6 +12,7 @@ export function previewWorkflow(req, res) {
 
   const normalizedCommand = command.trim();
   return res.json({
+    intent: interpretIntent(normalizedCommand),
     workflow: buildWorkflowPreview(normalizedCommand),
     results: getIntentResults(normalizedCommand)
   });
