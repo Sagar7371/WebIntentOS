@@ -5,10 +5,10 @@ import workflowRoutes from './routes/workflowRoutes.js';
 import { requireAuth } from './middleware/requireAuth.js';
 
 const app = express();
-const allowedOrigins = process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',').map(value => value.trim()) : null;
+const allowedOrigins = (process.env.CLIENT_URL || '').split(',').map(value => value.trim()).filter(Boolean);
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || !allowedOrigins || allowedOrigins.includes(origin) || origin === 'http://localhost:5173') return callback(null, true);
+    if (!origin || allowedOrigins.includes(origin) || origin === 'http://localhost:5173') return callback(null, true);
     return callback(new Error('Origin is not allowed by CORS.'));
   }
 }));
