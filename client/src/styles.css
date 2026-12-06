@@ -5025,3 +5025,28 @@ html[data-theme="light"] .ai-workspace .assistant-no-records b{color:#17233b}
  .app.theme-light .ai-workspace .assistant-attach,
  .app.theme-light .ai-workspace .assistant-style-select{padding:0 7px!important;font-size:9px!important}
 }
+
+/* Blue outline around the complete welcome search area (composer + quick prompts) */
+.app.theme-light .ai-workspace .assistant-start-content{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  padding:18px!important;
+  border:2px solid #5b9af0!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(231,241,255,.88))!important;
+  box-shadow:0 0 0 3px rgba(59,130,246,.07),0 12px 30px rgba(47,103,174,.09)!important;
+}
+.app.theme-light .ai-workspace .assistant-start-content .assistant-composer{
+  border:1px solid #9bbff0!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)!important;
+}
+.app.theme-light .ai-workspace .assistant-start-content .assistant-prompts{
+  margin-bottom:2px!important;
+}
+@media(max-width:760px){
+  .app.theme-light .ai-workspace .assistant-start-content{
+    padding:12px!important;border-radius:14px!important;border-width:1.5px!important;
+  }
+}
