@@ -4943,3 +4943,85 @@ html[data-theme="light"] .ai-workspace .assistant-no-records b{color:#17233b}
  .app.theme-light .ai-workspace .assistant-app{background:#f5f7ff!important}
  .app.theme-light .ai-workspace .assistant-chat-area{background:#f5f7ff!important}
 }
+
+/* Light theme refinement: soft blue workspace, outlined composer, visible tool controls and prompt cards */
+.app.theme-light .ai-workspace .assistant-chat-area{
+  background:linear-gradient(135deg,#f7faff 0%,#edf4ff 52%,#f4f7ff 100%)!important;
+}
+.app.theme-light .ai-workspace .assistant-chat-content{
+  background:transparent!important;
+}
+.app.theme-light .ai-workspace .assistant-welcome h2{color:#172b4d!important}
+.app.theme-light .ai-workspace .assistant-welcome>p{color:#647b9d!important}
+.app.theme-light .ai-workspace .assistant-composer{
+  min-height:150px!important;padding:15px!important;border:1.5px solid #8bb7f5!important;
+  border-radius:15px!important;background:linear-gradient(145deg,#fff,#f8fbff)!important;
+  box-shadow:0 8px 24px rgba(49,104,180,.10),inset 0 0 0 1px rgba(255,255,255,.8)!important;
+}
+.app.theme-light .ai-workspace .assistant-composer:focus-within{
+  border-color:#397fe0!important;box-shadow:0 0 0 3px rgba(59,130,246,.12),0 10px 26px rgba(49,104,180,.12)!important;
+}
+.app.theme-light .ai-workspace .assistant-composer textarea{color:#203653!important;background:transparent!important}
+.app.theme-light .ai-workspace .assistant-composer textarea::placeholder{color:#8396b1!important}
+.app.theme-light .ai-workspace .assistant-composer-footer{border-top:1px solid #dce8f8!important}
+.app.theme-light .ai-workspace .assistant-tools{display:flex!important;align-items:center!important;gap:9px!important;flex-wrap:wrap!important;min-width:0!important}
+.app.theme-light .ai-workspace .assistant-attach,
+.app.theme-light .ai-workspace .assistant-style-select{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+  min-height:32px!important;padding:0 11px!important;border:1px solid #c6d9f3!important;border-radius:8px!important;
+  background:#edf5ff!important;color:#24558f!important;font-size:11px!important;font-weight:700!important;
+  white-space:nowrap!important;opacity:1!important;visibility:visible!important;
+}
+.app.theme-light .ai-workspace .assistant-attach svg{width:14px!important;height:14px!important;flex:0 0 auto!important}
+.app.theme-light .ai-workspace .assistant-attach input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important}
+.app.theme-light .ai-workspace .assistant-style-select select{
+  display:block!important;max-width:none!important;width:auto!important;min-height:28px!important;
+  padding:0 17px 0 2px!important;border:0!important;background:transparent!important;
+  color:#24558f!important;font-size:11px!important;font-weight:700!important;opacity:1!important;
+}
+.app.theme-light .ai-workspace .assistant-file-name{
+  display:inline-block!important;max-width:190px!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  white-space:nowrap!important;padding:6px 9px!important;border:1px solid #c6d9f3!important;
+  border-radius:7px!important;background:#f1f7ff!important;color:#315d91!important;font-size:10px!important;
+}
+.app.theme-light .ai-workspace .assistant-counter{color:#8092aa!important;font-size:10px!important}
+.app.theme-light .ai-workspace .assistant-composer-footer>button{background:#397fe0!important;color:#fff!important}
+.app.theme-light .ai-workspace .assistant-try-label{color:#7890b0!important;font-weight:800!important;letter-spacing:.12em!important}
+.app.theme-light .ai-workspace .assistant-prompts{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;
+}
+.app.theme-light .ai-workspace .assistant-prompts button{
+  display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:flex-start!important;
+  min-width:0!important;min-height:112px!important;padding:14px!important;
+  border:1px solid #c9dcf6!important;border-radius:12px!important;
+  background:linear-gradient(155deg,#fff 0%,#f2f7ff 100%)!important;
+  color:#294568!important;box-shadow:0 6px 18px rgba(48,96,157,.07)!important;
+  font-size:11px!important;line-height:1.5!important;text-align:left!important;
+}
+.app.theme-light .ai-workspace .assistant-prompts button:hover{
+  transform:translateY(-2px)!important;border-color:#75a7eb!important;
+  background:linear-gradient(155deg,#fff,#eaf3ff)!important;box-shadow:0 10px 22px rgba(48,96,157,.13)!important;
+}
+.app.theme-light .ai-workspace .assistant-prompts button i{
+  display:grid!important;place-items:center!important;align-self:flex-end!important;
+  width:27px!important;height:27px!important;border-radius:8px!important;
+  background:#e2efff!important;color:#397fe0!important;
+}
+.app.theme-light .ai-workspace .assistant-prompts button i svg{width:14px!important;height:14px!important}
+@media(max-width:760px){
+ .app.theme-light .ai-workspace .assistant-composer{padding:11px!important;min-height:138px!important}
+ .app.theme-light .ai-workspace .assistant-composer-footer{align-items:flex-end!important;gap:7px!important;flex-wrap:wrap!important}
+ .app.theme-light .ai-workspace .assistant-tools{gap:6px!important;flex:1 1 100%!important}
+ .app.theme-light .ai-workspace .assistant-attach,
+ .app.theme-light .ai-workspace .assistant-style-select{min-height:31px!important;padding:0 9px!important;font-size:10px!important}
+ .app.theme-light .ai-workspace .assistant-style-select select{font-size:10px!important}
+ .app.theme-light .ai-workspace .assistant-file-name{max-width:100%!important;flex:1 1 100%!important}
+ .app.theme-light .ai-workspace .assistant-prompts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .app.theme-light .ai-workspace .assistant-prompts button{min-height:92px!important;padding:11px!important;font-size:10px!important}
+}
+@media(max-width:380px){
+ .app.theme-light .ai-workspace .assistant-prompts{grid-template-columns:1fr 1fr!important}
+ .app.theme-light .ai-workspace .assistant-tools{gap:5px!important}
+ .app.theme-light .ai-workspace .assistant-attach,
+ .app.theme-light .ai-workspace .assistant-style-select{padding:0 7px!important;font-size:9px!important}
+}
