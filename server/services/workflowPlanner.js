@@ -168,7 +168,7 @@ export function getIntentResults(command) {
 
   const days = getRequestedDays(command);
   const normalized = command.toLowerCase();
-  const isFailureAnalysis = /why.*payments?.*(?:fail|declin)|analy[sz]e.*payment failures?|payment failure analysis|suggest.*payment.*solutions?/i.test(command);
+  const isFailureAnalysis = selectedStatus === 'Failed' || /why.*payments?.*(?:fail|declin)|analy[sz]e.*payment failures?|payment failure analysis|suggest.*payment.*solutions?/i.test(command);
   const isAnomalyAnalysis = /anomal(?:y|ies)|unusual payment|suspicious transaction|payment spike|abnormal payment/i.test(command);
   let selectedStatus = isFailureAnalysis ? 'Failed' : 'All';
   if (/\bfailed\b|\bfailure\b|\bdeclined\b/.test(normalized)) selectedStatus = 'Failed';
