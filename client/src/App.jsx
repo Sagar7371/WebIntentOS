@@ -240,6 +240,18 @@ function Dashboard({ user, onLogout }) {
   }
 
   async function runAssistantQuestion(question) {
+    const paymentIntentPattern = /\b(payment|payments|transaction|transactions|txn|pending|successful|success|failed|failure|refunded|refund|cancelled|canceled|paid|declined|processing|awaiting)\b/i;
+    if (!paymentIntentPattern.test(question)) {
+      const reply = {question, error: "Didn't match a payment-related request. Please ask about pending, successful, failed, refunded, cancelled or all transactions."};
+      setAssistantReply(reply);
+      setAssistantConversations(prev => [{id:Date.now(), title:question, reply}, ...prev]);
+      return reply;
+    }
+    if (!assistantAttachment || !/\.(csv|xlsx|xls)$/i.test(assistantAttachment.name)) {
+      const reply = {question, error: "Please attach a payment CSV or Excel file before requesting transaction results."};
+      setAssistantReply(reply);
+      return reply;
+    }
     if (assistantAttachment && /\.(csv|xlsx|xls)$/i.test(assistantAttachment.name)) {
       setLoading(true);
       try {
@@ -670,7 +682,7 @@ function Dashboard({ user, onLogout }) {
                   </div>}
                   {assistantReply && <div className="assistant-response assistant-chat-response">
                     <div className="assistant-user-message"><b>You</b><p>{assistantReply.question}</p></div>
-                    <div className="assistant-bot-message"><span className="assistant-bot-icon"><Sparkles size={16}/></span><div><b>WebIntentOS Planner</b><p>{assistantReply.error || assistantReply.summary || assistantReply.workflow?.summary || 'I prepared a workflow preview for your request.'}</p>
+                    <div className="assistant-bot-message"><span className="assistant-bot-icon"><Sparkles size={16}/></span><div><b>WebIntentOS Planner</b><p className={assistantReply.error ? "assistant-validation-error" : ""}>{assistantReply.error || assistantReply.summary || assistantReply.workflow?.summary || 'I prepared a workflow preview for your request.'}</p>
                       {assistantReply.workflow && <div className="assistant-workflow-result"><h3>{assistantReply.workflow.title}</h3><span className="assistant-preview-label">PREVIEW · NOT EXECUTED</span><ol>{assistantReply.workflow.actions?.map((action,index)=><li key={action.id}><b>{index+1}. {action.label}</b><small>{action.description}</small></li>)}</ol></div>}
                       {assistantReply.results && <section className={`assistant-data-result ${assistantReply.results.selectedStatus==='All'?'is-overall':'is-filtered'}`}>
                         <div className="assistant-result-heading"><div><span className="assistant-result-eyebrow">{assistantReply.results.selectedStatus==='All'?'PAYMENT OVERVIEW':'FILTERED PAYMENT RESULTS'}</span><h3>{assistantReply.results.selectedStatus==='All'?'All transactions':assistantReply.results.selectedStatus+' payments'}</h3><p>{assistantReply.results.totalCount} {assistantReply.results.selectedStatus==='All'?'total transactions':'matching transactions'} found in uploaded file</p></div><span className="assistant-source-tag"><FileSpreadsheet size={13}/>{assistantReply.results.source || 'Uploaded file'}</span></div>
