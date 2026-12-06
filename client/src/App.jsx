@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import * as XLSX from 'xlsx';
 import { ArrowLeft, ArrowRight, ArrowUpRight, FileSpreadsheet, Upload, Moon, Sun, Bell, BarChart3, CalendarDays, CheckCircle2, CreditCard, Database, Download, Eye, EyeOff, Layers, LockKeyhole, Mail, Menu, Plus, Search, ShieldCheck, Sparkles, TrendingUp, Users, Workflow, X, XCircle, AlertTriangle, Clock, IndianRupee, Zap, House, Settings, CircleHelp, Crown } from 'lucide-react';
 
+const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+
 const examples = [
   'Find failed transactions today and summarize the main reasons.',
   'Generate a sales report for last month.',
@@ -19,26 +21,29 @@ function AuthScreen({ onContinue }) {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
     setError('');
     if (mode === 'register' && password !== confirmPassword) {
       setError('Passwords do not match. Please try again.');
       return;
     }
-    if (password.length < 6) {
-      setError('Please enter a password with at least 6 characters.');
-      return;
-    }
-    // Remember only the email. Passwords are intentionally left to the browser's
-    // secure password manager and are never stored in localStorage by this app.
+    if (password.length < 8) { setError('Password must contain at least 8 characters.'); return; }
+    if (mode === 'register' && name.trim().length < 2) { setError('Please enter your full name.'); return; }
+    setSubmitting(true);
     try {
-      if (rememberEmail) localStorage.setItem('webintentos_saved_email', email.trim());
-      else localStorage.removeItem('webintentos_saved_email');
-    } catch { /* Storage may be unavailable; browser password manager can still work. */ }
-    // Frontend-only demo: no account or credentials are sent to a server.
-    onContinue(name.trim() || email.split('@')[0] || 'Workspace user');
+      const response = await fetch(API_BASE + '/api/auth/' + (mode === 'register' ? 'register' : 'login'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), password })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Authentication failed.');
+      try { if (rememberEmail) localStorage.setItem('webintentos_saved_email', email.trim()); else localStorage.removeItem('webintentos_saved_email'); } catch {}
+      onContinue(data.user, data.token);
+    } catch (requestError) { setError(requestError.message || 'Unable to connect to the authentication server.'); }
+    finally { setSubmitting(false); }
   }
 
   return (
@@ -78,14 +83,14 @@ function AuthScreen({ onContinue }) {
           <form className="auth-form" onSubmit={submit} autoComplete="on">
             {mode === 'register' && <label>Full name<div className="auth-input"><input name="name" autoComplete="name" value={name} onChange={e=>setName(e.target.value)} placeholder="Enter your name" required/><span className="input-symbol">✦</span></div></label>}
             <label>Email address<div className="auth-input"><Mail size={17}/><input name="username" autoComplete="username" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" required/></div></label>
-            <label>Password<div className="auth-input"><LockKeyhole size={17}/><input name="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} type={showPassword ? 'text' : 'password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password" minLength={6} required/><button className="password-toggle" type="button" onClick={()=>setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></div></label>
+            <label>Password<div className="auth-input"><LockKeyhole size={17}/><input name="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} type={showPassword ? 'text' : 'password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password" minLength={8} required/><button className="password-toggle" type="button" onClick={()=>setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></div></label>
             {mode === 'login' && <label className="remember-email"><input type="checkbox" checked={rememberEmail} onChange={e=>setRememberEmail(e.target.checked)}/> <span>Remember my email on this device</span></label>}
             {mode === 'register' && <label>Confirm password<div className="auth-input"><LockKeyhole size={17}/><input type="password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} placeholder="Re-enter your password" required/></div></label>}
             {error && <p className="auth-error">{error}</p>}
-            <button className="auth-submit" type="submit">{mode === 'login' ? 'Sign in to workspace' : 'Create account'} <ArrowRight size={17}/></button>
+            <button className="auth-submit" type="submit" disabled={submitting}>{submitting ? 'Please wait…' : mode === 'login' ? 'Sign in to workspace' : 'Create account'} {!submitting && <ArrowRight size={17}/>}</button>
           </form>
           <p className="auth-switch">{mode === 'login' ? "Don't have an account?" : 'Already have an account?'} <button type="button" onClick={()=>{setMode(mode === 'login' ? 'register' : 'login');setError('');}}>{mode === 'login' ? 'Create account' : 'Sign in'}</button></p>
-          <div className="auth-notice"><ShieldCheck size={15}/><span>Frontend demo only. Authentication is not connected yet.</span></div>
+          <div className="auth-notice"><ShieldCheck size={15}/><span>Secure account authentication · Passwords are hashed on the server.</span></div>
         </div>
         <p className="auth-panel-footer">By continuing, you agree to use WebIntentOS responsibly.</p>
       </section>
@@ -221,8 +226,8 @@ function Dashboard({ user, onLogout }) {
     setCommand(value); setLoading(true); setResult(null); setDataResults(null);
     const startedAt = new Date();
     try {
-      const r = await fetch(`${(import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '')}/api/workflows/preview`, {
-        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({command:value})
+      const r = await fetch(API_BASE + '/api/workflows/preview', {
+        method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer ' + (localStorage.getItem('webintentos-auth-token') || '')}, body:JSON.stringify({command:value})
       });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || 'Request failed');
@@ -750,14 +755,18 @@ function Dashboard({ user, onLogout }) {
   );
 }
 export default function App() {
-  const [user, setUser] = useState(() => sessionStorage.getItem('webintentos-demo-user') || '');
-  function continueToDashboard(displayName) {
-    sessionStorage.setItem('webintentos-demo-user', displayName);
-    setUser(displayName);
-  }
-  function logout() {
-    sessionStorage.removeItem('webintentos-demo-user');
-    setUser('');
-  }
-  return user ? <Dashboard user={user} onLogout={logout}/> : <AuthScreen onContinue={continueToDashboard}/>;
+  const [session, setSession] = useState(null);
+  const [checkingSession, setCheckingSession] = useState(true);
+  useEffect(() => {
+    const token = localStorage.getItem('webintentos-auth-token');
+    if (!token) { setCheckingSession(false); return; }
+    fetch(API_BASE + '/api/auth/me', { headers: { Authorization: 'Bearer ' + token } })
+      .then(async response => { const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Session expired'); setSession({ user: data.user, token }); })
+      .catch(() => localStorage.removeItem('webintentos-auth-token'))
+      .finally(() => setCheckingSession(false));
+  }, []);
+  function continueToDashboard(user, token) { localStorage.setItem('webintentos-auth-token', token); setSession({ user, token }); }
+  function logout() { localStorage.removeItem('webintentos-auth-token'); setSession(null); }
+  if (checkingSession) return <div className="auth-page"><div className="auth-card">Checking secure session…</div></div>;
+  return session ? <Dashboard user={session.user.name} onLogout={logout}/> : <AuthScreen onContinue={continueToDashboard}/>;
 }
