@@ -5239,3 +5239,63 @@ html[data-theme="light"] .ai-workspace .assistant-no-records b{color:#17233b}
   .ai-workspace .assistant-disclaimer{padding-bottom:10px!important}
   .ai-workspace .assistant-record-table{max-height:360px!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important}
 }
+
+
+/* Compact mobile composer toolbar: Attach + writing style stay side by side; send stays at the right */
+@media(max-width:760px){
+  .ai-workspace .assistant-start-content .assistant-composer-footer{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 36px!important;
+    align-items:center!important;
+    column-gap:8px!important;
+    row-gap:5px!important;
+    flex-wrap:unset!important;
+  }
+  .ai-workspace .assistant-start-content .assistant-tools{
+    display:flex!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    flex:0 1 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    flex-wrap:nowrap!important;
+    gap:7px!important;
+  }
+  .ai-workspace .assistant-start-content .assistant-attach,
+  .ai-workspace .assistant-start-content .assistant-style-select{
+    display:inline-flex!important;
+    flex:0 1 auto!important;
+    min-width:0!important;
+    max-width:calc(50% - 4px)!important;
+    min-height:34px!important;
+    padding:0 9px!important;
+    white-space:nowrap!important;
+  }
+  .ai-workspace .assistant-start-content .assistant-style-select select{
+    width:100%!important;
+    min-width:0!important;
+    max-width:112px!important;
+    font-size:10px!important;
+  }
+  .ai-workspace .assistant-start-content .assistant-file-name{
+    flex:1 1 100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    grid-column:1/-1!important;
+    white-space:nowrap!important;
+  }
+  .ai-workspace .assistant-start-content .assistant-counter{display:none!important}
+  .ai-workspace .assistant-start-content .assistant-composer-footer>button{
+    grid-column:2!important;
+    grid-row:1!important;
+    justify-self:end!important;
+    width:36px!important;
+    min-width:36px!important;
+    height:36px!important;
+    min-height:36px!important;
+    flex:0 0 36px!important;
+    border-radius:10px!important;
+  }
+}
