@@ -1,19 +1,40 @@
 import { buildWorkflowPreview, getIntentResults, interpretIntent } from '../services/workflowPlanner.js';
+import { executeWorkflow, getWorkflowAudit } from '../services/workflowExecutor.js';
 
-export function previewWorkflow(req, res) {
-  const { command } = req.body ?? {};
-
+function validateCommand(command, res) {
   if (typeof command !== 'string' || !command.trim()) {
-    return res.status(400).json({ error: 'A non-empty command is required.' });
+    res.status(400).json({ error: 'A non-empty command is required.' });
+    return null;
   }
   if (command.length > 500) {
-    return res.status(400).json({ error: 'Command must be 500 characters or fewer.' });
+    res.status(400).json({ error: 'Command must be 500 characters or fewer.' });
+    return null;
   }
+  return command.trim();
+}
 
-  const normalizedCommand = command.trim();
+export function previewWorkflow(req, res) {
+  const command = validateCommand(req.body?.command, res);
+  if (!command) return;
   return res.json({
-    intent: interpretIntent(normalizedCommand),
-    workflow: buildWorkflowPreview(normalizedCommand),
-    results: getIntentResults(normalizedCommand)
+    intent: interpretIntent(command),
+    workflow: buildWorkflowPreview(command),
+    results: getIntentResults(command)
   });
+}
+
+export function runWorkflow(req, res, next) {
+  const command = validateCommand(req.body?.command, res);
+  if (!command) return;
+  try {
+    const result = executeWorkflow(command, req.user?.email || 'Guest Demo');
+    return res.json(result);
+  } catch (error) {
+    return next(error);
+  }
+}
+
+export function workflowAudit(req, res) {
+  const limit = Math.min(Math.max(Number(req.query.limit) || 50, 1), 100);
+  return res.json(getWorkflowAudit(limit));
 }
