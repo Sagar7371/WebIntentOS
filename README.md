@@ -4,22 +4,41 @@
 
 ## MVP scope
 - Interpret a user's objective into a structured workflow.
-- Validate each proposed action against an allowlisted action registry and user permissions.
-- Execute application actions through backend services (never arbitrary generated code).
-- Verify results and record an audit trail.
+- Validate proposed actions against a server-side allowlist.
+- Execute safe, read-only demo workflows through backend services (never arbitrary generated code).
+- Verify and return results, with per-step status and an audit trail.
+- Persist workflow runs and audit events in MongoDB when `MONGODB_URI` is configured.
 - Recover gracefully from failed steps and request clarification when needed.
 
 ## Architecture
 - `client/`: React + Vite interface.
 - `server/`: Node.js + Express API and workflow engine.
-- MongoDB: users, workflow runs, permissions, and audit events (to be added).
-- LLM integration: structured intent extraction (to be added behind server-side validation).
+- MongoDB: users, workflow runs, and audit events.
+- Intent planning: deterministic server-side rules; an LLM adapter can be added behind the same validation layer.
+
+## API
+All endpoints are mounted under `/api/workflows`.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/preview` | Interpret a command and return a workflow plan and matching demo data. |
+| POST | `/execute` | Validate and run a safe, read-only demo workflow. |
+| GET | `/audit?limit=50` | Return recent workflow runs and audit events. |
+
+Example request:
+```json
+{
+  "command": "Find failed transactions today and summarize the main reasons."
+}
+```
+
+The execute endpoint only operates on the built-in demo dataset. It does not charge, refund, cancel, or modify real payments. If MongoDB is configured, runs and audit events are persisted. Without `MONGODB_URI`, history is held in server memory and is cleared when the server restarts.
 
 ## Getting started
 ### Requirements
 - Node.js 20+
 - npm
-- MongoDB connection string (needed when database integration is added)
+- MongoDB connection string for persistent workflow history and account registration
 
 ### Backend
 ```bash
@@ -35,12 +54,16 @@ npm install
 npm run dev
 ```
 
-Create a `.env` file in `server/` when configuring integrations. Never commit API keys or credentials.
+Configure `MONGODB_URI` and `JWT_SECRET` in the server environment. Never commit API keys or credentials.
 
 ## Development status
 - [x] Initial client/server scaffold
-- [ ] Intent parsing and workflow planning
-- [ ] Permission validation and action registry
-- [ ] Workflow execution and audit history
-- [ ] MongoDB persistence
-- [ ] LLM integration
+- [x] Deterministic intent parsing and workflow planning
+- [x] Server-side allowlisted action validation
+- [x] Safe read-only workflow execution endpoint
+- [x] Workflow run and audit event models
+- [x] MongoDB persistence with in-memory demo fallback
+- [x] Activity History loads saved workflow runs from the API
+- [ ] Role-based permissions and authenticated audit access
+- [ ] LLM-backed intent extraction behind server-side validation
+- [ ] Automated integration tests and deployment verification
