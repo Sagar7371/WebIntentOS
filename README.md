@@ -17,14 +17,14 @@
 - Intent planning: deterministic server-side rules; an LLM adapter can be added behind the same validation layer.
 
 ## API
-All endpoints are mounted under `/api/workflows`.
+Workflow endpoints are mounted under `/api/workflows`; dataset import is mounted under `/api/datasets`.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| POST | `/datasets/payments` | Validate and import up to 5,000 normalized payment records for the active backend session. |
-| POST | `/preview` | Interpret a command and return a workflow plan and matching demo or imported data. |
-| POST | `/execute` | Validate and run a safe, read-only demo workflow. |
-| GET | `/audit?limit=50` | Return recent workflow runs and audit events. |
+| POST | `/api/datasets/payments` | Validate and import up to 5,000 normalized payment records for the active backend session. |
+| POST | `/api/workflows/preview` | Interpret a command and return a workflow plan and matching demo or imported data. |
+| POST | `/api/workflows/execute` | Validate and run a safe, read-only demo or imported-data workflow. |
+| GET | `/api/workflows/audit?limit=50` | Return recent workflow runs and audit events. |
 
 Example request:
 ```json
@@ -70,9 +70,7 @@ Configure `MONGODB_URI` and `JWT_SECRET` in the server environment. Never commit
 - [x] Workflow run and audit event models
 - [x] MongoDB persistence with in-memory demo fallback
 - [x] Activity History loads saved workflow runs from the API
-- [ ] Role-based permissions and authenticated audit access
 - [ ] LLM-backed intent extraction behind server-side validation
-- [ ] Authenticated audit access and role-based permissions
-- [ ] Persistent uploaded datasets and CSV-backed workflow execution
+- [ ] Persistent uploaded datasets across backend restarts
 - [ ] External payment, commerce, and settlement integrations
 - [ ] Deployment smoke tests for Vercel and Render
