@@ -65,17 +65,17 @@ const catalog = [
 export function interpretIntent(command) {
   const text = command.trim();
   const normalized = text.toLowerCase();
-  const statusMatch = normalized.match(/\\b(failed|failure|declined|pending|processing|successful|success|paid|refunded|refund|cancelled|canceled)\\b/);
+  const statusMatch = normalized.match(/\b(failed|failure|declined|pending|processing|successful|success|paid|refunded|refund|cancelled|canceled)\b/);
   const statusAliases = {failure:'Failed',declined:'Failed',success:'Successful',successful:'Successful',paid:'Successful',processing:'Pending',pending:'Pending',refund:'Refunded',refunded:'Refunded',cancelled:'Cancelled',canceled:'Cancelled',failed:'Failed'};
-  const amountMatch = normalized.match(/(?:above|over|greater than|more than|at least|>=?)\\s*₹?\\s*([\\d,]+(?:\\.\\d+)?)/i);
-  const belowMatch = normalized.match(/(?:below|under|less than|up to|at most|<=?)\\s*₹?\\s*([\\d,]+(?:\\.\\d+)?)/i);
+  const amountMatch = normalized.match(/(?:above|over|greater than|more than|at least|>=?)\s*₹?\s*([\d,]+(?:\.\d+)?)/i);
+  const belowMatch = normalized.match(/(?:below|under|less than|up to|at most|<=?)\s*₹?\s*([\d,]+(?:\.\d+)?)/i);
   const minAmount = amountMatch ? Number(amountMatch[1].replace(/,/g,'')) : null;
   const maxAmount = belowMatch ? Number(belowMatch[1].replace(/,/g,'')) : null;
-  const dateRange = /today| this day/.test(normalized) ? 'Today'
+  const dateRange = /today|this day/.test(normalized) ? 'Today'
     : /yesterday/.test(normalized) ? 'Yesterday'
-    : /last\\s+week/.test(normalized) ? 'Last 7 days'
-    : /last\\s+month/.test(normalized) ? 'Last month'
-    : (normalized.match(/last\\s+(\\d+)\\s+days?/)?.[1] ? 'Last ' + normalized.match(/last\\s+(\\d+)\\s+days?/)[1] + ' days' : null);
+    : /last\s+week/.test(normalized) ? 'Last 7 days'
+    : /last\s+month/.test(normalized) ? 'Last month'
+    : (normalized.match(/last\s+(\d+)\s+days?/)?.[1] ? 'Last ' + normalized.match(/last\s+(\d+)\s+days?/)[1] + ' days' : null);
   const domain = /order/.test(normalized) ? 'orders'
     : /product/.test(normalized) ? 'products'
     : /sales|revenue|report/.test(normalized) ? 'reports'
