@@ -140,11 +140,11 @@ const demoPayments = [
 ];
 
 function getRequestedDays(command) {
-  const match = command.match(/last\\s+(\\d+)\\s+days?/i);
+  const match = command.match(/last\s+(\d+)\s+days?/i);
   if (match) return Math.min(Math.max(Number(match[1]), 1), 90);
-  if (/\\btoday\\b/i.test(command)) return 1;
-  if (/\\blast\\s+week\\b/i.test(command)) return 7;
-  if (/\\blast\\s+month\\b/i.test(command)) return 30;
+  if (/\btoday\b/i.test(command)) return 1;
+  if (/\blast\s+week\b/i.test(command)) return 7;
+  if (/\blast\s+month\b/i.test(command)) return 30;
   return 3;
 }
 
