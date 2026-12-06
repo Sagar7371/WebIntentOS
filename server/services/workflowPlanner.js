@@ -163,7 +163,50 @@ const additionalPayments = [
   { id:'PAY-10515', customer:'Kiara Paul', email:'kiara.paul@example.com', amount:5599, method:'Credit Card', reason:'Order cancelled before capture', provider:'Stripe', reference:'pi_7F2L10515', status:'Cancelled', hoursAgo:51 }
 ];
 
+const demoSales = [
+  {id:'SAL-2101',product:'Wireless Headphones',category:'Electronics',quantity:2,amount:4998,region:'North',hoursAgo:2},
+  {id:'SAL-2102',product:'Running Shoes',category:'Fashion',quantity:1,amount:3299,region:'West',hoursAgo:5},
+  {id:'SAL-2103',product:'Smart Watch',category:'Electronics',quantity:1,amount:6499,region:'South',hoursAgo:9},
+  {id:'SAL-2104',product:'Office Chair',category:'Home',quantity:1,amount:8999,region:'North',hoursAgo:17},
+  {id:'SAL-2105',product:'Water Bottle',category:'Home',quantity:3,amount:1497,region:'East',hoursAgo:26},
+  {id:'SAL-2106',product:'Backpack',category:'Fashion',quantity:2,amount:2598,region:'West',hoursAgo:35},
+  {id:'SAL-2107',product:'Bluetooth Speaker',category:'Electronics',quantity:1,amount:2799,region:'South',hoursAgo:49},
+  {id:'SAL-2108',product:'Desk Lamp',category:'Home',quantity:2,amount:1798,region:'East',hoursAgo:63}
+];
+const demoOrders = [
+  {id:'ORD-8101',customer:'Aarav Mehta',amount:7499,status:'Pending',items:2,priority:'High',region:'North',hoursAgo:1},
+  {id:'ORD-8102',customer:'Priya Sharma',amount:1299,status:'Processing',items:1,priority:'Normal',region:'West',hoursAgo:4},
+  {id:'ORD-8103',customer:'Rahul Verma',amount:12499,status:'Pending',items:3,priority:'High',region:'South',hoursAgo:8},
+  {id:'ORD-8104',customer:'Ananya Singh',amount:3499,status:'Shipped',items:1,priority:'Normal',region:'East',hoursAgo:14},
+  {id:'ORD-8105',customer:'Kabir Joshi',amount:899,status:'Delivered',items:1,priority:'Low',region:'North',hoursAgo:25},
+  {id:'ORD-8106',customer:'Isha Gupta',amount:5999,status:'Pending',items:2,priority:'High',region:'West',hoursAgo:32},
+  {id:'ORD-8107',customer:'Dev Malhotra',amount:2199,status:'Processing',items:1,priority:'Normal',region:'South',hoursAgo:45},
+  {id:'ORD-8108',customer:'Meera Nair',amount:15999,status:'Pending',items:4,priority:'High',region:'East',hoursAgo:60}
+];
+
+function getOperationalResults(command, dataset, type) {
+  const days = getRequestedDays(command);
+  const normalized = command.toLowerCase();
+  const now = Date.now();
+  const cutoff = now - days * 24 * 60 * 60 * 1000;
+  const minMatch = normalized.match(/(?:above|over|greater than|more than|at least|>=?)\\s*₹?\\s*([\\d,]+(?:\\.\\d+)?)/i);
+  const minAmount = minMatch ? Number(minMatch[1].replace(/,/g,'')) : null;
+  let records = dataset.map(({hoursAgo,...record})=>({...record,createdAt:new Date(now-hoursAgo*60*60*1000).toISOString()}))
+    .filter(record=>new Date(record.createdAt).getTime()>=cutoff);
+  if (type==='orders') {
+    if (/\\bpending\\b/.test(normalized)) records=records.filter(record=>record.status==='Pending');
+    else if (/\\bprocessing\\b/.test(normalized)) records=records.filter(record=>record.status==='Processing');
+  }
+  if (minAmount!==null) records=records.filter(record=>record.amount>=minAmount);
+  records.sort((a,b)=>b.amount-a.amount);
+  const totalAmount=records.reduce((sum,record)=>sum+record.amount,0);
+  const statusBreakdown=Object.entries(records.reduce((acc,record)=>{acc[record.status]=(acc[record.status]||0)+1;return acc;},{})).map(([status,count])=>({status,count}));
+  return {source:'DEMO DATASET',domain:type,periodLabel:`Last ${days} days`,totalCount:records.length,totalAmount,averageAmount:records.length?Math.round(totalAmount/records.length):0,statusBreakdown,records,filters:{minAmount}};
+}
+
 export function getIntentResults(command) {
+  if (/sales|revenue/i.test(command)) return getOperationalResults(command,demoSales,'sales');
+  if (/orders?/i.test(command)) return getOperationalResults(command,demoOrders,'orders');
   if (!/payments?|transactions?|payment\s+(?:failures?|status|records?)/i.test(command)) return null;
 
   const days = getRequestedDays(command);
