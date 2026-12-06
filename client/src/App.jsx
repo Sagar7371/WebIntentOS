@@ -232,7 +232,7 @@ function Dashboard({ user, onLogout }) {
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || 'Request failed');
       const workflow = data.workflow;
-      setResult(workflow);
+      setResult({...workflow, intent:data.intent});
       setDataResults(data.results || null);
       setWorkflows(prev => [{...workflow, id:Date.now(), command:value, createdAt:startedAt.toLocaleString()}, ...prev]);
       setActivity(prev => [{id:Date.now(), title:workflow?.title || 'Workflow preview', command:value, status:'Preview created', createdAt:startedAt.toLocaleString()}, ...prev]);
@@ -453,7 +453,7 @@ function Dashboard({ user, onLogout }) {
               </section>
               <div className="landing-footnote"><span className="online-dot"/> AI Assistant Online <i/> <Zap size={15}/> Workflow Execution (Preview) <i/> <ShieldCheck size={15}/> Secure & Private</div>
             </section>
-            {result && <section className="result"><div className="result-head"><div><p className="eyebrow">WORKFLOW PREVIEW</p><h2>{result.error?'Service unavailable':result.title}</h2></div><span className="pill">{result.error?'Not connected':'Preview only'}</span></div>{result.error?<p>{result.error}. Start the backend and retry.</p>:<><p className="muted">{result.summary}</p>{result.actions?.map((a,i)=><div className="action" key={a.id}><span>{i+1}</span><div><b>{a.label}</b><small>{a.description}</small></div><em>Planned</em></div>)}<p className="safe">🛡️ Preview only — no business data has been changed.</p></>}</section>}
+            {result && <section className="result"><div className="result-head"><div><p className="eyebrow">WORKFLOW PREVIEW</p><h2>{result.error?'Service unavailable':result.title}</h2></div><span className="pill">{result.error?'Not connected':'Preview only'}</span></div>{result.error?<p>{result.error}. Start the backend and retry.</p>:<><p className="muted">{result.summary}</p>{result.intent && <div className="intent-interpretation"><div className="intent-interpretation-heading"><span className="eyebrow">UNDERSTOOD INTENT</span><strong>{Math.round(result.intent.confidence*100)}% confidence</strong></div><div className="intent-fields"><span><small>DOMAIN</small><b>{result.intent.domain}</b></span><span><small>ACTION</small><b>{result.intent.action}</b></span><span><small>EXPECTED OUTCOME</small><b>{result.intent.expectedOutcome || "Needs clarification"}</b></span></div><div className="intent-filters"><b>Detected filters</b><span>Status: {result.intent.filters.status || "Any"}</span><span>Date: {result.intent.filters.dateRange || "Not specified"}</span><span>Minimum: {result.intent.filters.minAmount == null ? "—" : "₹"+result.intent.filters.minAmount.toLocaleString("en-IN")}</span><span>Maximum: {result.intent.filters.maxAmount == null ? "—" : "₹"+result.intent.filters.maxAmount.toLocaleString("en-IN")}</span></div>{result.intent.needsClarification && <p className="safe">{result.intent.clarificationQuestion}</p>}</div>}{result.actions?.map((a,i)=><div className="action" key={a.id}><span>{i+1}</span><div><b>{a.label}</b><small>{a.description}</small></div><em>Planned</em></div>)}<p className="safe">🛡️ Preview only — no business data has been changed.</p></>}</section>}
             {dataResults && (() => {
               const visiblePayments = dataResults.records.filter(record => {
                 const q = paymentSearch.trim().toLowerCase();
