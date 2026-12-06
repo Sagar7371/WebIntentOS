@@ -755,18 +755,6 @@ function Dashboard({ user, onLogout }) {
   );
 }
 export default function App() {
-  const [session, setSession] = useState(null);
-  const [checkingSession, setCheckingSession] = useState(true);
-  useEffect(() => {
-    const token = localStorage.getItem('webintentos-auth-token');
-    if (!token) { setCheckingSession(false); return; }
-    fetch(API_BASE + '/api/auth/me', { headers: { Authorization: 'Bearer ' + token } })
-      .then(async response => { const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Session expired'); setSession({ user: data.user, token }); })
-      .catch(() => localStorage.removeItem('webintentos-auth-token'))
-      .finally(() => setCheckingSession(false));
-  }, []);
-  function continueToDashboard(user, token) { localStorage.setItem('webintentos-auth-token', token); setSession({ user, token }); }
-  function logout() { localStorage.removeItem('webintentos-auth-token'); setSession(null); }
-  if (checkingSession) return <div className="auth-page"><div className="auth-card">Checking secure session…</div></div>;
-  return session ? <Dashboard user={session.user.name} onLogout={logout}/> : <AuthScreen onContinue={continueToDashboard}/>;
+  // Public demo mode: open the workspace immediately without requiring an account.
+  return <Dashboard user="Guest Demo" onLogout={() => {}} />;
 }
