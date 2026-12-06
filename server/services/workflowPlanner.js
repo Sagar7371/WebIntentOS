@@ -61,6 +61,47 @@ const catalog = [
   }
 ];
 
+
+export function interpretIntent(command) {
+  const text = command.trim();
+  const normalized = text.toLowerCase();
+  const statusMatch = normalized.match(/\\b(failed|failure|declined|pending|processing|successful|success|paid|refunded|refund|cancelled|canceled)\\b/);
+  const statusAliases = {failure:'Failed',declined:'Failed',success:'Successful',successful:'Successful',paid:'Successful',processing:'Pending',pending:'Pending',refund:'Refunded',refunded:'Refunded',cancelled:'Cancelled',canceled:'Cancelled',failed:'Failed'};
+  const amountMatch = normalized.match(/(?:above|over|greater than|more than|at least|>=?)\\s*₹?\\s*([\\d,]+(?:\\.\\d+)?)/i);
+  const belowMatch = normalized.match(/(?:below|under|less than|up to|at most|<=?)\\s*₹?\\s*([\\d,]+(?:\\.\\d+)?)/i);
+  const minAmount = amountMatch ? Number(amountMatch[1].replace(/,/g,'')) : null;
+  const maxAmount = belowMatch ? Number(belowMatch[1].replace(/,/g,'')) : null;
+  const dateRange = /today| this day/.test(normalized) ? 'Today'
+    : /yesterday/.test(normalized) ? 'Yesterday'
+    : /last\\s+week/.test(normalized) ? 'Last 7 days'
+    : /last\\s+month/.test(normalized) ? 'Last month'
+    : (normalized.match(/last\\s+(\\d+)\\s+days?/)?.[1] ? 'Last ' + normalized.match(/last\\s+(\\d+)\\s+days?/)[1] + ' days' : null);
+  const domain = /order/.test(normalized) ? 'orders'
+    : /product/.test(normalized) ? 'products'
+    : /sales|revenue|report/.test(normalized) ? 'reports'
+    : /payment|transaction|txn/.test(normalized) ? 'payments' : 'unknown';
+  const action = /compare/.test(normalized) ? 'compare'
+    : /export|download/.test(normalized) ? 'export'
+    : /report|summari[sz]e|overview/.test(normalized) ? 'summarize'
+    : /why|reason|failure analysis|analy[sz]e/.test(normalized) ? 'analyze'
+    : /find|show|list|search|get|display/.test(normalized) ? 'search'
+    : 'unknown';
+  const productNames = [...text.matchAll(/["“]([^"”]+)["”]/g)].map(match=>match[1]);
+  const confidence = domain !== 'unknown' && action !== 'unknown' ? 0.94
+    : domain !== 'unknown' || action !== 'unknown' ? 0.68 : 0.32;
+  return {
+    originalText: text,
+    domain,
+    action,
+    filters: { status: statusMatch ? (statusAliases[statusMatch[1]] || 'Failed') : null, dateRange, minAmount, maxAmount },
+    entities: { quotedTerms: productNames },
+    expectedOutcome: action === 'unknown' || domain === 'unknown' ? null : action + ' ' + domain,
+    confidence,
+    needsClarification: confidence < 0.6,
+    clarificationQuestion: confidence < 0.6 ? 'What would you like to do, and which data should I work with?' : null
+  };
+}
+
 export function buildWorkflowPreview(command) {
   const selected = catalog.find(item => item.match.test(command)) ?? {
     title: 'Clarify objective',
