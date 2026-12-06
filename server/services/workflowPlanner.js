@@ -208,7 +208,7 @@ function getOperationalResults(command, dataset, type) {
   return {source:'DEMO DATASET',domain:type,periodLabel:`Last ${days} days`,totalCount:records.length,totalAmount,averageAmount:records.length?Math.round(totalAmount/records.length):0,statusBreakdown,records,filters:{minAmount}};
 }
 
-export function getIntentResults(command) {
+export function getIntentResults(command, uploadedRecords = null) {
   if (/sales|revenue/i.test(command)) return getOperationalResults(command,demoSales,'sales');
   if (/orders?/i.test(command)) return getOperationalResults(command,demoOrders,'orders');
   if (!/payments?|transactions?|payment\s+(?:failures?|status|records?)/i.test(command)) return null;
@@ -226,10 +226,15 @@ export function getIntentResults(command) {
 
   const now = Date.now();
   const cutoff = now - days * 24 * 60 * 60 * 1000;
-  const allDemo = [
-    ...demoPayments.map(payment => ({...payment,status:'Failed'})),
-    ...additionalPayments
-  ];
+  const allDemo = Array.isArray(uploadedRecords)
+    ? uploadedRecords.map(payment => ({
+        ...payment,
+        hoursAgo: Math.max(0, (now - new Date(payment.createdAt).getTime()) / (60 * 60 * 1000))
+      }))
+    : [
+        ...demoPayments.map(payment => ({...payment,status:'Failed'})),
+        ...additionalPayments
+      ];
   const records = allDemo
     .map(({hoursAgo, ...payment}) => ({...payment, createdAt:new Date(now - hoursAgo * 60 * 60 * 1000).toISOString()}))
     .filter(payment => new Date(payment.createdAt).getTime() >= cutoff)
@@ -294,7 +299,7 @@ export function getIntentResults(command) {
   }));
 
   return {
-    source:'DEMO DATASET',
+    source:Array.isArray(uploadedRecords) ? 'UPLOADED DATASET' : 'DEMO DATASET',
     selectedStatus,
     title:selectedStatus === 'All' ? 'All transactions' : selectedStatus + ' payments',
     periodLabel:`Last ${days} days`,
