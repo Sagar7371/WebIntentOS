@@ -59,6 +59,10 @@ Configure `MONGODB_URI` and `JWT_SECRET` in the server environment. Never commit
 ## Development status
 - [x] Initial client/server scaffold
 - [x] Deterministic intent parsing and workflow planning
+- [x] Demo sales and order datasets with natural-language filters
+- [x] Payment, sales, and order workflow execution handlers
+- [x] Regression tests for payment, sales, order, and clarification intents
+- [x] GitHub Actions CI for backend tests and frontend production build
 - [x] Server-side allowlisted action validation
 - [x] Safe read-only workflow execution endpoint
 - [x] Workflow run and audit event models
@@ -66,4 +70,7 @@ Configure `MONGODB_URI` and `JWT_SECRET` in the server environment. Never commit
 - [x] Activity History loads saved workflow runs from the API
 - [ ] Role-based permissions and authenticated audit access
 - [ ] LLM-backed intent extraction behind server-side validation
-- [ ] Automated integration tests and deployment verification
+- [ ] Authenticated audit access and role-based permissions
+- [ ] Persistent uploaded datasets and CSV-backed workflow execution
+- [ ] External payment, commerce, and settlement integrations
+- [ ] Deployment smoke tests for Vercel and Render
