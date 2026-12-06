@@ -5198,3 +5198,44 @@ html[data-theme="light"] .ai-workspace .assistant-no-records b{color:#17233b}
   .ai-workspace .assistant-result-metrics{grid-template-columns:1fr!important}
   .ai-workspace .assistant-result-statuses{grid-column:auto!important}
 }
+
+
+/* Mobile AI Assistant: use normal document scrolling so the full welcome panel and results remain reachable */
+@media (max-width:760px){
+  html,body,#root{height:auto!important;min-height:100%!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
+  .app,.app>main{height:auto!important;min-height:100dvh!important;overflow:visible!important}
+  .content:has(> .ai-workspace){
+    height:auto!important;min-height:0!important;max-height:none!important;
+    padding:0 0 max(28px,env(safe-area-inset-bottom))!important;
+    margin:0!important;overflow:visible!important;
+  }
+  .content:has(> .ai-workspace)>.ai-workspace{
+    display:block!important;height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0!important;padding:0!important;overflow:visible!important;
+  }
+  .ai-workspace .assistant-app{
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;
+  }
+  .ai-workspace .assistant-chat-area{
+    display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;
+  }
+  .ai-workspace .assistant-chat-topbar{flex:0 0 auto!important}
+  .ai-workspace .assistant-chat-content{
+    display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;overscroll-behavior: auto!important;
+    padding:22px 13px max(28px,env(safe-area-inset-bottom))!important;
+  }
+  .ai-workspace .assistant-start-content,
+  .ai-workspace .assistant-chat-response,
+  .ai-workspace .assistant-data-result{
+    flex:0 0 auto!important;min-height:0!important;overflow:visible!important;
+  }
+  .ai-workspace .assistant-prompts{margin-bottom:14px!important}
+  .ai-workspace .assistant-disclaimer{padding-bottom:10px!important}
+  .ai-workspace .assistant-record-table{max-height:360px!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important}
+}
