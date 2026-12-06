@@ -1,4 +1,7 @@
 import { buildWorkflowPreview, getIntentResults, interpretIntent } from './workflowPlanner.js';
+import { connectDatabase } from '../config/db.js';
+import WorkflowRun from '../models/WorkflowRun.js';
+import AuditEvent from '../models/AuditEvent.js';
 
 const ALLOWED_ACTIONS = new Set([
   'scan-payment-patterns', 'rank-anomalies', 'prepare-risk-review',
@@ -26,7 +29,7 @@ function summarizeResults(results) {
   };
 }
 
-export function executeWorkflow(command, actor = 'Guest Demo') {
+export async function executeWorkflow(command, actor = 'Guest Demo') {
   const intent = interpretIntent(command);
   const workflow = buildWorkflowPreview(command);
 
@@ -81,16 +84,37 @@ export function executeWorkflow(command, actor = 'Guest Demo') {
     safety: 'Read-only demo execution. No payment, refund, cancellation, or external system changes were performed.'
   };
 
+  let persistence = 'memory';
+  if (process.env.MONGODB_URI) {
+    await connectDatabase();
+    await WorkflowRun.create(run);
+    await AuditEvent.insertMany(auditEvents.filter(event => event.runId === runId));
+    persistence = 'mongodb';
+  }
+
   workflowRuns.unshift(run);
   workflowRuns.splice(100);
   auditEvents.splice(200);
 
-  return { run, audit: auditEvents.filter(event => event.runId === runId) };
+  return {
+    run,
+    audit: auditEvents.filter(event => event.runId === runId),
+    persistence
+  };
 }
 
-export function getWorkflowAudit(limit = 50) {
+export async function getWorkflowAudit(limit = 50) {
+  if (process.env.MONGODB_URI) {
+    await connectDatabase();
+    const [runs, events] = await Promise.all([
+      WorkflowRun.find().sort({ createdAt: -1 }).limit(limit).lean(),
+      AuditEvent.find().sort({ timestamp: -1 }).limit(limit).lean()
+    ]);
+    return { runs, events, persistence: 'mongodb' };
+  }
   return {
     runs: workflowRuns.slice(0, limit),
-    events: auditEvents.slice(0, limit)
+    events: auditEvents.slice(0, limit),
+    persistence: 'memory'
   };
 }
