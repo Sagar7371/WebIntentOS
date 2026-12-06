@@ -29,6 +29,76 @@ function summarizeResults(results) {
   };
 }
 
+function runAction(action, results) {
+  if (!results) {
+    const error = new Error('This workflow has no connected demo dataset yet. Payment workflows are currently executable.');
+    error.status = 422;
+    throw error;
+  }
+
+  switch (action.id) {
+    case 'fetch-failed-payments':
+    case 'fetch-failed-transactions':
+    case 'fetch-payment-records':
+      return {
+        count: results.records.length,
+        selectedStatus: results.selectedStatus,
+        transactionIds: results.records.map(record => record.id),
+        totalAmount: results.totalAmount
+      };
+    case 'analyze-failure-patterns':
+    case 'group-failure-reasons':
+      return {
+        failedCount: results.failureAnalysis?.failedCount ?? results.records.filter(record => record.status === 'Failed').length,
+        reasons: results.failureAnalysis?.reasons ?? results.reasonBreakdown,
+        topReason: results.failureAnalysis?.topReason?.reason ?? results.reasonBreakdown[0]?.reason ?? null
+      };
+    case 'recommend-corrective-actions':
+    case 'prepare-investigation-report':
+      return {
+        failedCount: results.failureAnalysis?.failedCount ?? 0,
+        failedAmount: results.failureAnalysis?.failedAmount ?? 0,
+        recommendations: results.failureAnalysis?.recommendations ?? [],
+        reportStatus: 'prepared'
+      };
+    case 'scan-payment-patterns':
+      return {
+        flaggedCount: results.anomalyAnalysis?.totalFlagged ?? 0,
+        summary: results.anomalyAnalysis?.summary ?? [],
+        medianAmount: results.anomalyAnalysis?.medianAmount ?? 0
+      };
+    case 'rank-anomalies':
+      return {
+        rankedAnomalies: (results.anomalyAnalysis?.anomalies ?? []).slice().sort((a, b) => (b.amount || 0) - (a.amount || 0)).slice(0, 5)
+      };
+    case 'prepare-risk-review':
+      return {
+        flaggedCount: results.anomalyAnalysis?.totalFlagged ?? 0,
+        reviewItems: results.anomalyAnalysis?.anomalies ?? [],
+        reviewStatus: 'prepared'
+      };
+    case 'calculate-payment-metrics':
+      return {
+        totalCount: results.totalCount,
+        totalAmount: results.totalAmount,
+        averageAmount: results.averageAmount,
+        statusBreakdown: results.statusBreakdown
+      };
+    case 'prepare-payment-review':
+      return {
+        totalCount: results.totalCount,
+        totalAmount: results.totalAmount,
+        statusBreakdown: results.statusBreakdown,
+        reviewStatus: 'prepared'
+      };
+    default: {
+      const error = new Error(`No execution handler is registered for action: ${action.id}`);
+      error.status = 422;
+      throw error;
+    }
+  }
+}
+
 export async function executeWorkflow(command, actor = 'Guest Demo') {
   const intent = interpretIntent(command);
   const workflow = buildWorkflowPreview(command);
@@ -51,6 +121,7 @@ export async function executeWorkflow(command, actor = 'Guest Demo') {
   const startedAt = new Date().toISOString();
 
   const steps = workflow.actions.map((action, index) => {
+    const output = runAction(action, results);
     const event = {
       id: `${runId}_${index + 1}`,
       runId,
@@ -59,16 +130,10 @@ export async function executeWorkflow(command, actor = 'Guest Demo') {
       action: action.label,
       status: 'completed',
       timestamp: new Date().toISOString(),
-      detail: action.description
+      detail: JSON.stringify(output)
     };
     auditEvents.unshift(event);
-    return {
-      ...action,
-      status: 'completed',
-      output: index === workflow.actions.length - 1
-        ? summarizeResults(results)
-        : { message: action.description }
-    };
+    return { ...action, status: 'completed', output };
   });
 
   const run = {
