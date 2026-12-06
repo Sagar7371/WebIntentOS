@@ -47,3 +47,16 @@ test('unknown objectives request clarification instead of guessing', () => {
   assert.equal(intent.needsClarification, true);
   assert.equal(getIntentResults('Do something useful for my business'), null);
 });
+
+test('payment intent uses an imported dataset when one is supplied', () => {
+  const uploaded = [
+    {id:'UP-1',customer:'Test Customer',amount:4200,status:'Failed',method:'UPI',provider:'Demo Bank',reason:'Bank unavailable',createdAt:new Date().toISOString()},
+    {id:'UP-2',customer:'Another Customer',amount:1800,status:'Successful',method:'Card',provider:'Demo Gateway',reason:'—',createdAt:new Date().toISOString()}
+  ];
+  const results = getIntentResults('Find failed transactions today', uploaded);
+
+  assert.equal(results.source, 'UPLOADED DATASET');
+  assert.equal(results.totalCount, 1);
+  assert.equal(results.records[0].id, 'UP-1');
+  assert.equal(results.failureAnalysis.failedCount, 1);
+});
