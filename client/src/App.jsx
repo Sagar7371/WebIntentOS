@@ -239,6 +239,80 @@ function Dashboard({ user, onLogout }) {
     } finally { setLoading(false); }
   }
 
+  async function runAssistantQuestion(question) {
+    if (assistantAttachment && /\\.(csv|xlsx|xls)$/i.test(assistantAttachment.name)) {
+      setLoading(true);
+      try {
+        const buffer = await assistantAttachment.arrayBuffer();
+        const workbook = XLSX.read(buffer, {type:'array', cellDates:true});
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(sheet, {defval:'', raw:false});
+        if (!rows.length) throw new Error('The attached file has no transaction rows.');
+        const headers = Object.keys(rows[0]);
+        const normalized = headers.map(h=>String(h).trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\\s+/g,' '));
+        const findColumn = aliases => {
+          const index = normalized.findIndex(h=>aliases.some(alias=>h===alias || h.includes(alias)));
+          return index >= 0 ? headers[index] : '';
+        };
+        const columns = {
+          id:findColumn(['transaction id','payment id','txn id','order id','id']),
+          customer:findColumn(['customer name','customer','payer','buyer','name']),
+          email:findColumn(['customer email','payer email','email']),
+          amount:findColumn(['transaction amount','payment amount','amount','total','value']),
+          status:findColumn(['payment status','transaction status','payment state','status']),
+          method:findColumn(['payment method','method','mode','channel']),
+          date:findColumn(['created at','transaction date','payment date','date','timestamp'])
+        };
+        if (!columns.amount || !columns.status) throw new Error('CSV must contain Amount and Status columns. Please check the column headings.');
+        const statusMap = {success:'Successful',successful:'Successful',paid:'Successful',completed:'Successful',complete:'Successful',failed:'Failed',failure:'Failed',declined:'Failed',pending:'Pending',processing:'Pending',awaiting:'Pending',refunded:'Refunded',refund:'Refunded',cancelled:'Cancelled',canceled:'Cancelled'};
+        const records = rows.map((row,index)=>{
+          const rawAmount = String(row[columns.amount] ?? '').replace(/[₹,$\\s]/g,'').replace(/,/g,'');
+          const amount = Number(rawAmount);
+          const rawStatus = String(row[columns.status] ?? '').trim().toLowerCase();
+          return {
+            id:String(columns.id ? row[columns.id] : `ROW-${index+1}`),
+            customer:String(columns.customer ? row[columns.customer] : 'Customer name not provided'),
+            email:String(columns.email ? row[columns.email] : ''),
+            amount,
+            status:statusMap[rawStatus] || rawStatus,
+            method:String(columns.method ? row[columns.method] : '—'),
+            createdAt:String(columns.date ? row[columns.date] : '—')
+          };
+        }).filter(r=>Number.isFinite(r.amount) && r.status);
+        if (!records.length) throw new Error('No valid payment rows found. Check Amount and Status values in the CSV.');
+        const q = question.toLowerCase();
+        let selectedStatus = 'All';
+        if (/\\b(pending|processing|awaiting)\\b/.test(q)) selectedStatus='Pending';
+        else if (/\\b(success|successful|paid|completed)\\b/.test(q)) selectedStatus='Successful';
+        else if (/\\b(failed|failure|declined)\\b/.test(q)) selectedStatus='Failed';
+        else if (/\\b(refunded|refund)\\b/.test(q)) selectedStatus='Refunded';
+        else if (/\\b(cancelled|canceled)\\b/.test(q)) selectedStatus='Cancelled';
+        const matching = records.filter(r=>selectedStatus==='All' || r.status.toLowerCase()===selectedStatus.toLowerCase());
+        const moneyTotal = list=>list.reduce((sum,r)=>sum+r.amount,0);
+        const statusBreakdown = Object.entries(records.reduce((acc,r)=>{acc[r.status]=(acc[r.status]||0)+1;return acc;},{})).map(([status,count])=>({status,count,amount:moneyTotal(records.filter(r=>r.status===status))}));
+        const reply = {
+          question,
+          workflow:{title:selectedStatus==='All'?'Review all uploaded payment records':`Show ${selectedStatus.toLowerCase()} payments from uploaded CSV`,summary:`Filtered ${matching.length} matching records from ${records.length} rows in ${assistantAttachment.name}. Summary totals are calculated from the uploaded file.`,actions:[]},
+          results:{source:assistantAttachment.name,selectedStatus,totalCount:matching.length,totalAmount:moneyTotal(matching),allCount:records.length,allAmount:moneyTotal(records),statusBreakdown,records:matching},
+          style:assistantWritingStyle,
+          attachment:assistantAttachment.name
+        };
+        setAssistantReply(reply);
+        setAssistantConversations(prev=>[{id:Date.now(),title:question,reply},...prev]);
+        return reply;
+      } catch(error) {
+        const reply={question,error:error.message,attachment:assistantAttachment.name};
+        setAssistantReply(reply);
+        return reply;
+      } finally { setLoading(false); }
+    }
+    const data = await preview(question);
+    const reply={question,...(data||{error:'No response received.'}),style:assistantWritingStyle,attachment:assistantAttachment?.name};
+    setAssistantReply(reply);
+    setAssistantConversations(prev=>[{id:Date.now(),title:question,reply},...prev]);
+    return reply;
+  }
+
   const pageTitles = {overview:'Overview',command:'Command Center',workflows:'Workflow Automation',payments:'Transactions',analytics:'Payment Analytics',failures:'Failure Intelligence',ai:'AI Assistant',revenue:'Revenue Insights',reconciliation:'Reconciliation',integrations:'Integrations',reports:'Reports',security:'Settings',activity:'Activity History',guide:'How it works'};
   const pageTitle = pageTitles[page] || 'Workspace';
 
@@ -576,7 +650,7 @@ function Dashboard({ user, onLogout }) {
                     <p>What would you like to work on today?</p>
                   </div>
                   {!assistantReply && <div className="assistant-welcome assistant-start-content">
-                    <form className="assistant-composer" onSubmit={async e=>{e.preventDefault();const question=command.trim();if(!question||loading)return;setAssistantError('');const data=await preview(question);const reply={question,...(data||{error:'No response received.'}),style:assistantWritingStyle,attachment:assistantAttachment?.name};setAssistantReply(reply);setAssistantConversations(prev=>[{id:Date.now(),title:question,reply},...prev]);}}>
+                    <form className="assistant-composer" onSubmit={async e=>{e.preventDefault();const question=command.trim();if(!question||loading)return;setAssistantError('');await runAssistantQuestion(question);}}>
                       <textarea maxLength={2000} value={command} onChange={e=>setCommand(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.currentTarget.form?.requestSubmit();}}} placeholder="Ask AI a question or make a request..." rows={4}/>
                       <div className="assistant-composer-footer">
                         <div className="assistant-tools">
@@ -598,10 +672,17 @@ function Dashboard({ user, onLogout }) {
                     <div className="assistant-user-message"><b>You</b><p>{assistantReply.question}</p></div>
                     <div className="assistant-bot-message"><span className="assistant-bot-icon"><Sparkles size={16}/></span><div><b>WebIntentOS Planner</b><p>{assistantReply.error || assistantReply.workflow?.summary || 'I prepared a workflow preview for your request.'}</p>
                       {assistantReply.workflow && <div className="assistant-workflow-result"><h3>{assistantReply.workflow.title}</h3><span className="assistant-preview-label">PREVIEW · NOT EXECUTED</span><ol>{assistantReply.workflow.actions?.map((action,index)=><li key={action.id}><b>{index+1}. {action.label}</b><small>{action.description}</small></li>)}</ol></div>}
-                      {assistantReply.results && <div className="assistant-data-result"><div><b>{assistantReply.results.totalCount ?? 0}</b><small>Matching records</small></div><div><b>₹{Number(assistantReply.results.totalAmount || 0).toLocaleString('en-IN')}</b><small>Total amount</small></div><p>Source: demo payment dataset · Results depend on the requested filters.</p></div>}
+                      {assistantReply.results && <div className="assistant-data-result">
+                        <div><b>{assistantReply.results.totalCount ?? 0}</b><small>{assistantReply.results.selectedStatus==='All'?'Transactions':'Matching '+assistantReply.results.selectedStatus+' payments'}</small></div>
+                        <div><b>₹{Number(assistantReply.results.totalAmount || 0).toLocaleString('en-IN')}</b><small>Filtered amount</small></div>
+                        {assistantReply.results.allCount != null && <><div><b>{assistantReply.results.allCount}</b><small>Overall transactions</small></div><div><b>₹{Number(assistantReply.results.allAmount || 0).toLocaleString('en-IN')}</b><small>Overall amount</small></div></>}
+                        {assistantReply.results.statusBreakdown?.length>0 && <div className="assistant-status-breakdown">{assistantReply.results.statusBreakdown.map(item=><span key={item.status}><b>{item.status}</b> · {item.count} · ₹{Number(item.amount).toLocaleString('en-IN')}</span>)}</div>}
+                        <p>Source: {assistantReply.results.source || 'demo payment dataset'} · Records filtered from the selected source.</p>
+                        {assistantReply.results.records?.length>0 ? <div className="uploaded-table-wrap assistant-record-table"><table><thead><tr><th>Customer</th><th>Transaction ID</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>{assistantReply.results.records.map((record,index)=><tr key={record.id || index}><td>{record.customer || '—'}{record.email&&<small>{record.email}</small>}</td><td>{record.id || '—'}</td><td>₹{Number(record.amount||0).toLocaleString('en-IN')}</td><td><span className={`assistant-status-pill status-${String(record.status||'').toLowerCase()}`}>{record.status}</span></td><td>{record.createdAt==='—'?'—':new Date(record.createdAt).toLocaleDateString('en-IN')}</td></tr>)}</tbody></table></div> : <p className="upload-empty">No transactions matched this filter.</p>}
+                      </div>}
                       {!assistantReply.workflow && !assistantReply.error && <p className="assistant-capability-note">This workspace is connected to the WebIntentOS workflow preview API, not a general-purpose LLM. General writing and article-summary prompts need an AI provider integration before real generated answers can be returned.</p>}
                     </div></div>
-                    <form className="assistant-composer assistant-followup-composer" onSubmit={async e=>{e.preventDefault();const question=command.trim();if(!question||loading)return;const data=await preview(question);const reply={question,...(data||{error:'No response received.'}),style:assistantWritingStyle};setAssistantReply(reply);setAssistantConversations(prev=>[{id:Date.now(),title:question,reply},...prev]);}}>
+                    <form className="assistant-composer assistant-followup-composer" onSubmit={async e=>{e.preventDefault();const question=command.trim();if(!question||loading)return;await runAssistantQuestion(question);}}>
                       <textarea value={command} onChange={e=>setCommand(e.target.value)} placeholder="Ask a follow-up…" rows={2}/>
                       <div className="assistant-composer-footer"><small>Enter to send · Shift + Enter for new line</small><button type="submit" disabled={!command.trim()||loading}>{loading?'…':<ArrowRight size={16}/>}</button></div>
                     </form>
