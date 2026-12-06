@@ -21,7 +21,8 @@ All endpoints are mounted under `/api/workflows`.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| POST | `/preview` | Interpret a command and return a workflow plan and matching demo data. |
+| POST | `/datasets/payments` | Validate and import up to 5,000 normalized payment records for the active backend session. |
+| POST | `/preview` | Interpret a command and return a workflow plan and matching demo or imported data. |
 | POST | `/execute` | Validate and run a safe, read-only demo workflow. |
 | GET | `/audit?limit=50` | Return recent workflow runs and audit events. |
 
@@ -32,7 +33,7 @@ Example request:
 }
 ```
 
-The execute endpoint only operates on the built-in demo dataset. It does not charge, refund, cancel, or modify real payments. If MongoDB is configured, runs and audit events are persisted. Without `MONGODB_URI`, history is held in server memory and is cleared when the server restarts.
+The execute endpoint operates on the built-in demo dataset or a selected imported payment dataset. It does not charge, refund, cancel, or modify real payments. If MongoDB is configured, runs and audit events are persisted. Without `MONGODB_URI`, workflow history is held in server memory and is cleared when the server restarts. Imported payment datasets are currently held in bounded server memory (up to 10 imports, 5,000 rows each) and are also cleared when the server restarts.
 
 ## Getting started
 ### Requirements
@@ -60,6 +61,7 @@ Configure `MONGODB_URI` and `JWT_SECRET` in the server environment. Never commit
 - [x] Initial client/server scaffold
 - [x] Deterministic intent parsing and workflow planning
 - [x] Demo sales and order datasets with natural-language filters
+- [x] CSV / Excel payment import, validation, backend session storage, and workflow analysis
 - [x] Payment, sales, and order workflow execution handlers
 - [x] Regression tests for payment, sales, order, and clarification intents
 - [x] GitHub Actions CI for backend tests and frontend production build
