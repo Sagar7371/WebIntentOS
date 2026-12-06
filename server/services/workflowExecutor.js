@@ -2,6 +2,7 @@ import { buildWorkflowPreview, getIntentResults, interpretIntent } from './workf
 import { connectDatabase } from '../config/db.js';
 import WorkflowRun from '../models/WorkflowRun.js';
 import AuditEvent from '../models/AuditEvent.js';
+import { getPaymentDataset } from './datasetStore.js';
 
 const ALLOWED_ACTIONS = new Set([
   'scan-payment-patterns', 'rank-anomalies', 'prepare-risk-review',
@@ -111,7 +112,7 @@ function runAction(action, results) {
   }
 }
 
-export async function executeWorkflow(command, actor = 'Guest Demo') {
+export async function executeWorkflow(command, actor = 'Guest Demo', datasetId = null) {
   const intent = interpretIntent(command);
   const workflow = buildWorkflowPreview(command);
 
@@ -128,7 +129,13 @@ export async function executeWorkflow(command, actor = 'Guest Demo') {
     throw error;
   }
 
-  const results = getIntentResults(command);
+  const dataset = datasetId ? getPaymentDataset(datasetId) : null;
+  if (datasetId && !dataset) {
+    const error = new Error('Imported dataset expired. Please import the file again.');
+    error.status = 404;
+    throw error;
+  }
+  const results = getIntentResults(command, dataset?.records || null);
   const runId = `run_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const startedAt = new Date().toISOString();
 
