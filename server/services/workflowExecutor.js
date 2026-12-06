@@ -91,6 +91,18 @@ function runAction(action, results) {
         statusBreakdown: results.statusBreakdown,
         reviewStatus: 'prepared'
       };
+    case 'fetch-sales-data':
+      return {count:results.records.length,totalRevenue:results.totalAmount,productBreakdown:Object.entries(results.records.reduce((acc,record)=>{acc[record.product]=(acc[record.product]||0)+record.amount;return acc;},{})).map(([product,revenue])=>({product,revenue})).sort((a,b)=>b.revenue-a.revenue)};
+    case 'calculate-sales-metrics':
+      return {orderCount:results.totalCount,totalRevenue:results.totalAmount,averageOrderValue:results.averageAmount,categoryBreakdown:Object.entries(results.records.reduce((acc,record)=>{acc[record.category]=(acc[record.category]||0)+record.amount;return acc;},{})).map(([category,revenue])=>({category,revenue}))};
+    case 'prepare-sales-report':
+      return {reportStatus:'prepared',orderCount:results.totalCount,totalRevenue:results.totalAmount,topProducts:results.records.slice(0,5).map(record=>({product:record.product,revenue:record.amount}))};
+    case 'fetch-orders':
+      return {count:results.records.length,orderIds:results.records.map(record=>record.id),totalOrderValue:results.totalAmount};
+    case 'prioritize-orders':
+      return {prioritizedOrders:results.records.slice().sort((a,b)=>(b.amount||0)-(a.amount||0)).map(record=>({id:record.id,customer:record.customer,amount:record.amount,status:record.status,priority:record.priority}))};
+    case 'prepare-order-summary':
+      return {summaryStatus:'prepared',orderCount:results.totalCount,totalOrderValue:results.totalAmount,statusBreakdown:results.statusBreakdown};
     default: {
       const error = new Error(`No execution handler is registered for action: ${action.id}`);
       error.status = 422;
