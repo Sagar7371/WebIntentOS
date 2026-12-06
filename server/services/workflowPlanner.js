@@ -168,14 +168,14 @@ export function getIntentResults(command) {
 
   const days = getRequestedDays(command);
   const normalized = command.toLowerCase();
-  const isFailureAnalysis = selectedStatus === 'Failed' || /why.*payments?.*(?:fail|declin)|analy[sz]e.*payment failures?|payment failure analysis|suggest.*payment.*solutions?/i.test(command);
   const isAnomalyAnalysis = /anomal(?:y|ies)|unusual payment|suspicious transaction|payment spike|abnormal payment/i.test(command);
-  let selectedStatus = isFailureAnalysis ? 'Failed' : 'All';
+  let selectedStatus = 'All';
   if (/\bfailed\b|\bfailure\b|\bdeclined\b/.test(normalized)) selectedStatus = 'Failed';
   else if (/\bsuccess(?:ful)?\b|\bcompleted\b|\bpaid\b/.test(normalized)) selectedStatus = 'Successful';
   else if (/\bpending\b|\bprocessing\b|\bawaiting\b/.test(normalized)) selectedStatus = 'Pending';
   else if (/\brefund(?:ed)?\b/.test(normalized)) selectedStatus = 'Refunded';
   else if (/\bcancelled\b|\bcanceled\b/.test(normalized)) selectedStatus = 'Cancelled';
+  const isFailureAnalysis = selectedStatus === 'Failed' || /why.*payments?.*(?:fail|declin)|analy[sz]e.*payment failures?|payment failure analysis|suggest.*payment.*solutions?/i.test(command);
 
   const now = Date.now();
   const cutoff = now - days * 24 * 60 * 60 * 1000;
