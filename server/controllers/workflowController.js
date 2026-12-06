@@ -23,18 +23,22 @@ export function previewWorkflow(req, res) {
   });
 }
 
-export function runWorkflow(req, res, next) {
+export async function runWorkflow(req, res, next) {
   const command = validateCommand(req.body?.command, res);
   if (!command) return;
   try {
-    const result = executeWorkflow(command, req.user?.email || 'Guest Demo');
+    const result = await executeWorkflow(command, req.user?.email || 'Guest Demo');
     return res.json(result);
   } catch (error) {
     return next(error);
   }
 }
 
-export function workflowAudit(req, res) {
+export async function workflowAudit(req, res, next) {
   const limit = Math.min(Math.max(Number(req.query.limit) || 50, 1), 100);
-  return res.json(getWorkflowAudit(limit));
+  try {
+    return res.json(await getWorkflowAudit(limit));
+  } catch (error) {
+    return next(error);
+  }
 }
