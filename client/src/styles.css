@@ -4780,3 +4780,27 @@ html[data-theme="dark"] .ai-workspace .assistant-welcome-persistent h2 * {
     padding:clamp(22px,4vh,42px) 14px 18px!important;
   }
 }
+
+/* CSV-backed transaction rows inside AI Assistant */
+.ai-workspace .assistant-record-table {
+  width:100%;
+  max-width:100%;
+  max-height:420px;
+  overflow:auto;
+  margin-top:16px;
+  border:1px solid var(--border,rgba(148,163,184,.2));
+  border-radius:12px;
+}
+.ai-workspace .assistant-record-table table {width:100%;min-width:650px;border-collapse:collapse;}
+.ai-workspace .assistant-record-table th,
+.ai-workspace .assistant-record-table td {padding:11px 13px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--border,rgba(148,163,184,.14));}
+.ai-workspace .assistant-record-table th {position:sticky;top:0;z-index:1;background:var(--card,#151f33);color:var(--text,#f8fafc);font-size:11px;text-transform:uppercase;letter-spacing:.04em;}
+.ai-workspace .assistant-record-table td {color:var(--text,#e2e8f0);font-size:12px;}
+.ai-workspace .assistant-record-table td small {display:block;margin-top:3px;color:var(--muted,#94a3b8);}
+.ai-workspace .assistant-status-breakdown {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+.ai-workspace .assistant-status-breakdown span {padding:7px 10px;border:1px solid var(--border,rgba(148,163,184,.2));border-radius:8px;color:var(--text,#e2e8f0);font-size:12px;}
+.ai-workspace .assistant-status-pill {display:inline-flex;padding:4px 8px;border-radius:999px;background:rgba(148,163,184,.14);font-size:11px;font-weight:700;}
+.ai-workspace .assistant-status-pill.status-pending {color:#fbbf24;background:rgba(245,158,11,.13);}
+.ai-workspace .assistant-status-pill.status-successful {color:#34d399;background:rgba(16,185,129,.13);}
+.ai-workspace .assistant-status-pill.status-failed {color:#fb7185;background:rgba(239,68,68,.13);}
+.ai-workspace .assistant-status-pill.status-refunded {color:#a78bfa;background:rgba(139,92,246,.13);}
