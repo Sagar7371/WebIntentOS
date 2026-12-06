@@ -30,7 +30,10 @@ export async function register(req, res, next) {
     const passwordHash = await bcrypt.hash(password, 12);
     const user = await User.create({ name, email, passwordHash, role: 'viewer' });
     return res.status(201).json({ token: createToken(user), user: publicUser(user) });
-  } catch (error) { next(error); }
+  } catch (error) {
+    if (error.code === 11000) return res.status(409).json({ error: 'An account with this email already exists.' });
+    next(error);
+  }
 }
 
 export async function login(req, res, next) {
